@@ -1,5 +1,56 @@
 const CASE_STUDIES = [
     {
+        // DRAFT: every claim here is drawn from the cajamarca-com repository and
+        // its docs (README, cms-publishing, blog-scheduling, translate-content).
+        // No outcome numbers, because none have been measured yet. Daniel to add
+        // results once there is traffic or client feedback to report.
+        slug: "cajamarca",
+        // Real dates. Fed to JSON-LD; never derive these from prose.
+        dateStarted: "2026-02-15",
+        datePublished: "2026-11-30",
+        dateModified: "2026-11-30",
+        // "Cajamarca.com" is one unbreakable word at hero size and its ".com"
+        // ran off the page; the full domain stays in metaTitle and liveUrl.
+        title: "Cajamarca",
+        titleLabelWords: 0,
+        metaTitle: "Cajamarca.com: The Work | Bilingual Travel Guide & CMS | URAWAKE",
+        metaDescription: "How URAWAKE built Cajamarca.com, a bilingual travel guide to Cajamarca, Peru, with 19 landmark guides and a custom CMS the client edits in English.",
+        subtitle: "A bilingual travel guide to Cajamarca, Peru, and the CMS the client uses to run it.",
+        industry: "Destination Tourism",
+        location: "Cajamarca, Peru",
+        duration: "Built from Feb 2026, live and maintained",
+        liveUrl: "https://cajamarca.com/",
+        stack: ["React", "Vite", "React Router v7", "Vercel Functions", "PostgreSQL", "Neon", "Nodemailer", "Vercel"],
+        sections: [
+            {
+                heading: "The client",
+                body: `Cajamarca.com is a travel guide to Cajamarca, a city in the northern Andes of Peru. It is written for people planning a visit, in English and in Spanish: what to see, what to do, what to eat, the history, where to stay, and how to get there.
+
+The client came in with the destination guides they were up against, other city and destination .com sites, and one firm requirement: once the site was live, they had to be able to keep it up to date themselves.`,
+            },
+            {
+                heading: "The problem",
+                body: `A destination guide is a lot of content, and it never stops changing. New posts, updated opening details, seasonal events. If every change has to go through a developer, the guide goes stale.
+
+Most of that content also has to exist twice, once in English and once in Spanish, and stay in step. The client writes in English and did not want to maintain a second language by hand.`,
+            },
+            {
+                heading: "What we built",
+                body: `A public site and the CMS behind it.
+
+The public site is React, prerendered to static HTML on every route, so pages load fast and search engines read them in full. It covers 19 landmark guides, things to do, food, history, where to stay, getting there, and a travel blog. It takes no bookings, no payments and no personal data from visitors, which keeps it simple to run and secure by default.
+
+The CMS lets the client sign in, edit pages, and write blog posts. Every save is committed back to the site's repository and published by the same build as any other change, so there is a full history of every edit and nothing reaches the live site except through that build. A post can be scheduled: give it a future date and it stays off the site and out of the sitemap until that day.
+
+The Spanish is produced for the client. They write in English, a translation step generates the Spanish, and the human translations that already existed were kept exactly as they were. A check runs before every release and blocks it if any Spanish page has fallen behind its English version.`,
+            },
+            {
+                heading: "Where it stands",
+                body: `The site is live at cajamarca.com and the CMS is in the client's hands, with 663 commits behind it since February 2026.`,
+            },
+        ],
+    },
+    {
         slug: "eliots-adventures",
         // Real dates. Fed to JSON-LD; never derive these from prose.
         dateStarted: "2026-02-01",

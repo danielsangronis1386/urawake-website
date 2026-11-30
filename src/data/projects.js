@@ -12,8 +12,24 @@ import crm4 from "../assets/tourstodo-crm/torstodcrm4.jpg";
 import ecrm1 from "../assets/eliots-adventure/eliotscrm1.jpg";
 import ecrm2 from "../assets/eliots-adventure/eliotscrm2.jpg";
 import ecrm3 from "../assets/eliots-adventure/eliotscrm3.jpg";
+import cj1 from "../assets/cajamarca/cajamarca 1.jpg";
+import cj2 from "../assets/cajamarca/cajamarca 2.jpg";
+import cj3 from "../assets/cajamarca/cajamarca 3.jpg";
+import cj4 from "../assets/cajamarca/cajamarca 4.jpg";
 
 const PROJECTS = [
+    {
+        id: 4,
+        slug: "cajamarca",
+        title: "Cajamarca",
+        subtitle: "Bilingual Travel Guide + CMS",
+        tagline: "English and Spanish destination guide for Cajamarca, Peru, with a CMS the client edits.",
+        description: "Destination website for Cajamarca, Peru, in English and Spanish. Covers 19 landmarks, things to do, food, history, where to stay, getting there, and a travel blog. Prerendered for speed and search. Includes a custom CMS so the client can edit pages, publish posts, and schedule them without touching code.",
+        liveUrl: "https://cajamarca.com/",
+        caseStudySlug: "cajamarca",
+        images: [cj1, cj2, cj3, cj4],
+        stack: ["React", "Vite", "React Router v7", "Vercel Functions", "PostgreSQL", "Neon", "Nodemailer", "Vercel"],
+    },
     {
         id: 0,
         slug: "eliots-adventures",

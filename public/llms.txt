@@ -33,6 +33,12 @@ GitHub: https://github.com/danielsangronis1386 | LinkedIn: https://www.linkedin.
 
 ## Case Studies
 
+### Cajamarca.com — bilingual travel guide and CMS
+https://urawake.dev/case-studies/cajamarca
+A destination website for Cajamarca, Peru, in English and Spanish: 19 landmark guides, things to do, food, history, where to stay, getting there, and a travel blog. Prerendered static pages, plus a custom CMS the client uses to edit pages and publish or schedule posts. The client writes in English; the Spanish is generated and checked for freshness before every release. Built from February 2026, live and maintained.
+Stack: React, Vite, React Router v7, Vercel Functions, PostgreSQL, Neon, Nodemailer, Vercel
+Live: https://cajamarca.com/
+
 ### Eliot's Adventures — tour booking website and CRM
 https://urawake.dev/case-studies/eliots-adventures
 Full website and custom booking system for a family-run Puerto Rico tour and taxi service that had no online presence. Built in 4 months (February to June 2026). Results: 100+ bookings and 100+ unique customers in the first four months, roughly 20 hours per month of manual work automated, 130+ waivers digitized, across 389 commits.

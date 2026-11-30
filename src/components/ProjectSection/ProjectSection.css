@@ -60,6 +60,24 @@
   border: 1px solid var(--border);
 }
 
+/* With an odd number of projects the 2-column grid leaves a hole, so the
+   first (newest) card takes the whole row, image beside text so the row
+   stays the height of the others. */
+@media (min-width: 769px) {
+  .project-grid > .project-card:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-grid > .project-card:first-child:nth-last-child(odd) .card-info {
+    border-top: none;
+    border-left: 1px solid var(--border);
+    justify-content: center;
+    padding: 2rem 2.4rem;
+  }
+}
+
 .project-grid.grid-scattered {
   background: transparent;
   border-color: transparent;

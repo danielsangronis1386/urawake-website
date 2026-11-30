@@ -275,7 +275,11 @@
     padding: 1.5rem 0 2rem;
   }
 
+  /* The title runs the full width on phones, so there is no free corner to
+     pin the button to; it sits in the flow above the title instead. */
   .cs-back {
+    position: static;
+    align-self: flex-start;
     padding-left: 1.2rem;
   }
 

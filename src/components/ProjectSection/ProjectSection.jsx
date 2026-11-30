@@ -105,7 +105,7 @@ function ProjectSection() {
             <div className="section-label-vertical">PROJECTS</div>
 
             <div className="project-body">
-            <p className="project-section-subtitle">Four builds for two tour operators in Puerto Rico</p>
+            <p className="project-section-subtitle">Five builds for clients in Puerto Rico and Peru</p>
 
             <p className="project-swipe-hint mono" aria-hidden="true">Swipe to see more →</p>
 
