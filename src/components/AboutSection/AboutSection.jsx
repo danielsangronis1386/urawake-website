@@ -53,12 +53,13 @@ function AboutSection({ asPage = false }) {
                     designing and developing full digital presences for businesses that had none.
                 </p>
                 <p className="about-bio">
-                    My focus is startups and small businesses that need more than just a website.
-                    I build the UI/UX from structure and interaction through to a live, fast, working product.
+                    My focus is tourism: tour operators, activity companies and destinations that need
+                    more than just a website. I build the UI/UX from structure and interaction through
+                    to a live, fast, working product that takes bookings.
                     When a project needs brand direction, I work with my graphic design collaborators
                     and guide the visual direction as creative director.
-                    My business happened to start in tourism and hospitality, and most of my clients
-                    still come from there, but I take on projects across industries.
+                    Every project I've shipped is in travel, from Puerto Rico to Peru, and that's the
+                    work I've chosen to go deep on.
                 </p>
                 <p className="about-bio">
                     What I care about is function. I design websites and systems that are interactive

@@ -1,33 +1,38 @@
 import { useEffect, useRef } from "react";
 import "./ServicesSection.css";
 
-const TAGLINE = "Websites and systems built around how your business runs.";
+const TAGLINE = "Websites that turn travellers into bookings, and keep doing it after launch.";
 
 const SERVICES = [
     {
-        name: "FULL STACK",
-        description: "Web applications written around how your business actually runs, from the database to the screen. No page builders, no templates.",
-        techs: ["REACT /", "NODE.JS /", "DJANGO /", "POSTGRESQL /"],
+        name: "LAUNCH PAGE",
+        description: "One page for a tour, an experience or a new season. It shows travellers what they'll do, why they should go with you, and how to lock in a date, all in the first few seconds on a phone.",
+        techs: ["MORE BOOKINGS /", "CLEAR OFFER /", "FOUND ON GOOGLE /", "BUILT FOR PHONES /"],
     },
     {
-        name: "API INTEGRATION",
-        description: "Your site talking to the tools you already pay for. Stripe takes the payment, your inbox and email platform stay in sync, booking and shipping tools plug in, and webhooks carry the rest.",
-        techs: ["STRIPE /", "GMAIL API /", "REST /", "WEBHOOKS /"],
+        name: "TOUR SITE",
+        description: "A full site for operators with more than one trip. Every tour gets its own page that can rank on Google, with photos, what's included, meeting point and a way to book.",
+        techs: ["A PAGE PER TOUR /", "SEARCH READY /", "ENGLISH + SPANISH /", "BOOK FROM ANY PAGE /"],
     },
     {
-        name: "CRM & TOOLS",
-        description: "Internal platforms that replace the spreadsheet and the inbox. Customers, orders, bookings, and email campaigns, laid out the way your team already works.",
-        techs: ["LEADS /", "BOOKINGS /", "CAMPAIGNS /", "AUTOMATION /"],
+        name: "BOOK DIRECT",
+        description: "Travellers pick a date, pay and get their confirmation on their own, even at 11pm from another time zone. Every direct booking is one you don't pay an OTA commission on. A Puerto Rico tour company we built for went from no website to 100+ bookings in four months.",
+        techs: ["ONLINE PAYMENTS /", "SELF-SERVE BOOKING /", "NO OTA COMMISSION /", "100+ BOOKINGS /"],
+    },
+    {
+        name: "BOOKING CRM",
+        description: "Bookings from your site, Viator and Airbnb in one place instead of three inboxes and a spreadsheet. Confirmation emails turn into bookings on their own, waivers get signed online, and follow-ups go out without you. For one tour operator it took about 20 hours a month of manual work off the schedule.",
+        techs: ["ALL BOOKINGS IN ONE PLACE /", "DIGITAL WAIVERS /", "~20 HRS A MONTH SAVED /", "AUTO FOLLOW-UPS /"],
     },
     {
         name: "BRAND TO WEB",
-        description: "Bring your visual identity, or build one with Janyerlyn first. Either way it ends up as a site that looks like your business and is easy to buy from.",
-        techs: ["IDENTITY → WEB /", "RESPONSIVE /", "MOTION /", "CONVERSION /"],
+        description: "A site that feels like the trip and earns a traveller's trust at first glance. Bring your own identity, or build one with Janyerlyn first.",
+        techs: ["FIRST IMPRESSION /", "TRUST /", "ONE LOOK EVERYWHERE /", "EASY TO BOOK /"],
     },
     {
-        name: "DEPLOYMENT",
-        description: "Launched on Vercel or Heroku with automatic deploys, so a fix or a new page goes live without taking the site down.",
-        techs: ["VERCEL /", "HEROKU /", "NETLIFY /", "CI/CD /"],
+        name: "WEBSITE CARE",
+        description: "We stay on after launch. Hosting, backups, security, updates, small fixes and up to an hour of content changes a month, like new tours, seasonal prices or holiday hours, plus a short report on how the site is doing. Every build includes a 30-day warranty.",
+        techs: ["ALWAYS ONLINE /", "MONTHLY REPORT /", "SEASONAL UPDATES /", "30-DAY WARRANTY /"],
     },
 ];
 
@@ -99,7 +104,7 @@ function ServicesSection() {
         <section className="services-section" id="services" ref={sectionRef}>
             <div className="section-label-vertical">SERVICES</div>
             <div className="services-body">
-                <p className="services-eyebrow mono">What we build</p>
+                <p className="services-eyebrow mono">What we do for you</p>
 
                 {/* Moved out of the hero: this is where a visitor is actually
                     asking what the studio does. Wipes in like the rest. */}

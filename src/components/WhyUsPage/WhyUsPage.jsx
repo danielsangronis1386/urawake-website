@@ -22,8 +22,8 @@ const REASONS = [
     },
     {
         number: "04",
-        title: "WE KNOW TOURISM. WE LEARN EVERYTHING ELSE.",
-        body: "Most of our work has been in tourism and hospitality. We know booking flows, seasonal traffic, and what it takes to convert a visitor into a paying customer. But the approach works across industries and we take on projects outside our lane when the problem is interesting enough.",
+        title: "TOURISM IS ALL WE DO.",
+        body: "Every project we've shipped is in travel, from Puerto Rico to Peru. We know booking flows, OTA confirmation emails, digital waivers, seasonal traffic, and what it takes to turn someone planning a trip into a paid booking. You don't pay for us to learn your industry.",
     },
 ];
 

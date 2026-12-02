@@ -11,7 +11,15 @@ import useParallax from "../../lib/useParallax"
 
 const logo = "/logo.png"
 
-const SLOGAN = "// BUILD CONSCIOUS. CODE AWAKE."
+/* What the studio delivers: moving a business off paper onto one automated
+   system (CRM, clients, suppliers). Two short lines so each fits a phone
+   on one row (the type-out cannot wrap). Delays/durations are in ms. */
+const INTRO_LINES = [
+    { text: "// No more paper trail.", delay: 0, duration: 1100 },
+    { text: "// One system.", delay: 1400, duration: 650 },
+    { text: "// No templates. No page builders.", delay: 2400, duration: 1550 },
+]
+const TYPING_DONE = 4050
 
 /* If nobody interacts, the hero reveals itself anyway. The brand cannot
    depend on a hover that may never come. */
@@ -29,7 +37,7 @@ function HeroSection() {
     const [phase, setPhase] = useState("typing")
     const { live, variant, start, stop } = useGlitchBreaks()
     const logoRef = useRef(null)
-    const typedRef = useRef(null)
+    const eyebrowRef = useRef(null)
     const heroRef = useRef(null)
     const textureRef = useRef(null)
 
@@ -68,13 +76,12 @@ function HeroSection() {
        than the other glyphs and ignores letter-spacing entirely. Measuring the
        laid-out line is the only way the last word is guaranteed to land. */
     useEffect(() => {
-        const el = typedRef.current
-        if (!el) return
+        if (!eyebrowRef.current) return
         let cancelled = false
 
         document.fonts.ready.then(() => {
-            const node = typedRef.current
-            if (cancelled || !node) return
+            if (cancelled || !eyebrowRef.current) return
+            eyebrowRef.current.querySelectorAll(".hero-typed").forEach((node) => {
 
             /* Unclip it, read the laid-out width, put it straight back. All in
                one synchronous block, so nothing paints in between. A Range or
@@ -85,6 +92,7 @@ function HeroSection() {
             node.style.width = prev
 
             if (full > 0) node.style.setProperty("--typed-width", `${full}px`)
+            })
         })
 
         return () => { cancelled = true }
@@ -97,7 +105,7 @@ function HeroSection() {
         // Reduced motion skips the type-out rather than starting elsewhere, so
         // the prerendered markup and the first client render still agree.
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        const t = setTimeout(() => setPhase("ready"), reduced ? 0 : 1900)
+        const t = setTimeout(() => setPhase("ready"), reduced ? 0 : TYPING_DONE)
         return () => clearTimeout(t)
     }, [phase])
 
@@ -143,8 +151,22 @@ function HeroSection() {
 
             {/* MAIN HERO CONTENT */}
             <div className="hero-center">
-                <div className="hero-eyebrow" style={{ "--chars": SLOGAN.length }}>
-                    <span className="hero-typed" ref={typedRef}>{SLOGAN}</span>
+                <div className="hero-eyebrow" ref={eyebrowRef}>
+                    {INTRO_LINES.map((line, i) => (
+                        <div key={line.text}>
+                            <span
+                                className={`hero-typed ${i === INTRO_LINES.length - 1 ? "is-last" : ""}`}
+                                style={{
+                                    "--chars": line.text.length,
+                                    "--delay": `${line.delay}ms`,
+                                    "--dur": `${line.duration}ms`,
+                                    "--done": `${line.delay + line.duration + 200}ms`,
+                                }}
+                            >
+                                {line.text}
+                            </span>
+                        </div>
+                    ))}
                 </div>
 
                 <div
@@ -196,7 +218,7 @@ function HeroSection() {
             {/* The visible pitch lives in its own section after the projects;
                 the page's top-level heading stays here, first in the document. */}
             <h1 className="sr-only">
-                Websites, online stores and booking systems for small businesses.
+                Websites and booking systems for tour operators and travel businesses.
                 URAWAKE Stackhouse, Los Angeles, California, USA.
             </h1>
 

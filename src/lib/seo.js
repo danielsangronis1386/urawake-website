@@ -3,9 +3,9 @@ import { useEffect } from "react";
 export const SITE_URL = "https://urawake.dev";
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image-v2.png`;
 
-export const DEFAULT_TITLE = "URAWAKE Stackhouse | Full Stack Web Development";
+export const DEFAULT_TITLE = "URAWAKE Stackhouse | Websites & Booking Systems for Tour Operators";
 export const DEFAULT_DESCRIPTION =
-    "Full-stack web development based in Los Angeles, CA. React, Node.js, Django, PostgreSQL. Custom websites and digital tools for US small businesses.";
+    "Websites, direct-booking systems and CRMs for tour operators, activity companies and destinations. Brand and code from one studio in Los Angeles, CA.";
 
 function upsertMeta(attr, key, value) {
     const selector = `meta[${attr}="${key}"]`;

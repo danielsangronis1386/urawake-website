@@ -21,7 +21,7 @@ function PitchSection() {
             />
             <div className="pitch">
                 <h2 id="pitch-heading" className="pitch-headline">
-                    Websites, online stores and booking systems for small businesses.
+                    Websites and booking systems for tour operators and travel businesses.
                 </h2>
                 <div className="pitch-actions">
                     <a href="/#estimate" className="pitch-btn" onClick={(e) => jumpTo(e, "estimate")}>

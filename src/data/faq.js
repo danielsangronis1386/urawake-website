@@ -4,15 +4,15 @@
 const FAQ = [
     {
         q: "How much does a website cost?",
-        a: "It depends on what it has to do. Landing pages start around $350, business websites around $700, and CRMs or custom booking systems around $1,800. The estimator below gives you a ballpark range in five questions. The final quote comes after a quick call.",
+        a: "Less than you'd think upfront. You pay a small one-time setup, then a monthly plan that keeps the site running. A page for a single tour is $350 setup and $49 a month, a full tour site $650 and $99 a month, and a site with online booking and payments $950 and $149 a month. Booking CRMs and custom systems start at $1,500 and $199 a month. The estimator below gives you a ballpark in five questions. The final quote comes after a quick call.",
     },
     {
         q: "How long does it take?",
-        a: "A landing page or small business site can be done within a month. Bigger builds take longer: the Eliot's Adventures website and CRM took four months, and the ToursToDo website took about three.",
+        a: "A tour page or a small tour site can be done within a month, so plan it before your busy season. Bigger builds take longer: the Eliot's Adventures website and CRM took four months, and the ToursToDo website took about three.",
     },
     {
         q: "Do you keep working on it after launch?",
-        a: "Yes. We still maintain the systems we built for both of our current clients. A website nobody touches eventually breaks, and we'd rather not let that happen to something we built.",
+        a: "Yes, if you want us to. Website Care is an optional monthly plan that covers hosting, backups, security, updates, small fixes, up to an hour of content changes and a monthly report. We still maintain the booking systems we built for our clients.",
     },
     {
         q: "Can it connect to the tools I already use?",
@@ -20,11 +20,11 @@ const FAQ = [
     },
     {
         q: "Do you only work with tourism businesses?",
-        a: "No. Our first clients happen to be in tourism, but we build for any small business: shops, services, studios. Online stores, booking systems, customer lists and email campaigns work the same way whatever you sell.",
+        a: "Yes, tourism is our focus: tour and activity operators, destination and travel-guide sites, and the hospitality businesses around them. Every project we have shipped is in travel, so we already know booking flows, OTA confirmation emails, digital waivers, seasonal traffic and travellers who book in two languages.",
     },
     {
         q: "Do you work with clients outside Los Angeles?",
-        a: "Yes, across the US and internationally. We're based in Los Angeles, both of our current clients are in Puerto Rico, and the whole project runs remotely over calls and email, in English or Spanish.",
+        a: "Yes, across the US and internationally. We're based in Los Angeles, our projects so far are in Puerto Rico and Peru, and the whole project runs remotely over calls and email, in English or Spanish.",
     },
 ];
 

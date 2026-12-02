@@ -1,21 +1,21 @@
 # URAWAKE Stackhouse
 
-> Web development studio in Los Angeles, California. Full-stack websites, CRMs,
-> and internal tools for small businesses, with a focus on tourism and hospitality.
+> Web development studio in Los Angeles, California, focused on tourism. Websites,
+> direct-booking systems and CRMs for tour operators, activity companies and destinations.
 
-Last updated: 2026-08-29
+Last updated: 2026-12-02
 
 ## What is URAWAKE Stackhouse?
-URAWAKE Stackhouse is a web development studio founded by Daniel Sangronis, based in Los Angeles, California. We design and build full-stack web applications, CRMs, and digital tools for small businesses and startups across the United States.
+URAWAKE Stackhouse is a web development studio founded by Daniel Sangronis, based in Los Angeles, California. We design and build websites, booking systems and CRMs for tour operators, activity companies and destination sites. Every project we have shipped is in travel and tourism.
 
 ## What does URAWAKE Stackhouse build?
 Full-stack web applications, booking systems, internal CRM platforms, marketing websites, and API integrations. We come in at the brand level (identity, design, and development) and deliver a complete, live product.
 
 ## Who is the right client for URAWAKE?
-Small businesses and startups that need more than a template. Our main clientele is in tourism and hospitality, but we work across industries. We're the right fit if you need a partner who can think at the brand level and actually build it.
+Tour and activity operators, destination and travel-guide sites, and the hospitality businesses around them, that need more than a template. Tourism is our niche: we know booking flows, OTA confirmation emails, digital waivers, seasonal traffic and bilingual travellers. We're the right fit if you need a partner who can think at the brand level and actually build it.
 
 ## Where does URAWAKE Stackhouse operate?
-We serve clients across the United States. Most current clients are based in Puerto Rico and California.
+We serve clients across the United States and internationally, in English and Spanish. Our shipped projects are in Puerto Rico and Peru.
 
 ## What does a typical project involve?
 Every project starts with brand and product strategy, then moves into design and development. We build everything to production. No handoffs, no half-finished work.
@@ -25,18 +25,28 @@ Two people. Daniel Sangronis is a web developer and creative director based in L
 GitHub: https://github.com/danielsangronis1386 | LinkedIn: https://www.linkedin.com/in/daniel-sangronis-65210117a/
 
 ## Services
-- Full-stack development (React, Node.js, Django, PostgreSQL)
-- API integration (Stripe, Gmail API, REST, Webhooks)
-- CRM and internal business tools (leads, bookings, campaigns, automation)
-- UI/UX build (Figma to code, responsive, motion-enhanced)
-- Deployment and CI/CD (Vercel, Heroku, Netlify)
+- Launch page: one page for a tour, experience or season, built to get bookings
+- Tour site: a multi-page, search-ready site with a page per tour and booking from every page
+- Book direct: payments and self-serve booking (Stripe, booking flows, automatic confirmations), so direct bookings carry no OTA commission
+- Booking CRM: bookings from the site, Viator and Airbnb in one place, confirmation emails turned into bookings automatically, digital waivers and follow-ups
+- Brand to web: visual identity carried into the site, with Janyerlyn Morales
+- Website care: monthly hosting, backups, security, updates, minor fixes, content changes (new tours, seasonal prices) and a health report; every build includes a 30-day post-launch warranty
+- Built with React, Node.js, Django, PostgreSQL, Stripe and the Gmail API
+
+## Pricing
+Low one-time setup, then a monthly Website Care plan.
+- Starter (one-page site): $350 setup + $49/month
+- Professional (multi-page site): $650 setup + $99/month
+- Booking (site with online booking and payments): $950 setup + $149/month
+- CRMs and custom booking systems: from $1,500 setup + from $199/month
+- Website Care is optional and covers hosting, uptime monitoring, security checks, backups, updates, minor fixes, up to 60 minutes of content changes, support and a monthly report. New features, redesigns and third-party fees are quoted separately.
 
 ## Case Studies
 
-### Cajamarca.com — bilingual travel guide and CMS
+### Cajamarca.com — bilingual travel guide, CMS and tour booking
 https://urawake.dev/case-studies/cajamarca
-A destination website for Cajamarca, Peru, in English and Spanish: 19 landmark guides, things to do, food, history, where to stay, getting there, and a travel blog. Prerendered static pages, plus a custom CMS the client uses to edit pages and publish or schedule posts. The client writes in English; the Spanish is generated and checked for freshness before every release. Built from February 2026, live and maintained.
-Stack: React, Vite, React Router v7, Vercel Functions, PostgreSQL, Neon, Nodemailer, Vercel
+A destination website for Cajamarca, Peru, in English and Spanish: 19 landmark guides, things to do, food, history, lodging, getting there, and a travel blog, with 71 pages prerendered to static HTML. A custom CMS lets the client edit pages and schedule posts; the client writes in English and the Spanish is generated and checked for freshness before every release. A tour booking system holds the card payment until the operator confirms, captures it on confirmation, and releases it on rejection or a missed deadline, with an admin panel for suppliers, payouts in USD and PEN, margins, and signed waivers. 201 automated tests on the booking platform. Site from February 2026, booking system from September 2026.
+Stack: React, Vite, React Router v7, Vercel Functions, PostgreSQL, Stripe, Node.js, Express, Prisma
 Live: https://cajamarca.com/
 
 ### Eliot's Adventures — tour booking website and CRM
@@ -56,7 +66,7 @@ A React storefront replacing a WordPress site, built around how travellers actua
 Stack: React, Vite, React Router v7, CSS Modules, Stripe, Vercel
 Live: https://tourstodopr.com/
 
-### ToursToDo CRM — custom CRM and email automation
+### ToursToDo PR CRM — custom CRM and email automation
 https://urawake.dev/case-studies/tourstodopr
 From zero infrastructure and manual Gmail replies to a fully custom CRM with automated flows, a campaign engine, and an affiliate portal. Manages leads, bookings, customer segments, and affiliate tracking with AI-assisted lead qualification. In production.
 Stack: React, Vite, Recharts, Node.js, Express, Prisma, PostgreSQL, Stripe, SendGrid, Heroku

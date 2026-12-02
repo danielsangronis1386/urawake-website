@@ -27,7 +27,7 @@ export function routeMeta(pathname) {
         return {
             title: "Why Work With Us | URAWAKE Stackhouse — Custom Web Development, Los Angeles",
             description:
-                "Custom-coded websites and CRMs for tourism, hospitality, and small business. Brand and development from one team in Los Angeles, and we stay on after launch.",
+                "Custom-coded websites, booking systems and CRMs for tour operators and travel businesses. Brand and development from one team in Los Angeles, and we stay on after launch.",
             path: "/why-us",
             jsonLd: breadcrumbSchema([
                 { name: "Home", path: "/" },
