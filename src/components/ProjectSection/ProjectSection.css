@@ -127,6 +127,14 @@
     display: none;
   }
 
+  /* While the cards slide out, snapping would chase the moving card (snap
+     areas follow transforms) and the row would scroll along with it, so the
+     cards seem not to leave. Freeze the row and clip them at its edge. */
+  .project-grid.grid-scattered {
+    scroll-snap-type: none;
+    overflow-x: hidden;
+  }
+
   .project-grid > .project-card {
     flex: 0 0 85%;
     scroll-snap-align: start;

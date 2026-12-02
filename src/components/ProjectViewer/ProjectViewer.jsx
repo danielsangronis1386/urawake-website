@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Slide, Thumb } from "./ProjectMedia";
+import { buildSlides } from "./slides";
 import "./ProjectViewer.css";
 
 function ProjectViewer({ project, current, total, onClose, onPrev, onNext }) {
@@ -10,10 +12,11 @@ function ProjectViewer({ project, current, total, onClose, onPrev, onNext }) {
         setSlideIdx(0);
     }, [project.id]);
 
-    const { title, subtitle, description, images, stack, liveUrl, caseStudySlug } = project;
+    const { title, subtitle, description, stack, liveUrl, caseStudySlug } = project;
+    const slides = buildSlides(project);
 
-    const prevSlide = () => setSlideIdx((p) => (p - 1 + images.length) % images.length);
-    const nextSlide = () => setSlideIdx((p) => (p + 1) % images.length);
+    const prevSlide = () => setSlideIdx((p) => (p - 1 + slides.length) % slides.length);
+    const nextSlide = () => setSlideIdx((p) => (p + 1) % slides.length);
 
     return (
         <div className="project-viewer viewer-visible">
@@ -28,13 +31,8 @@ function ProjectViewer({ project, current, total, onClose, onPrev, onNext }) {
                 {/* LEFT: image slider */}
                 <div className="viewer-left">
                     <div className="viewer-slider">
-                        <img
-                            key={slideIdx}
-                            src={images[slideIdx]}
-                            alt={`${title} screenshot ${slideIdx + 1}`}
-                            className="viewer-img"
-                        />
-                        {images.length > 1 && (
+                        <Slide slide={slides[slideIdx]} title={title} index={slideIdx} />
+                        {slides.length > 1 && (
                             <>
                                 <button className="viewer-arrow viewer-arrow-left" onClick={prevSlide} aria-label="Previous image">←</button>
                                 <button className="viewer-arrow viewer-arrow-right" onClick={nextSlide} aria-label="Next image">→</button>
@@ -45,14 +43,8 @@ function ProjectViewer({ project, current, total, onClose, onPrev, onNext }) {
 
                     {/* Thumbnail strip */}
                     <div className="viewer-thumbs">
-                        {images.map((img, i) => (
-                            <div
-                                key={i}
-                                className={`viewer-thumb${i === slideIdx ? " thumb-active" : ""}`}
-                                onClick={() => setSlideIdx(i)}
-                            >
-                                <img src={img} alt={`thumb ${i + 1}`} />
-                            </div>
+                        {slides.map((slide, i) => (
+                            <Thumb key={i} slide={slide} index={i} active={i === slideIdx} onSelect={() => setSlideIdx(i)} />
                         ))}
                     </div>
                 </div>

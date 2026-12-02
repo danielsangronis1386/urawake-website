@@ -16,19 +16,27 @@ import cj1 from "../assets/cajamarca/cajamarca 1.jpg";
 import cj2 from "../assets/cajamarca/cajamarca 2.jpg";
 import cj3 from "../assets/cajamarca/cajamarca 3.jpg";
 import cj4 from "../assets/cajamarca/cajamarca 4.jpg";
+import cjVideo from "../assets/cajamarca/walkthrough.mp4";
+import cjPoster from "../assets/cajamarca/walkthrough-poster.jpg";
+import eaVideo from "../assets/eliots-adventure/walkthrough.mp4";
+import eaPoster from "../assets/eliots-adventure/walkthrough-poster.jpg";
+import twVideo from "../assets/tourstodo-website/walkthrough.mp4";
+import twPoster from "../assets/tourstodo-website/walkthrough-poster.jpg";
 
 const PROJECTS = [
     {
         id: 4,
         slug: "cajamarca",
         title: "Cajamarca",
-        subtitle: "Bilingual Travel Guide + CMS",
-        tagline: "English and Spanish destination guide for Cajamarca, Peru, with a CMS the client edits.",
-        description: "Destination website for Cajamarca, Peru, in English and Spanish. Covers 19 landmarks, things to do, food, history, where to stay, getting there, and a travel blog. Prerendered for speed and search. Includes a custom CMS so the client can edit pages, publish posts, and schedule them without touching code.",
+        subtitle: "Bilingual Travel Guide + CMS + Tour Booking",
+        tagline: "Bilingual travel guide, a CMS the client edits, and tour booking with held card payments.",
+        description: "Destination website for Cajamarca, Peru, in English and Spanish: 19 landmark guides, things to do, food, history, lodging, getting there, and a travel blog, prerendered for speed and search. A custom CMS lets the client edit pages and schedule posts without a developer. A tour booking system holds card payments until the operator confirms, with an admin panel for suppliers, payouts in USD and PEN, and signed waivers.",
         liveUrl: "https://cajamarca.com/",
         caseStudySlug: "cajamarca",
         images: [cj1, cj2, cj3, cj4],
-        stack: ["React", "Vite", "React Router v7", "Vercel Functions", "PostgreSQL", "Neon", "Nodemailer", "Vercel"],
+        video: cjVideo,
+        videoPoster: cjPoster,
+        stack: ["React", "Vite", "React Router v7", "Vercel Functions", "PostgreSQL", "Stripe", "Node.js", "Express", "Prisma"],
     },
     {
         id: 0,
@@ -40,6 +48,8 @@ const PROJECTS = [
         liveUrl: "https://www.eliotsadventures.com/",
         caseStudySlug: "eliots-adventures",
         images: [ea1, ea2, ea3],
+        video: eaVideo,
+        videoPoster: eaPoster,
         stack: ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Prisma", "Stripe", "Gmail API", "Heroku"],
     },
     {
@@ -52,12 +62,14 @@ const PROJECTS = [
         liveUrl: "https://tourstodopr.com/",
         caseStudySlug: "tourstodo-website",
         images: [tw1, tw2, tw3],
+        video: twVideo,
+        videoPoster: twPoster,
         stack: ["React", "Vite", "React Router v7", "CSS Modules", "Stripe", "Vercel"],
     },
     {
         id: 2,
         slug: "tourstodo-crm",
-        title: "ToursToDo CRM",
+        title: "ToursToDo PR CRM",
         subtitle: "Internal Operations Platform",
         tagline: "Custom CRM with automated emails, campaigns and an affiliate portal.",
         description: "Custom CRM built for the ToursToDo operations team. Manages leads, bookings, customer segments, email campaigns, and affiliate tracking. Includes Gmail sync and AI-powered lead qualification.",

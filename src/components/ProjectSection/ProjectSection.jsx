@@ -6,33 +6,26 @@ import ProjectViewer from "../ProjectViewer";
 import PROJECTS from "../../data/projects";
 import CASE_STUDIES from "../../data/casestudies";
 
-// Desktop: cards fly outward diagonally
-const GRID_DIRECTIONS = [
-    { tx: "-120vw", ty: "-120vh", rot: "-10deg" },
-    { tx:  "120vw", ty: "-120vh", rot:  "10deg" },
-    { tx: "-120vw", ty:  "120vh", rot:  "10deg" },
-    { tx:  "120vw", ty:  "120vh", rot: "-10deg" },
-];
+/* Opening a project clears the grid by sliding every card off to the right,
+   one after another. The card nearest the exit leaves first (highest index:
+   bottom-right on desktop, far end of the swipe row on phones), so no card
+   ever slides across another. No rotation: a clean, ordered exit. */
+const SCATTER_STAGGER = 60; // ms between cards
 
-// Mobile: cards fly up or down (no horizontal)
-const GRID_DIRECTIONS_MOBILE = [
-    { tx: "0", ty: "-130vh", rot: "0deg" },
-    { tx: "0", ty: "-130vh", rot: "0deg" },
-    { tx: "0", ty:  "130vh", rot: "0deg" },
-    { tx: "0", ty:  "130vh", rot: "0deg" },
-];
-
-function getScatterStyle(cardIdx, selectedIdx) {
+function getScatterStyle(cardIdx, selectedIdx, total) {
     if (selectedIdx === null) return {};
 
-    const isMobile = window.innerWidth <= 768;
-    const dirs = isMobile ? GRID_DIRECTIONS_MOBILE : GRID_DIRECTIONS;
-    const { tx, ty, rot } = dirs[cardIdx] || dirs[0];
     return {
-        transform: `translate(${tx}, ${ty}) rotate(${rot})`,
+        transform: "translateX(120vw)",
         opacity: 0,
         pointerEvents: "none",
+        transitionDelay: `${(total - 1 - cardIdx) * SCATTER_STAGGER}ms`,
     };
+}
+
+/* On the way back they return in reading order, first card first. */
+function getReturnStyle(cardIdx) {
+    return { transitionDelay: `${cardIdx * SCATTER_STAGGER}ms` };
 }
 
 function ProjectSection() {
@@ -77,7 +70,7 @@ function ProjectSection() {
             setSelected(null);
             setViewerProject(null);
             setClosing(false);
-        }, 650);
+        }, 600 + (PROJECTS.length - 1) * SCATTER_STAGGER);
     }, []);
 
     const goPrev = useCallback(() => {
@@ -113,8 +106,8 @@ function ProjectSection() {
                 <div className={`project-grid${isScattered ? " grid-scattered" : ""}`}>
                     {PROJECTS.map((project, idx) => {
                         const scatterStyle = closing
-                            ? {}
-                            : getScatterStyle(idx, selected);
+                            ? getReturnStyle(idx)
+                            : getScatterStyle(idx, selected, PROJECTS.length);
 
                         return (
                             <ProjectCard
