@@ -8,6 +8,7 @@ import ContactSection from './components/ContactSection';
 import ServicesSection from './components/ServicesSection';
 import PitchSection from './components/PitchSection/PitchSection';
 import FaqSection from './components/FaqSection/FaqSection';
+import PricingSection from './components/PricingSection/PricingSection';
 import ProjectPage from './components/ProjectPage/ProjectPage';
 import CaseStudyPage from './components/CaseStudyPage/CaseStudyPage';
 import ProposalPage from './components/ProposalPage/ProposalPage';
@@ -24,6 +25,7 @@ const SECTION_URLS = {
   hero:     '/',
   projects: '/#projects',
   services: '/#services',
+  pricing:  '/#pricing',
   faq:      '/#faq',
   contact:  '/#contact',
 };
@@ -48,6 +50,7 @@ function HomePage() {
       document.getElementById('hero'),
       document.getElementById('projects'),
       document.getElementById('services'),
+      document.getElementById('pricing'),
       document.getElementById('faq'),
       document.getElementById('about'),
       document.getElementById('contact'),
@@ -76,6 +79,7 @@ function HomePage() {
       <section id="projects"><ProjectSection /></section>
       <PitchSection />
       <ServicesSection />
+      <PricingSection />
       <FaqSection />
       <ContactSection />
       <Footer />

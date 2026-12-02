@@ -1,0 +1,209 @@
+/* ===== PRICING =====
+   Same ledger language as the FAQ: thick white rules, Archivo Black
+   headings, neon green as the one accent. */
+.pricing-section {
+    background: var(--black);
+    color: var(--white);
+    padding-block: clamp(4rem, 8vw, 7rem);
+    padding-inline: clamp(1.2rem, 5vw, 6rem);
+    border-top: 3px solid var(--white);
+}
+
+.pricing-eyebrow {
+    color: var(--neon-green);
+    font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem;
+}
+
+.pricing-title {
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(3.4rem, 14vw, 12rem);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.5rem;
+}
+
+.pricing-lede {
+    max-width: 40rem;
+    margin: 0 0 3rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.6;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 3px solid var(--white);
+}
+
+.pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 2.5vw, 2.5rem);
+    /* Extra room on every card so the featured badge sits above the plan
+       name without pushing that card's price below the others. */
+    padding-top: calc(clamp(1.5rem, 2.5vw, 2.5rem) + 1.75rem);
+    min-width: 0;
+}
+
+.pricing-card + .pricing-card {
+    border-left: 3px solid var(--white);
+}
+
+.pricing-card.is-featured {
+    background: var(--neon-green);
+    color: var(--black);
+}
+
+/* Pinned to the corner so it doesn't push this card's price below the
+   other two. */
+.pricing-badge {
+    position: absolute;
+    top: 1rem;
+    left: clamp(1.5rem, 2.5vw, 2.5rem);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 2px solid currentColor;
+    padding: 0.25rem 0.6rem;
+}
+
+.pricing-name {
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.75rem;
+}
+
+.pricing-price {
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.pricing-amount {
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+}
+
+.pricing-unit {
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.pricing-price {
+    margin-bottom: 1.25rem;
+}
+
+.pricing-note.pricing-footnote {
+    margin: 1.25rem 0 0;
+}
+
+.pricing-pitch {
+    margin: 0 0 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.pricing-list {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border-top: 1px solid currentColor;
+    flex: 1;
+}
+
+.pricing-list li {
+    padding: 0.7rem 0 0.7rem 1.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+    line-height: 1.4;
+}
+
+.pricing-card.is-featured .pricing-list li {
+    border-bottom-color: rgba(0, 0, 0, 0.2);
+}
+
+.pricing-list li::before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    font-family: "Archivo Black", sans-serif;
+    color: var(--neon-green);
+}
+
+.pricing-card.is-featured .pricing-list li::before {
+    color: var(--black);
+}
+
+.pricing-note {
+    margin: 0 0 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.6;
+}
+
+.pricing-cta {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border: 3px solid currentColor;
+    color: inherit;
+    text-decoration: none;
+    font-family: "Archivo Black", sans-serif;
+    text-transform: uppercase;
+    font-size: 1rem;
+    cursor: var(--cursor-pointer, pointer);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pricing-cta:hover,
+.pricing-cta:focus-visible {
+    background: var(--neon-green);
+    color: var(--black);
+    border-color: var(--neon-green);
+}
+
+.pricing-card.is-featured .pricing-cta:hover,
+.pricing-card.is-featured .pricing-cta:focus-visible {
+    background: var(--black);
+    color: var(--neon-green);
+    border-color: var(--black);
+}
+
+@media (max-width: 900px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-card {
+        padding-top: clamp(1.5rem, 2.5vw, 2.5rem);
+    }
+
+    .pricing-card + .pricing-card {
+        border-left: 0;
+        border-top: 3px solid var(--white);
+    }
+
+    /* Cards stack here, so price alignment no longer matters and the badge
+       goes back in the flow instead of crowding the plan name. */
+    .pricing-badge {
+        position: static;
+        align-self: flex-start;
+        margin-bottom: 1rem;
+    }
+}
