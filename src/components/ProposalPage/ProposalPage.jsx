@@ -1,10 +1,12 @@
 import { useParams } from "react-router-dom";
 import Navbar from "../Navbar/Navbar";
 import CajamarcaProposal from "./CajamarcaProposal";
+import SkyToursProposal from "./SkyToursProposal";
 import "./ProposalPage.css";
 
 const PROPOSALS = {
     cajamarca: CajamarcaProposal,
+    skytours: SkyToursProposal,
 };
 
 function ProposalPage() {

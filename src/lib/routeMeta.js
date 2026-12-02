@@ -129,6 +129,10 @@ export function routeMeta(pathname) {
         return { title: "Proposal | URAWAKE Stackhouse", description: "", path, noindex: true };
     }
 
+    if (path.startsWith("/propuestas/")) {
+        return { title: "Propuesta | URAWAKE Stackhouse", description: "", path, noindex: true };
+    }
+
     return notFoundMeta();
 }
 

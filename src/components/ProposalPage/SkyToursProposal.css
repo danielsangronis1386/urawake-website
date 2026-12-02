@@ -1,0 +1,346 @@
+/* ===== Propuesta Sky Tours & Travel Inc. — colores y tipografía del cliente ===== */
+@font-face {
+    font-family: "Open Sans";
+    src: url("../../assets/fonts/OpenSans/OpenSans-latin-wght.woff2") format("woff2");
+    font-weight: 300 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+.st-page {
+    --st-navy: #092C50;
+    --st-blue: #296FC1;
+    --st-orange: #F97101;
+    --st-ink: #1c2a3a;
+    --st-muted: #4a5a6c;
+    --st-tint: #F2F6FB;
+    --st-line: #dbe4ee;
+
+    min-height: 100vh;
+    background: #fff;
+    color: var(--st-ink);
+    font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+/* El sitio pone Archivo Black en mayúsculas a los títulos e Inter a p/span/li;
+   esta página usa la tipografía del cliente en todo. */
+.st-page h1, .st-page h2, .st-page h3, .st-page h4 {
+    font-family: inherit;
+    text-transform: none;
+}
+.st-page p, .st-page span, .st-page li {
+    font-family: inherit;
+}
+
+.st-page a { color: var(--st-blue); }
+.st-page code {
+    font-family: inherit;
+    font-weight: 600;
+    background: rgba(41, 111, 193, 0.1);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+}
+
+.st-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Datos pendientes de completar */
+.st-fill {
+    display: inline;
+    color: #b34f00;
+    background: rgba(249, 113, 1, 0.1);
+    border: 1px dashed var(--st-orange);
+    border-radius: 4px;
+    padding: 0 0.3em;
+    font-weight: 600;
+}
+
+/* 1. PORTADA */
+.st-hero {
+    background: var(--st-navy);
+    color: #fff;
+    padding: 8.5rem 0 5rem;
+}
+.st-kicker {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--st-orange);
+    margin: 0 0 1rem;
+}
+.st-hero-title {
+    font-size: clamp(2.4rem, 6vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.25rem;
+    color: #fff;
+}
+.st-hero-lead {
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    max-width: 40ch;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0 0 1.75rem;
+}
+.st-hero-meta {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0 0 2.25rem;
+}
+.st-hero .st-fill,
+.st-cta .st-fill {
+    color: #ffd2ad;
+    background: rgba(249, 113, 1, 0.18);
+}
+
+/* Botones */
+.st-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.st-page .st-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+.st-page .st-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.st-page .st-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.st-page .st-btn--primary { background: var(--st-orange); color: var(--st-navy); }
+.st-page .st-btn--whatsapp { background: #fff; color: var(--st-navy); }
+.st-page .st-btn--pending { cursor: not-allowed; opacity: 0.85; }
+.st-page .st-btn--pending:hover { transform: none; filter: none; }
+.st-btn .st-fill { color: var(--st-navy); background: rgba(255, 255, 255, 0.5); }
+
+/* Secciones */
+.st-section { padding: 4.5rem 0; }
+.st-section--tint { background: var(--st-tint); }
+.st-num {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--st-blue);
+    margin: 0 0 0.5rem;
+}
+.st-num--light { color: var(--st-orange); }
+.st-h2 {
+    font-size: clamp(1.6rem, 3.4vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--st-navy);
+    margin: 0 0 1.5rem;
+    max-width: 28ch;
+}
+.st-h2--light { color: #fff; }
+.st-h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--st-navy);
+    margin: 2.25rem 0 1rem;
+}
+.st-lead { max-width: 62ch; margin: 0; }
+.st-note { max-width: 62ch; margin: 1.25rem 0 0; }
+
+/* Listas */
+.st-list { margin: 0; padding-left: 1.2rem; }
+.st-list li { margin-bottom: 0.5rem; }
+.st-list li::marker { color: var(--st-blue); }
+.st-list--issues,
+.st-list--check { list-style: none; padding: 0; max-width: 70ch; }
+.st-list--issues li,
+.st-list--check li { position: relative; padding-left: 1.9rem; margin-bottom: 0.85rem; }
+.st-list--issues li::before,
+.st-list--check li::before {
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+.st-list--issues li::before { content: "!"; background: rgba(249, 113, 1, 0.15); color: #b34f00; }
+.st-list--check li::before { content: "✓"; background: rgba(41, 111, 193, 0.14); color: var(--st-blue); }
+
+/* Tarjetas de la solución */
+.st-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+.st-card {
+    background: #fff;
+    border: 1px solid var(--st-line);
+    border-top: 4px solid var(--st-blue);
+    border-radius: 10px;
+    padding: 1.5rem 1.5rem 1rem;
+}
+.st-card h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--st-navy);
+    margin: 0 0 0.85rem;
+}
+.st-card .st-list { font-size: 0.97rem; }
+
+/* 4. Comparación de vídeos */
+/* Cada vídeo ya trae los dos sitios lado a lado, así que va a todo el ancho. */
+.st-compare {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2rem;
+}
+.st-video { margin: 0; }
+.st-video figcaption { margin-bottom: 0.75rem; }
+.st-video-label {
+    display: block;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--st-navy);
+}
+.st-video-text { display: block; color: var(--st-muted); font-size: 0.95rem; }
+.st-video-el,
+.st-video-poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    background: var(--st-navy);
+}
+.st-video-poster {
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 600;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(41, 111, 193, 0.45), transparent 60%),
+        var(--st-navy);
+}
+
+/* 5. Pasos */
+.st-steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 70ch;
+}
+.st-steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 1.25rem 3.25rem;
+}
+.st-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--st-navy);
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+.st-steps strong { color: var(--st-navy); }
+
+/* 6. Inversión */
+.st-table-wrap { overflow-x: auto; max-width: 760px; }
+.st-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+.st-table th,
+.st-table td {
+    text-align: left;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--st-line);
+    vertical-align: top;
+}
+.st-table td:last-child,
+.st-table th:last-child { text-align: right; white-space: nowrap; }
+.st-table thead th {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--st-muted);
+}
+.st-table tfoot th,
+.st-table tfoot td {
+    background: var(--st-navy);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.1rem;
+    border: 0;
+}
+.st-table tfoot .st-fill { color: #ffd2ad; background: rgba(249, 113, 1, 0.18); }
+
+/* 8. FAQ */
+.st-faq { margin: 0; max-width: 70ch; }
+.st-faq > div { padding: 1.1rem 0; border-bottom: 1px solid var(--st-line); }
+.st-faq dt { font-weight: 700; color: var(--st-navy); margin-bottom: 0.35rem; }
+.st-faq dd { margin: 0; }
+
+/* 9. Siguiente paso */
+.st-cta {
+    background: var(--st-navy);
+    color: #fff;
+    padding: 5rem 0 4rem;
+}
+.st-cta-text { color: rgba(255, 255, 255, 0.85); margin: 0 0 2rem; }
+.st-signoff {
+    margin: 2.5rem 0 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+.st-page .st-signoff a { color: #8fbdf0; }
+.st-print {
+    margin-top: 1.5rem;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Móvil */
+@media (max-width: 720px) {
+    .st-container { padding: 0 1rem; }
+    .st-hero { padding: 7rem 0 3.5rem; }
+    .st-section { padding: 3.25rem 0; }
+    .st-actions .st-btn { width: 100%; justify-content: center; flex-wrap: wrap; }
+    .st-table th, .st-table td { padding: 0.75rem 0.6rem; }
+    .st-table td:last-child { white-space: normal; width: 40%; }
+}
+
+@media print {
+    .st-page { font-size: 11pt; }
+    .st-hero { padding-top: 2rem; }
+    .st-section, .st-cta { padding: 1.5rem 0; break-inside: avoid; }
+    .st-hero, .st-cta, .st-table tfoot th, .st-table tfoot td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

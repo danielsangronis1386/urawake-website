@@ -119,6 +119,7 @@ function App() {
       <Route path="/projects/:slug" element={<ProjectPage />} />
       <Route path="/case-studies/:slug" element={<CaseStudyPage />} />
       <Route path="/proposals/:slug" element={<ProposalPage />} />
+      <Route path="/propuestas/:slug" element={<ProposalPage />} />
       <Route path="/team" element={<TeamPage />} />
       <Route path="/why-us" element={<WhyUsPage />} />
       <Route path="/invoices/:slug" element={<InvoicePage />} />

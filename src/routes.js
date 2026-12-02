@@ -4,6 +4,7 @@ import INVOICES from "./components/InvoicePage/invoices";
 import TESTIMONIAL_INVITES from "./data/testimonialInvites";
 
 const PROPOSAL_SLUGS = ["cajamarca"];
+const PROPUESTA_SLUGS = ["skytours"];
 
 /**
  * Every URL this site serves. Drives both the prerender pass and sitemap
@@ -42,6 +43,11 @@ export function getRoutes() {
 
     for (const slug of PROPOSAL_SLUGS) {
         routes.push({ path: `/proposals/${slug}`, indexable: false });
+    }
+
+    // Spanish-language proposals live under /propuestas/.
+    for (const slug of PROPUESTA_SLUGS) {
+        routes.push({ path: `/propuestas/${slug}`, indexable: false });
     }
 
     for (const slug of Object.keys(TESTIMONIAL_INVITES)) {
