@@ -1,9 +1,9 @@
 const CASE_STUDIES = [
     {
-        // DRAFT: every claim here is drawn from the cajamarca-com repository and
-        // its docs (README, cms-publishing, blog-scheduling, translate-content).
-        // No outcome numbers, because none have been measured yet. Daniel to add
-        // results once there is traffic or client feedback to report.
+        // Every claim here was checked against the cajamarca-com and
+        // cajamarca-crm repositories (code, docs, test suite) on 2026-11-30.
+        // Still to add once measured: Lighthouse scores, pages indexed, monthly
+        // visitors (Search Console / Analytics).
         slug: "cajamarca",
         // Real dates. Fed to JSON-LD; never derive these from prose.
         dateStarted: "2026-02-15",
@@ -13,40 +13,58 @@ const CASE_STUDIES = [
         // ran off the page; the full domain stays in metaTitle and liveUrl.
         title: "Cajamarca",
         titleLabelWords: 0,
-        metaTitle: "Cajamarca.com: The Work | Bilingual Travel Guide & CMS | URAWAKE",
-        metaDescription: "How URAWAKE built Cajamarca.com, a bilingual travel guide to Cajamarca, Peru, with 19 landmark guides and a custom CMS the client edits in English.",
-        subtitle: "A bilingual travel guide to Cajamarca, Peru, and the CMS the client uses to run it.",
+        metaTitle: "Cajamarca.com: The Work | Travel Guide, CMS & Tour Booking | URAWAKE",
+        metaDescription: "How URAWAKE built Cajamarca.com: a bilingual travel guide to Cajamarca, Peru, a CMS the client edits, and tour booking with card payments.",
+        subtitle: "A bilingual travel guide to Cajamarca, Peru, the CMS the client runs it with, and a tour booking system with card payments.",
         industry: "Destination Tourism",
         location: "Cajamarca, Peru",
-        duration: "Built from Feb 2026, live and maintained",
+        duration: "Site from Feb 2026, booking system from Sep 2026",
         liveUrl: "https://cajamarca.com/",
-        stack: ["React", "Vite", "React Router v7", "Vercel Functions", "PostgreSQL", "Neon", "Nodemailer", "Vercel"],
+        stack: ["React", "Vite", "React Router v7", "Vercel Functions", "PostgreSQL", "Stripe", "Node.js", "Express", "Prisma"],
         sections: [
             {
                 heading: "The client",
-                body: `Cajamarca.com is a travel guide to Cajamarca, a city in the northern Andes of Peru. It is written for people planning a visit, in English and in Spanish: what to see, what to do, what to eat, the history, where to stay, and how to get there.
+                body: `Cajamarca.com is a travel guide to Cajamarca, a city in the northern Andes of Peru, written for people planning a visit in English and in Spanish.
 
-The client came in with the destination guides they were up against, other city and destination .com sites, and one firm requirement: once the site was live, they had to be able to keep it up to date themselves.`,
+The client had three needs: a guide that could stand next to the other city and destination .com sites, a way to keep it up to date without a developer, and a way to sell local tours online without taking money for trips an operator could not run.`,
             },
             {
-                heading: "The problem",
-                body: `A destination guide is a lot of content, and it never stops changing. New posts, updated opening details, seasonal events. If every change has to go through a developer, the guide goes stale.
-
-Most of that content also has to exist twice, once in English and once in Spanish, and stay in step. The client writes in English and did not want to maintain a second language by hand.`,
+                heading: "What we delivered",
+                body: `Design and development of a bilingual travel guide, a CMS so the client edits it without a developer, and a tour booking system with operator confirmation and card payments.`,
             },
             {
-                heading: "What we built",
-                body: `A public site and the CMS behind it.
+                heading: "The site",
+                body: `19 landmark guides, plus pages for things to do, food, history, lodging, getting there, and a travel blog, in English and Spanish.
 
-The public site is React, prerendered to static HTML on every route, so pages load fast and search engines read them in full. It covers 19 landmark guides, things to do, food, history, where to stay, getting there, and a travel blog. It takes no bookings, no payments and no personal data from visitors, which keeps it simple to run and secure by default.
+71 pages are prerendered to static HTML, so every route loads fast and search engines read the full content.
 
-The CMS lets the client sign in, edit pages, and write blog posts. Every save is committed back to the site's repository and published by the same build as any other change, so there is a full history of every edit and nothing reaches the live site except through that build. A post can be scheduled: give it a future date and it stays off the site and out of the sitemap until that day.
-
-The Spanish is produced for the client. They write in English, a translation step generates the Spanish, and the human translations that already existed were kept exactly as they were. A check runs before every release and blocks it if any Spanish page has fallen behind its English version.`,
+The brand system is built on six Nazca-derived icons (the volute, the water flow, the crested hound, the coil figure, the condor and the sun disc), with a banner pair and an email template drawn from the same set.`,
             },
             {
-                heading: "Where it stands",
-                body: `The site is live at cajamarca.com and the CMS is in the client's hands, with 663 commits behind it since February 2026.`,
+                heading: "The CMS",
+                body: `The client signs in, edits pages and writes posts. Every save is committed to the repository and published through the normal build, so each edit has a history.
+
+Posts with a future date stay off the site and out of the sitemap until that day.
+
+The client writes in English and a translation step produces the Spanish. The human translations that already existed were preserved, and a pre-release check blocks any deploy where a Spanish page has fallen behind its English version.`,
+            },
+            {
+                heading: "The booking system",
+                body: `Travelers pay by card and the amount is held, not charged. The operator gets a link on their phone to confirm or reject the booking. A confirmation captures the payment; a rejection or a missed deadline releases the hold and returns the seats.
+
+Failed Stripe calls are retried automatically and flagged in the admin panel as "needs attention", so no booking stays stuck.
+
+The admin panel covers suppliers, bookings, payouts in USD and PEN, and the margin on every booking. Travelers sign their waiver on a page that embeds their drawn signature in the PDF.
+
+A demo mode runs on seeded data with test-card instructions and is kept out of search engines, so the client can try the whole flow without real charges.`,
+            },
+            {
+                heading: "Results",
+                body: `Cajamarca.com is live, and the client runs the CMS on their own.
+
+More than 680 commits since February 2026 across the site and the booking platform.
+
+201 automated tests on the booking platform, covering the confirm, reject and expire flows and recovery from Stripe failures. The booking flow has been verified end to end in Stripe test mode.`,
             },
         ],
     },
@@ -173,7 +191,7 @@ The CRM launched alongside the public website and handled over 100 bookings and 
         dateStarted: "2026-05-01",
         datePublished: "2026-08-09",
         dateModified: "2026-10-06",
-        title: "Tours ToDo Website",
+        title: "Tours ToDo PR",
         titleLabelWords: 0,
         metaTitle: "ToursToDo PR: The Work | Tour Operator Website | URAWAKE",
         metaDescription: "How URAWAKE rebuilt the ToursToDo Puerto Rico website: a React tour catalog with filters, island guide content, and a Stripe booking flow, replacing a WordPress site.",
@@ -208,9 +226,9 @@ Routing runs on React Router v7, styles are scoped per component, and the whole 
         dateStarted: "2025-12-10",
         datePublished: "2026-06-22",
         dateModified: "2026-10-06",
-        title: "Tours ToDo PR",
-        titleLabelWords: 0,
-        metaTitle: "ToursToDo PR: The Work | Custom CRM & Email Automation | URAWAKE",
+        title: "Tours ToDo PR CRM",
+        titleLabelWords: 3,
+        metaTitle: "ToursToDo PR CRM: The Work | Custom Operations Platform & Email Automation | URAWAKE",
         metaDescription: "How URAWAKE built a custom CRM from scratch for a Puerto Rico adventure tour operator. Automated bookings, drip sequences, affiliate portal, and 8 integrations in one system.",
         subtitle: "From zero infrastructure and manual Gmail replies to a fully custom CRM with automated flows, campaign engine, and affiliate portal",
         industry: "Adventure Tourism",
