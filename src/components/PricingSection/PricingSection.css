@@ -33,9 +33,13 @@
     line-height: 1.6;
 }
 
+/* The 3px gap shows the grid's white through as the rules between cards,
+   so the lines stay right at 4, 2 or 1 columns. */
 .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    background: var(--white);
     border: 3px solid var(--white);
 }
 
@@ -48,10 +52,7 @@
        name without pushing that card's price below the others. */
     padding-top: calc(clamp(1.5rem, 2.5vw, 2.5rem) + 1.75rem);
     min-width: 0;
-}
-
-.pricing-card + .pricing-card {
-    border-left: 3px solid var(--white);
+    background: var(--black);
 }
 
 .pricing-card.is-featured {
@@ -77,7 +78,15 @@
     font-size: clamp(1.4rem, 2.2vw, 2rem);
     text-transform: uppercase;
     letter-spacing: -0.01em;
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.4rem;
+}
+
+.pricing-for {
+    margin: 0 0 1.25rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
 }
 
 .pricing-price {
@@ -90,7 +99,7 @@
 
 .pricing-amount {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-size: clamp(2.8rem, 4vw, 4.5rem);
     line-height: 0.9;
     letter-spacing: -0.03em;
 }
@@ -185,6 +194,30 @@
     border-color: var(--black);
 }
 
+/* Four across, the names and "for" lines wrap to different heights; reserve
+   two lines of each so every price sits on the same row. */
+@media (min-width: 1281px) {
+    .pricing-name {
+        line-height: 1;
+        min-height: 2em;
+    }
+
+    .pricing-for {
+        line-height: 1.35;
+        min-height: 2.7em;
+    }
+}
+
+@media (max-width: 1280px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pricing-amount {
+        font-size: clamp(2.8rem, 6vw, 4.5rem);
+    }
+}
+
 @media (max-width: 900px) {
     .pricing-grid {
         grid-template-columns: 1fr;
@@ -192,11 +225,6 @@
 
     .pricing-card {
         padding-top: clamp(1.5rem, 2.5vw, 2.5rem);
-    }
-
-    .pricing-card + .pricing-card {
-        border-left: 0;
-        border-top: 3px solid var(--white);
     }
 
     /* Cards stack here, so price alignment no longer matters and the badge

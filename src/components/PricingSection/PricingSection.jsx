@@ -1,44 +1,58 @@
 import "./PricingSection.css";
 
-// Affordable setup, then a monthly plan that keeps the site running. The
-// numbers here must match the projectType options in
-// ContactSection/estimator.js (price = setup, monthly = plan).
+// Each plan adds one thing to the one before it, so a visitor can see where
+// they fit and where they can grow. Setup prices must match the projectType
+// options in ContactSection/estimator.js.
 const PLANS = [
     {
-        name: "Starter",
-        monthly: "$49",
+        name: "Tour Page",
         setup: "$350",
-        pitch: "One page for a tour or experience that turns visitors into bookings.",
+        forWho: "For one tour or experience",
+        pitch: "One page that sells one tour and sends inquiries to your inbox.",
         includes: [
-            "A focused page for one tour or experience",
-            "Booking or inquiry form straight to your inbox",
-            "Set up to be found on Google",
-            "Looks right on every phone",
+            "Photos, what's included and meeting point",
+            "Inquiry form straight to your inbox",
+            "Found on Google, built for phones",
         ],
     },
     {
-        name: "Professional",
-        monthly: "$99",
+        name: "Tour Website",
         setup: "$650",
-        pitch: "A full site for an operator with more than one tour.",
+        forWho: "For operators with several tours",
+        pitch: "A full site with its own page for every tour you run.",
         includes: [
-            "A page for each tour you run",
-            "Forms and the tools you already use, connected",
+            "A page per tour, each one ready for Google",
             "Edit your own tours and prices",
-            "Set up to be found on Google",
+            "Inquiry forms on every page",
+            "Built for phones",
         ],
         featured: true,
     },
     {
-        name: "Booking",
-        monthly: "$149",
+        name: "Booking Website",
         setup: "$950",
-        pitch: "Take bookings and deposits online, without a third-party commission.",
+        forWho: "For operators who sell on their own site",
+        pitch: "Travellers book and pay on your site. You see every booking in one dashboard.",
         includes: [
-            "Everything in Professional",
-            "Booking calendar with availability",
-            "Online payments and deposits",
+            "Everything in Tour Website",
+            "Booking calendar with dates and spots",
+            "Online payments and deposits, no OTA commission",
+            "Dashboard to confirm, cancel or refund",
             "Confirmation and reminder emails",
+        ],
+    },
+    {
+        name: "Booking + CRM",
+        setup: "$1,500",
+        forWho: "For operators on several channels or with a team",
+        pitch: "Bookings from your site and every travel partner you sell through, plus your customers and waivers, in one system.",
+        includes: [
+            "Everything in Booking Website",
+            "Bookings from Viator, Airbnb and other partners pulled in automatically",
+            "Digital waivers",
+            "Customer history and automatic follow-ups",
+            "Email campaigns and sales reports",
+            "Logins for your team",
         ],
     },
 ];
@@ -49,7 +63,8 @@ function PricingSection() {
             <p className="pricing-eyebrow mono">Plans</p>
             <h2 id="pricing-heading" className="pricing-title">PRICING</h2>
             <p className="pricing-lede">
-                One price to build your site, paid once.
+                Pick the plan that matches how you sell. Each one adds one thing to the
+                last, and you pay once to build it.
             </p>
 
             <div className="pricing-grid">
@@ -60,9 +75,10 @@ function PricingSection() {
                     >
                         {plan.featured && <span className="pricing-badge mono">Most popular</span>}
                         <h3 className="pricing-name">{plan.name}</h3>
+                        <p className="pricing-for mono">{plan.forWho}</p>
                         <p className="pricing-price">
+                            <span className="pricing-unit mono">from</span>
                             <span className="pricing-amount">{plan.setup}</span>
-                            <span className="pricing-unit mono">one-time</span>
                         </p>
                         <p className="pricing-pitch">{plan.pitch}</p>
                         <ul className="pricing-list">
@@ -78,9 +94,9 @@ function PricingSection() {
             </div>
 
             <p className="pricing-note pricing-footnote">
-                Optional Website Care (hosting, backups, updates and small edits) from $49 a month.
-                Need a booking CRM or a custom system? Those start at $1,500. New features,
-                redesigns and third-party fees are quoted separately.
+                Prices are a one-time setup. Optional Website Care (hosting, backups, updates
+                and small edits) from $49 a month. Need something fully custom? We quote it
+                after a call. Third-party fees are separate.
             </p>
         </section>
     );

@@ -23,10 +23,10 @@ export const STEPS = {
         question: "WHAT TYPE OF PROJECT DO YOU NEED?",
         type: "single",
         options: [
-            { value: "landing",   label: "Page for one tour or experience", price: 350,  monthly: 49  },
-            { value: "business",  label: "Tour operator website",           price: 650,  monthly: 99  },
-            { value: "ecommerce", label: "Online booking & payments",       price: 950,  monthly: 149 },
-            { value: "crm",       label: "Booking CRM / dashboard",         price: 1500, monthly: 199 },
+            { value: "landing",   label: "Tour Page",                       price: 350,  monthly: 49  },
+            { value: "business",  label: "Tour Website",                    price: 650,  monthly: 99  },
+            { value: "ecommerce", label: "Booking Website",                 price: 950,  monthly: 149 },
+            { value: "crm",       label: "Booking + CRM",                   price: 1500, monthly: 199 },
             { value: "custom",    label: "Custom booking platform",         price: 2000, monthly: 249 },
             { value: "other",     label: "Other",                           price: 500,  monthly: 99  },
         ],
@@ -136,7 +136,7 @@ export const STEPS = {
         type: "multi",
         options: [
             { value: "leads",      label: "Trip inquiries / leads",          price: 150 },
-            { value: "bookings",   label: "Bookings (site, Viator, Airbnb)", price: 250, monthly: 20 },
+            { value: "bookings",   label: "Bookings (site and travel partners)", price: 250, monthly: 20 },
             { value: "customers",  label: "Customer records",                price: 100 },
             { value: "inventory",  label: "Tour availability",               price: 150 },
             { value: "campaigns",  label: "Email campaigns",                 price: 250, monthly: 20 },

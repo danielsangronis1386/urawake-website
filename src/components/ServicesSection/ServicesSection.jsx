@@ -21,7 +21,7 @@ const SERVICES = [
     },
     {
         name: "BOOKING CRM",
-        description: "Bookings from your site, Viator and Airbnb in one place instead of three inboxes and a spreadsheet. Confirmation emails turn into bookings on their own, waivers get signed online, and follow-ups go out without you. For one tour operator it took about 20 hours a month of manual work off the schedule.",
+        description: "Bookings from your site and every travel partner, like Viator and Airbnb, in one place instead of a pile of inboxes and a spreadsheet. Confirmation emails turn into bookings on their own, waivers get signed online, and follow-ups go out without you. For one tour operator it took about 20 hours a month of manual work off the schedule.",
         techs: ["ALL BOOKINGS IN ONE PLACE /", "DIGITAL WAIVERS /", "~20 HRS A MONTH SAVED /", "AUTO FOLLOW-UPS /"],
     },
     {

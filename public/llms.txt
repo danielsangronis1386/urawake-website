@@ -28,7 +28,7 @@ GitHub: https://github.com/danielsangronis1386 | LinkedIn: https://www.linkedin.
 - Launch page: one page for a tour, experience or season, built to get bookings
 - Tour site: a multi-page, search-ready site with a page per tour and booking from every page
 - Book direct: payments and self-serve booking (Stripe, booking flows, automatic confirmations), so direct bookings carry no OTA commission
-- Booking CRM: bookings from the site, Viator and Airbnb in one place, confirmation emails turned into bookings automatically, digital waivers and follow-ups
+- Booking CRM: bookings from the site and travel partners such as Viator and Airbnb in one place, confirmation emails turned into bookings automatically, digital waivers and follow-ups
 - Brand to web: visual identity carried into the site, with Janyerlyn Morales
 - Website care: monthly hosting, backups, security, updates, minor fixes, content changes (new tours, seasonal prices) and a health report; every build includes a 30-day post-launch warranty
 - Built with React, Node.js, Django, PostgreSQL, Stripe and the Gmail API
