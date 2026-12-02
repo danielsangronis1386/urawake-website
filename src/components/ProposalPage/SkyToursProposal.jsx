@@ -1,4 +1,35 @@
 import "./SkyToursProposal.css";
+import imgTourstodo from "../../assets/tourstodo-website/tours2do 1.jpg";
+import imgEliots from "../../assets/eliots-adventure/eliots 1.jpg";
+import imgCajamarca from "../../assets/cajamarca/cajamarca 1.jpg";
+
+// Textos basados en las descripciones de src/data/casestudies.js.
+const PORTAFOLIO = [
+    {
+        nombre: "Tours ToDo PR",
+        lugar: "Puerto Rico",
+        img: imgTourstodo,
+        texto: "Reemplazamos su sitio de WordPress por un catálogo de tours con filtros, guías de la isla y reservas con pago en línea. El caso más parecido al de Sky Tours.",
+        sitio: "https://tourstodopr.com/",
+        caso: "/case-studies/tourstodo-website",
+    },
+    {
+        nombre: "Eliot's Adventures",
+        lugar: "Puerto Rico",
+        img: imgEliots,
+        texto: "De no tener presencia en línea a un sitio de reservas con CRM en 4 meses: más de 100 reservas y unas 20 horas de trabajo al mes automatizadas.",
+        sitio: "https://www.eliotsadventures.com/",
+        caso: "/case-studies/eliots-adventures",
+    },
+    {
+        nombre: "Cajamarca.com",
+        lugar: "Cajamarca, Perú",
+        img: imgCajamarca,
+        texto: "Guía de viaje bilingüe de Cajamarca, con un panel que el cliente administra y reservas de tours con pago con tarjeta.",
+        sitio: "https://cajamarca.com/",
+        caso: "/case-studies/cajamarca",
+    },
+];
 
 /**
  * Propuesta privada para Sky Tours & Travel Inc. (/propuestas/skytours).
@@ -8,14 +39,19 @@ import "./SkyToursProposal.css";
  * envíe al cliente con un hueco sin que se note.
  */
 const DATOS = {
-    preparadoPor: "Daniel Sangronis · URAWAKE Stackhouse",
+    preparadoPor: "URAWAKE Stackhouse",
     correo: "info@urawake.dev",
     portafolio: "https://urawake.dev",
 
     fecha: "2 de diciembre de 2026",
     validaHasta: "1 de enero de 2027",
 
-    demoUrl: null,      // URL de la demo en vivo
+    demoUrl: "https://skytours-demo.vercel.app/",
+
+    // Stripe: el pago inicial cobra $489.50 = $475 + comisión de tarjeta.
+    pagoInicialUrl: "https://buy.stripe.com/dRm5kCa717p90B3gQTdwc0e",
+    pagoInicialConTarjeta: "$489.50",
+    mantenimientoUrl: "https://buy.stripe.com/00w8wOenhgZJabD7gjdwc0d",
     // Cada vídeo ya muestra "Sitio actual" y "Nuevo sitio" lado a lado.
     // Deben servirse desde este dominio (la CSP bloquea YouTube/Vimeo).
     videos: [
@@ -46,10 +82,10 @@ const DATOS = {
     rondasRevision: "2",
     semanasTotal: "3",
 
-    precioDesarrollo: "$1,000 USD",
+    precioDesarrollo: "$950 USD",
     precioMigracion: "Incluido",
-    total: "$1,000 USD",
-    formaPago: "50 % ($500) al aprobar la propuesta y 50 % ($500) al publicar el sitio.",
+    total: "$950 USD",
+    formaPago: "50 % ($475) al aprobar la propuesta y 50 % ($475) al publicar el sitio.",
     // Mismo precio que Website Care del plan "Tour Website" en urawake.dev.
     mantenimientoMes: "$99",
     cambiosMes: "hasta 1 hora de",
@@ -131,7 +167,7 @@ function WhatsAppButton() {
 
 const ACEPTAR_MAILTO =
     `mailto:${DATOS.correo}?subject=${encodeURIComponent("Aceptamos la propuesta — Sky Tours & Travel Inc.")}` +
-    `&body=${encodeURIComponent("Hola Daniel,\n\nAceptamos la propuesta del nuevo sitio web. ¿Cuál es el siguiente paso?\n\nSky Tours & Travel Inc.")}`;
+    `&body=${encodeURIComponent("Hola,\n\nAceptamos la propuesta del nuevo sitio web. ¿Cuál es el siguiente paso?\n\nSky Tours & Travel Inc.")}`;
 
 function SkyToursProposal() {
     return (
@@ -248,10 +284,43 @@ function SkyToursProposal() {
                 </div>
             </section>
 
-            {/* 5. PROCESO */}
+            {/* PORTAFOLIO */}
             <section className="st-section st-section--tint">
                 <div className="st-container">
                     <p className="st-num">04</p>
+                    <h2 className="st-h2">Nuestro trabajo en turismo</h2>
+                    <p className="st-lead">
+                        Todos nuestros proyectos son para empresas de viajes y turismo. Estos son algunos sitios que ya
+                        están funcionando:
+                    </p>
+                    <div className="st-folio">
+                        {PORTAFOLIO.map((p) => (
+                            <article key={p.nombre} className="st-folio-card">
+                                <img src={p.img} alt={`Sitio web de ${p.nombre}`} loading="lazy" className="st-folio-img" />
+                                <div className="st-folio-body">
+                                    <h3 className="st-folio-name">{p.nombre}</h3>
+                                    <p className="st-folio-place">{p.lugar}</p>
+                                    <p className="st-folio-text">{p.texto}</p>
+                                    <p className="st-folio-links">
+                                        <a href={p.sitio} target="_blank" rel="noopener noreferrer">Ver el sitio ↗</a>
+                                        <a href={p.caso} target="_blank" rel="noopener noreferrer">Ver el caso (en inglés) ↗</a>
+                                    </p>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                    <div className="st-pay">
+                        <a href="/#projects" target="_blank" rel="noopener noreferrer" className="st-btn st-btn--outline">
+                            Ver todo el portafolio ↗
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            {/* 5. PROCESO */}
+            <section className="st-section">
+                <div className="st-container">
+                    <p className="st-num">05</p>
                     <h2 className="st-h2">Cómo trabajaremos</h2>
                     <ol className="st-steps">
                         <li><strong>Aprobación</strong> de la propuesta y pago inicial.</li>
@@ -274,9 +343,9 @@ function SkyToursProposal() {
             </section>
 
             {/* 6. INVERSIÓN */}
-            <section className="st-section">
+            <section className="st-section st-section--tint">
                 <div className="st-container">
-                    <p className="st-num">05</p>
+                    <p className="st-num">06</p>
                     <h2 className="st-h2">Inversión</h2>
                     <div className="st-table-wrap">
                         <table className="st-table">
@@ -299,18 +368,32 @@ function SkyToursProposal() {
                         </table>
                     </div>
                     <p className="st-note"><strong>Forma de pago:</strong> {v(DATOS.formaPago, "p. ej., 50 % al aprobar y 50 % al publicar")}</p>
+                    <div className="st-pay">
+                        <a href={DATOS.pagoInicialUrl} target="_blank" rel="noopener noreferrer" className="st-btn st-btn--primary">
+                            Pagar el 50 % inicial →
+                        </a>
+                        <p className="st-pay-note">
+                            Pago seguro con Stripe. Con tarjeta se cobran {DATOS.pagoInicialConTarjeta}: los $475 más la
+                            comisión de procesamiento de la tarjeta.
+                        </p>
+                    </div>
                     <p className="st-note">
                         <strong>Mantenimiento mensual (opcional):</strong> {v(DATOS.mantenimientoMes, "PRECIO")}/mes.
                         Incluye alojamiento, copias de seguridad, actualizaciones y {v(DATOS.cambiosMes, "N")} cambios
                         de contenido al mes.
                     </p>
+                    <div className="st-pay">
+                        <a href={DATOS.mantenimientoUrl} target="_blank" rel="noopener noreferrer" className="st-btn st-btn--outline">
+                            Suscribirse al mantenimiento ({DATOS.mantenimientoMes}/mes)
+                        </a>
+                    </div>
                 </div>
             </section>
 
             {/* 7. QUÉ NECESITAMOS */}
-            <section className="st-section st-section--tint">
+            <section className="st-section">
                 <div className="st-container">
-                    <p className="st-num">06</p>
+                    <p className="st-num">07</p>
                     <h2 className="st-h2">Qué necesitamos de ustedes</h2>
                     <ul className="st-list st-list--check">
                         <li>Correo de contacto y horario de atención.</li>
@@ -324,9 +407,9 @@ function SkyToursProposal() {
             </section>
 
             {/* 8. FAQ */}
-            <section className="st-section">
+            <section className="st-section st-section--tint">
                 <div className="st-container">
-                    <p className="st-num">07</p>
+                    <p className="st-num">08</p>
                     <h2 className="st-h2">Preguntas frecuentes</h2>
                     <dl className="st-faq">
                         <div>
@@ -352,13 +435,18 @@ function SkyToursProposal() {
             {/* 9. SIGUIENTE PASO */}
             <section className="st-cta">
                 <div className="st-container">
-                    <p className="st-num st-num--light">08</p>
+                    <p className="st-num st-num--light">09</p>
                     <h2 className="st-h2 st-h2--light">¿Empezamos?</h2>
                     <p className="st-cta-text">Escríbanos y lo ponemos en marcha esta misma semana.</p>
                     <div className="st-actions">
+                        <a href={DATOS.pagoInicialUrl} target="_blank" rel="noopener noreferrer" className="st-btn st-btn--primary">
+                            Aceptar y pagar el 50 % →
+                        </a>
                         <WhatsAppButton />
-                        <a href={ACEPTAR_MAILTO} className="st-btn st-btn--primary">Aceptar propuesta</a>
                     </div>
+                    <p className="st-cta-alt">
+                        ¿Prefieren aceptar por correo? <a href={ACEPTAR_MAILTO}>Escríbanos aquí</a>.
+                    </p>
                     <p className="st-signoff">
                         {DATOS.preparadoPor} ·{" "}
                         <a href={`mailto:${DATOS.correo}`}>{DATOS.correo}</a> ·{" "}

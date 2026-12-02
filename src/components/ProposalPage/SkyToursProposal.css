@@ -120,6 +120,16 @@
 .st-page .st-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .st-page .st-btn--primary { background: var(--st-orange); color: var(--st-navy); }
 .st-page .st-btn--whatsapp { background: #fff; color: var(--st-navy); }
+.st-page .st-btn--outline {
+    background: transparent;
+    color: var(--st-navy);
+    box-shadow: inset 0 0 0 2px var(--st-navy);
+}
+.st-page .st-btn--outline:focus-visible { outline-color: var(--st-blue); }
+.st-pay { margin: 1rem 0 0; }
+.st-pay-note { font-size: 0.88rem; color: var(--st-muted); margin: 0.6rem 0 0; max-width: 62ch; }
+.st-cta-alt { margin: 1rem 0 0; font-size: 0.92rem; color: rgba(255, 255, 255, 0.7); }
+.st-page .st-cta-alt a { color: #8fbdf0; }
 .st-page .st-btn--pending { cursor: not-allowed; opacity: 0.85; }
 .st-page .st-btn--pending:hover { transform: none; filter: none; }
 .st-btn .st-fill { color: var(--st-navy); background: rgba(255, 255, 255, 0.5); }
@@ -344,3 +354,34 @@
         print-color-adjust: exact;
     }
 }
+
+/* Portafolio */
+.st-folio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+.st-folio-card {
+    background: #fff;
+    border: 1px solid var(--st-line);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.st-folio-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 1px solid var(--st-line);
+}
+.st-folio-body { padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+.st-folio-name { font-size: 1.1rem; font-weight: 700; color: var(--st-navy); margin: 0; }
+.st-folio-place { font-size: 0.85rem; color: var(--st-muted); margin: 0.15rem 0 0.75rem; }
+.st-folio-text { font-size: 0.95rem; margin: 0 0 1rem; flex: 1; }
+.st-folio-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0; font-size: 0.92rem; font-weight: 600; }
+.st-folio-links a { text-decoration: none; }
+.st-folio-links a:hover { text-decoration: underline; }
