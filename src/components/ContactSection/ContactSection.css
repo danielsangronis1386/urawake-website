@@ -241,11 +241,29 @@
   letter-spacing: -0.02em;
 }
 
-.contact-cta-arrow {
-  width: clamp(4rem, 8vw, 10rem);
-  height: clamp(5rem, 10vw, 12rem);
+.contact-cta-arrow-btn {
   align-self: flex-end;
   flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: var(--cursor-pointer);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-cta-arrow-btn:hover {
+  transform: translateY(0.5rem);
+}
+
+.contact-cta-arrow-btn:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 6px;
+}
+
+.contact-cta-arrow {
+  display: block;
+  width: clamp(4rem, 8vw, 10rem);
+  height: clamp(5rem, 10vw, 12rem);
 }
 
 .contact-form-row {
@@ -254,6 +272,12 @@
   gap: 5rem;
   padding: 4rem 4rem 6rem;
   border-top: 2px solid #000;
+  background: #fff;
+}
+
+/* Land with breathing room above the first question */
+.contact-right {
+  scroll-margin-top: 2rem;
 }
 
 /* ===== RESPONSIVE ===== */

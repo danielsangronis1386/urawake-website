@@ -263,6 +263,29 @@
   color: rgba(0, 0, 0, 0.5);
 }
 
+.est-setup {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.est-setup .mono {
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.est-setup strong {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+}
+
 .est-summary {
   display: flex;
   flex-direction: column;
@@ -356,6 +379,48 @@
 }
 
 .est-reset:hover { opacity: 0.6; }
+
+/* ===== LEAD FORM UNDER THE RESULT ===== */
+.est-lead,
+.est-sent {
+  margin-top: 0.5rem;
+  padding-top: 1.75rem;
+  border-top: 2px solid #000;
+}
+
+/* The form spaces its children with a flex gap, so pull the hint up under
+   the heading. The sent message has no gap, so it needs normal spacing. */
+.est-lead .est-question {
+  margin-bottom: -0.6rem;
+}
+
+.est-sent .est-question {
+  margin: 0 0 0.75rem;
+}
+
+.est-lead .est-submit {
+  align-self: flex-start;
+}
+
+.est-textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+  line-height: 1.5;
+}
+
+.est-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.est-result-links {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {

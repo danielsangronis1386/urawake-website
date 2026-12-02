@@ -8,6 +8,8 @@ function LeadEstimator() {
     const [direction, setDirection] = useState("forward");
     const [path, setPath] = useState(["projectType"]);
     const [copied, setCopied] = useState(false);
+    const [lead, setLead] = useState({ name: "", email: "", phone: "", message: "", website: "" });
+    const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
     const done = stepIndex === path.length;
     const currentStepId = path[stepIndex];
@@ -53,17 +55,45 @@ function LeadEstimator() {
         setAnswers({});
         setPath(["projectType"]);
         setCopied(false);
+        setStatus("idle");
         goTo(0, "back");
+    };
+
+    const handleLeadChange = (e) => {
+        setLead((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+        if (status === "error") setStatus("idle");
+    };
+
+    const handleSubmit = async (e, estimate, summary) => {
+        e.preventDefault();
+        if (!e.currentTarget.checkValidity()) {
+            e.currentTarget.reportValidity();
+            return;
+        }
+        setStatus("sending");
+        try {
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: "estimate", ...lead, estimate, summary }),
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            setStatus("sent");
+        } catch {
+            setStatus("error");
+        }
     };
 
     const buildText = (estimate, summary) => [
         `URAWAKE Stackhouse: project estimate`,
         ``,
-        `Ballpark range: ${formatPrice(estimate.low)} to ${formatPrice(estimate.high)}`,
+        `Setup (one-time): ${formatPrice(estimate.low)} to ${formatPrice(estimate.high)}`,
+        `Website Care (optional): ${formatPrice(estimate.monthly)}/month`,
         ``,
         ...summary.map((r) => `${r.question}\n${r.answer}`),
         ``,
-        `This is a ballpark range. Final quote after a quick call.`,
+        `Website Care is optional. It covers hosting, security, backups, updates and small content changes.`,
+        `This is a ballpark. Final quote after a quick call.`,
         `info@urawake.dev`,
     ].join("\n");
 
@@ -88,10 +118,15 @@ function LeadEstimator() {
         return (
             <div className="est" data-state="result">
                 <div className="est-result est-anim-forward">
-                    <p className="est-eyebrow mono">Ballpark range</p>
+                    <p className="est-eyebrow mono">One-time setup</p>
 
                     <p className="est-price">
                         {formatPrice(estimate.low)} <span className="est-price-sep">to</span> {formatPrice(estimate.high)}
+                    </p>
+
+                    <p className="est-setup">
+                        <span className="mono">Optional: Website Care</span>
+                        <strong>{formatPrice(estimate.monthly)}/month</strong>
                     </p>
 
                     <ul className="est-summary">
@@ -104,29 +139,118 @@ function LeadEstimator() {
                     </ul>
 
                     <p className="est-disclaimer">
-                        This is a ballpark range based on your answers. Final quote after a quick call.
+                        The setup is what you pay once to get the site built. Website Care
+                        is a separate, optional monthly plan for hosting, security, backups,
+                        updates and small content changes. This is a ballpark based on your
+                        answers. Final quote after a quick call.
                     </p>
 
-                    <div className="est-result-actions">
+                    {status === "sent" ? (
+                        <div className="est-sent" role="status">
+                            <h3 className="est-question">GOT IT, {lead.name.split(" ")[0].toUpperCase()}.</h3>
+                            <p className="est-hint">
+                                Your estimate is in my inbox. I'll reply to {lead.email} within
+                                one business day to set up a quick call.
+                            </p>
+                        </div>
+                    ) : (
+                        <form
+                            className="est-form est-lead"
+                            onSubmit={(e) => handleSubmit(e, estimate, summary)}
+                            noValidate
+                        >
+                            <h3 className="est-question">LIKE WHAT YOU SEE?</h3>
+                            <p className="est-hint">
+                                Send me this estimate and I'll get back to you within one business day.
+                            </p>
+
+                            <div className="est-field-row">
+                                <div className="est-field">
+                                    <label className="est-label mono" htmlFor="est-name">
+                                        Name <span aria-hidden="true">*</span>
+                                    </label>
+                                    <input
+                                        id="est-name" name="name" type="text" required maxLength={120}
+                                        className="est-input" autoComplete="name"
+                                        value={lead.name} onChange={handleLeadChange}
+                                        disabled={status === "sending"}
+                                    />
+                                </div>
+                                <div className="est-field">
+                                    <label className="est-label mono" htmlFor="est-email">
+                                        Email <span aria-hidden="true">*</span>
+                                    </label>
+                                    <input
+                                        id="est-email" name="email" type="email" required maxLength={200}
+                                        className="est-input" autoComplete="email"
+                                        value={lead.email} onChange={handleLeadChange}
+                                        disabled={status === "sending"}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="est-field">
+                                <label className="est-label mono" htmlFor="est-phone">
+                                    Phone or WhatsApp <span className="est-optional">(optional)</span>
+                                </label>
+                                <input
+                                    id="est-phone" name="phone" type="tel" maxLength={40}
+                                    className="est-input" autoComplete="tel"
+                                    value={lead.phone} onChange={handleLeadChange}
+                                    disabled={status === "sending"}
+                                />
+                            </div>
+
+                            <div className="est-field">
+                                <label className="est-label mono" htmlFor="est-message">
+                                    Anything else? <span className="est-optional">(optional)</span>
+                                </label>
+                                <textarea
+                                    id="est-message" name="message" rows={3} maxLength={2000}
+                                    className="est-input est-textarea"
+                                    value={lead.message} onChange={handleLeadChange}
+                                    disabled={status === "sending"}
+                                />
+                            </div>
+
+                            {/* Honeypot: hidden from people, bots fill it in. */}
+                            <input
+                                type="text" name="website" tabIndex={-1} autoComplete="off"
+                                className="est-honeypot" aria-hidden="true"
+                                value={lead.website} onChange={handleLeadChange}
+                            />
+
+                            {status === "error" && (
+                                <p className="est-error" role="alert">
+                                    That didn't send. Try again, or{" "}
+                                    <a
+                                        className="est-error-link"
+                                        href="#"
+                                        onClick={(e) => { e.preventDefault(); handleEmail(estimate, summary); }}
+                                    >
+                                        email it to me instead
+                                    </a>.
+                                </p>
+                            )}
+
+                            <button type="submit" className="est-submit" disabled={status === "sending"}>
+                                {status === "sending" ? "SENDING..." : "SEND MY ESTIMATE"}
+                            </button>
+                        </form>
+                    )}
+
+                    <div className="est-result-links">
                         <button
                             type="button"
-                            className="est-submit"
+                            className="est-reset mono"
                             onClick={() => handleCopy(estimate, summary)}
                         >
-                            {copied ? "COPIED!" : "COPY ESTIMATE"}
+                            {copied ? "Copied!" : "Copy estimate"}
                         </button>
-                        <button
-                            type="button"
-                            className="est-submit est-submit--outline"
-                            onClick={() => handleEmail(estimate, summary)}
-                        >
-                            SEND VIA EMAIL
+                        <button type="button" className="est-reset mono" onClick={restart}>
+                            Start over
                         </button>
                     </div>
-
-                    <button type="button" className="est-reset mono" onClick={restart}>
-                        Start over
-                    </button>
                 </div>
             </div>
         );

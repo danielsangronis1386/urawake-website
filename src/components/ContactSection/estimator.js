@@ -1,5 +1,11 @@
 /* ===== LEAD ESTIMATOR: BRANCHING PATHS BY PROJECT TYPE ===== */
 
+// Pricing model: a low one-time setup fee, then a monthly Website Care plan.
+// Each option can add to either:
+//   price   = one-time setup
+//   monthly = added to the monthly plan (things we host and keep running)
+// The projectType numbers must match PricingSection/PricingSection.jsx.
+
 // After projectType is selected, this determines the question sequence
 export const PATHS = {
     landing:   ["projectType", "landing_goal",      "design", "landing_features",  "timeline"],
@@ -17,12 +23,12 @@ export const STEPS = {
         question: "WHAT TYPE OF PROJECT DO YOU NEED?",
         type: "single",
         options: [
-            { value: "landing",   label: "Landing Page",            price: 350  },
-            { value: "business",  label: "Business Website",        price: 700  },
-            { value: "ecommerce", label: "E-commerce Store",        price: 1400 },
-            { value: "crm",       label: "CRM / Dashboard",         price: 1800 },
-            { value: "custom",    label: "Custom Web Application",  price: 2200 },
-            { value: "other",     label: "Other",                   price: 600  },
+            { value: "landing",   label: "Page for one tour or experience", price: 350,  monthly: 49  },
+            { value: "business",  label: "Tour operator website",           price: 650,  monthly: 99  },
+            { value: "ecommerce", label: "Online booking & payments",       price: 950,  monthly: 149 },
+            { value: "crm",       label: "Booking CRM / dashboard",         price: 1500, monthly: 199 },
+            { value: "custom",    label: "Custom booking platform",         price: 2000, monthly: 249 },
+            { value: "other",     label: "Other",                           price: 500,  monthly: 99  },
         ],
     },
 
@@ -33,10 +39,10 @@ export const STEPS = {
         question: "WHAT'S THE MAIN GOAL OF THIS PAGE?",
         type: "single",
         options: [
-            { value: "leads",       label: "Capture leads",        price: 0   },
-            { value: "product",     label: "Showcase a product",   price: 100 },
-            { value: "event",       label: "Promote an event",     price: 0   },
-            { value: "appointment", label: "Book appointments",    price: 200 },
+            { value: "leads",       label: "Get trip inquiries",         price: 0  },
+            { value: "product",     label: "Show off a tour",            price: 0  },
+            { value: "event",       label: "Promote an event or season", price: 0  },
+            { value: "appointment", label: "Take bookings",              price: 100, monthly: 20 },
         ],
     },
     landing_features: {
@@ -46,11 +52,11 @@ export const STEPS = {
         hint: "Select all that apply, or skip.",
         type: "multi",
         options: [
-            { value: "form",        label: "Contact / lead form",  price: 150 },
-            { value: "video",       label: "Video background",     price: 200 },
-            { value: "newsletter",  label: "Email newsletter",     price: 150 },
-            { value: "analytics",   label: "Analytics setup",      price: 100 },
-            { value: "multilang",   label: "Spanish + English",    price: 300 },
+            { value: "form",        label: "Inquiry form",       price: 0   },
+            { value: "video",       label: "Video background",   price: 100 },
+            { value: "newsletter",  label: "Email newsletter",   price: 50,  monthly: 10 },
+            { value: "analytics",   label: "Analytics setup",    price: 0   },
+            { value: "multilang",   label: "Spanish + English",  price: 150, monthly: 10 },
         ],
     },
 
@@ -61,9 +67,9 @@ export const STEPS = {
         question: "HOW MANY PAGES DO YOU NEED?",
         type: "single",
         options: [
-            { value: "2-5",  label: "2 to 5 pages",  price: 200 },
-            { value: "6-10", label: "6 to 10 pages", price: 500 },
-            { value: "10+",  label: "More than 10",  price: 900 },
+            { value: "2-5",  label: "2 to 5 pages",  price: 0   },
+            { value: "6-10", label: "6 to 10 pages", price: 200 },
+            { value: "10+",  label: "More than 10",  price: 400, monthly: 20 },
         ],
     },
     business_features: {
@@ -73,40 +79,40 @@ export const STEPS = {
         hint: "Select all that apply, or skip.",
         type: "multi",
         options: [
-            { value: "blog",       label: "Blog",                  price: 200 },
-            { value: "cms",        label: "Content management",    price: 350 },
-            { value: "booking",    label: "Booking / scheduling",  price: 450 },
-            { value: "gallery",    label: "Gallery or portfolio",  price: 150 },
-            { value: "multilang",  label: "Spanish + English",     price: 300 },
-            { value: "payments",   label: "Payments",              price: 350 },
+            { value: "blog",       label: "Blog",                       price: 50  },
+            { value: "cms",        label: "Content management",         price: 0,   monthly: 10 },
+            { value: "booking",    label: "Tour booking calendar",      price: 100, monthly: 20 },
+            { value: "gallery",    label: "Gallery or portfolio",       price: 0   },
+            { value: "multilang",  label: "Spanish + English",          price: 150, monthly: 10 },
+            { value: "payments",   label: "Online payments / deposits", price: 100, monthly: 20 },
         ],
     },
 
-    // ── E-COMMERCE ──
+    // ── ONLINE BOOKING ──
     ecommerce_products: {
         id: "ecommerce_products",
         label: "Catalog",
-        question: "HOW MANY PRODUCTS WILL YOU SELL?",
+        question: "HOW MANY TOURS OR EXPERIENCES WILL YOU SELL?",
         type: "single",
         options: [
-            { value: "1-20",  label: "1 to 20",   price: 0   },
-            { value: "21-100",label: "21 to 100", price: 300 },
-            { value: "100+",  label: "100+",      price: 700 },
+            { value: "1-20",   label: "1 to 20",   price: 0   },
+            { value: "21-100", label: "21 to 100", price: 200, monthly: 20 },
+            { value: "100+",   label: "100+",      price: 400, monthly: 50 },
         ],
     },
     ecommerce_features: {
         id: "ecommerce_features",
         label: "Features",
-        question: "WHAT DOES YOUR STORE NEED?",
+        question: "WHAT DOES YOUR BOOKING FLOW NEED?",
         hint: "Select all that apply, or skip.",
         type: "multi",
         options: [
-            { value: "inventory",   label: "Inventory management", price: 400 },
-            { value: "discounts",   label: "Discount codes",       price: 200 },
-            { value: "reviews",     label: "Reviews",              price: 150 },
-            { value: "subscriptions", label: "Subscriptions",      price: 500 },
-            { value: "multilang",   label: "Spanish + English",    price: 300 },
-            { value: "analytics",   label: "Sales analytics",      price: 250 },
+            { value: "inventory",     label: "Availability and capacity", price: 0   },
+            { value: "discounts",     label: "Promo codes",               price: 50  },
+            { value: "reviews",       label: "Traveller reviews",         price: 50  },
+            { value: "subscriptions", label: "Passes / memberships",      price: 200, monthly: 20 },
+            { value: "multilang",     label: "Spanish + English",         price: 150, monthly: 10 },
+            { value: "analytics",     label: "Sales analytics",           price: 100 },
         ],
     },
 
@@ -117,9 +123,9 @@ export const STEPS = {
         question: "HOW MANY PEOPLE WILL USE IT?",
         type: "single",
         options: [
-            { value: "1-5",  label: "1 to 5",   price: 0   },
-            { value: "6-20", label: "6 to 20",  price: 400 },
-            { value: "20+",  label: "More than 20", price: 900 },
+            { value: "1-5",  label: "1 to 5",       price: 0   },
+            { value: "6-20", label: "6 to 20",      price: 300, monthly: 50  },
+            { value: "20+",  label: "More than 20", price: 600, monthly: 100 },
         ],
     },
     crm_manages: {
@@ -129,11 +135,11 @@ export const STEPS = {
         hint: "Select all that apply.",
         type: "multi",
         options: [
-            { value: "leads",      label: "Leads / prospects",    price: 300 },
-            { value: "bookings",   label: "Bookings / orders",    price: 400 },
-            { value: "customers",  label: "Customer records",     price: 250 },
-            { value: "inventory",  label: "Inventory",            price: 350 },
-            { value: "campaigns",  label: "Email campaigns",      price: 450 },
+            { value: "leads",      label: "Trip inquiries / leads",          price: 150 },
+            { value: "bookings",   label: "Bookings (site, Viator, Airbnb)", price: 250, monthly: 20 },
+            { value: "customers",  label: "Customer records",                price: 100 },
+            { value: "inventory",  label: "Tour availability",               price: 150 },
+            { value: "campaigns",  label: "Email campaigns",                 price: 250, monthly: 20 },
         ],
     },
     crm_features: {
@@ -143,11 +149,12 @@ export const STEPS = {
         hint: "Select all that apply, or skip.",
         type: "multi",
         options: [
-            { value: "email",     label: "Gmail / email sync",   price: 350 },
-            { value: "stripe",    label: "Stripe payments",      price: 300 },
-            { value: "reporting", label: "Reports and charts",   price: 400 },
-            { value: "whatsapp",  label: "WhatsApp",             price: 300 },
-            { value: "api",       label: "Other API connections",price: 400 },
+            { value: "email",     label: "Gmail / email sync",    price: 200, monthly: 10 },
+            { value: "stripe",    label: "Stripe payments",       price: 150, monthly: 10 },
+            { value: "reporting", label: "Reports and charts",    price: 200 },
+            { value: "whatsapp",  label: "WhatsApp",              price: 200, monthly: 20 },
+            { value: "waivers",   label: "Digital waivers",       price: 150, monthly: 10 },
+            { value: "api",       label: "Other API connections", price: 250, monthly: 20 },
         ],
     },
 
@@ -158,10 +165,10 @@ export const STEPS = {
         question: "WHAT KIND OF APPLICATION?",
         type: "single",
         options: [
-            { value: "saas",      label: "SaaS tool",            price: 500 },
-            { value: "marketplace", label: "Marketplace",        price: 800 },
-            { value: "booking",   label: "Booking platform",     price: 600 },
-            { value: "internal",  label: "Internal tool",        price: 300 },
+            { value: "saas",        label: "Software for tour operators", price: 500 },
+            { value: "marketplace", label: "Tour marketplace",            price: 800, monthly: 50 },
+            { value: "booking",     label: "Booking platform",            price: 600 },
+            { value: "internal",    label: "Internal tool",               price: 300 },
         ],
     },
     custom_features: {
@@ -171,12 +178,12 @@ export const STEPS = {
         hint: "Select all that apply, or skip.",
         type: "multi",
         options: [
-            { value: "auth",      label: "User authentication",  price: 300 },
-            { value: "payments",  label: "Payments",             price: 350 },
-            { value: "realtime",  label: "Real-time updates",    price: 500 },
-            { value: "ai",        label: "AI features",          price: 700 },
-            { value: "api",       label: "API integrations",     price: 350 },
-            { value: "admin",     label: "Admin panel",          price: 550 },
+            { value: "auth",      label: "User authentication", price: 200 },
+            { value: "payments",  label: "Payments",            price: 200, monthly: 10 },
+            { value: "realtime",  label: "Real-time updates",   price: 400, monthly: 20 },
+            { value: "ai",        label: "AI features",         price: 500, monthly: 30 },
+            { value: "api",       label: "API integrations",    price: 250, monthly: 20 },
+            { value: "admin",     label: "Admin panel",         price: 400 },
         ],
     },
 
@@ -187,9 +194,9 @@ export const STEPS = {
         question: "DO YOU ALREADY HAVE A DESIGN?",
         type: "single",
         options: [
-            { value: "yes",      label: "Yes, I have one",       price: 0   },
-            { value: "no",       label: "No, but I have ideas",  price: 150 },
-            { value: "included", label: "Need full design",      price: 450 },
+            { value: "yes",      label: "Yes, I have one",      price: 0   },
+            { value: "no",       label: "No, but I have ideas", price: 0   },
+            { value: "included", label: "Need full design",     price: 150 },
         ],
     },
     timeline: {
@@ -197,11 +204,12 @@ export const STEPS = {
         label: "Timeline",
         question: "WHAT'S YOUR EXPECTED TIMELINE?",
         type: "single",
+        // Rush only touches the setup fee, never the monthly plan.
         options: [
-            { value: "asap",     label: "ASAP",            multiplier: 1.2  },
-            { value: "month",    label: "Within a month",  multiplier: 1.05 },
-            { value: "quarter",  label: "2 to 3 months",   multiplier: 1    },
-            { value: "flexible", label: "Flexible",        multiplier: 0.95 },
+            { value: "asap",     label: "ASAP",           multiplier: 1.15 },
+            { value: "month",    label: "Within a month", multiplier: 1    },
+            { value: "quarter",  label: "2 to 3 months",  multiplier: 1    },
+            { value: "flexible", label: "Flexible",       multiplier: 1    },
         ],
     },
 };
@@ -209,7 +217,14 @@ export const STEPS = {
 const round50 = (n) => Math.round(n / 50) * 50;
 
 export function calculateEstimate(answers, path) {
-    let base = 0;
+    let setup = 0;
+    let monthly = 0;
+
+    const add = (opt) => {
+        if (!opt) return;
+        setup += opt.price ?? 0;
+        monthly += opt.monthly ?? 0;
+    };
 
     for (const stepId of path) {
         const step = STEPS[stepId];
@@ -219,21 +234,21 @@ export function calculateEstimate(answers, path) {
 
         if (step.type === "multi") {
             for (const v of (Array.isArray(val) ? val : [])) {
-                base += step.options.find((o) => o.value === v)?.price ?? 0;
+                add(step.options.find((o) => o.value === v));
             }
         } else {
-            const opt = step.options.find((o) => o.value === val);
-            if (opt?.price) base += opt.price;
+            add(step.options.find((o) => o.value === val));
         }
     }
 
     const timelineOpt = STEPS.timeline.options.find((o) => o.value === answers.timeline);
-    const multiplier = timelineOpt?.multiplier ?? 1;
-    const total = base * multiplier;
+    const total = setup * (timelineOpt?.multiplier ?? 1);
 
+    // The low end never drops under the plan's listed setup price.
     return {
-        low:  round50(total * 0.9),
-        high: round50(total * 1.15),
+        low:  round50(total),
+        high: round50(total * 1.2),
+        monthly,
     };
 }
 
