@@ -165,6 +165,10 @@ function WhatsAppButton() {
     );
 }
 
+const VISITA_WHATSAPP =
+    `https://wa.me/${DATOS.whatsapp}?text=` +
+    encodeURIComponent("Hola, nos gustaría agendar una visita en nuestra oficina para ver la propuesta del nuevo sitio. ¿Qué día les queda bien?");
+
 const ACEPTAR_MAILTO =
     `mailto:${DATOS.correo}?subject=${encodeURIComponent("Aceptamos la propuesta — Sky Tours & Travel Inc.")}` +
     `&body=${encodeURIComponent("Hola,\n\nAceptamos la propuesta del nuevo sitio web. ¿Cuál es el siguiente paso?\n\nSky Tours & Travel Inc.")}`;
@@ -215,12 +219,20 @@ function SkyToursProposal() {
                     <p className="st-num">02</p>
                     <h2 className="st-h2">La solución: un sitio nuevo hecho a la medida de Sky Tours</h2>
                     <p className="st-lead">
-                        Ya tenemos una demo funcional con su marca (logo, colores y tipografía de su brand book) y
-                        con <strong>sus 72 viajes reales</strong>, migrados desde el sitio actual.
+                        Ya tenemos una demo funcional con su marca (logo, colores y tipografía del brand book que
+                        preparamos para Sky Tours) y con <strong>sus 72 viajes reales</strong>, migrados desde el sitio actual.
                     </p>
 
                     <h3 className="st-h3">Qué incluye</h3>
                     <div className="st-grid">
+                        <article className="st-card">
+                            <h4>Brand book de Sky Tours</h4>
+                            <ul className="st-list">
+                                <li>Un brand book hecho por nosotros para Sky Tours: logo, paleta de colores y tipografía.</li>
+                                <li>Es la base del diseño del sitio nuevo, y les sirve también para redes sociales, folletos y anuncios.</li>
+                                <li>Se lo entregamos junto con el sitio.</li>
+                            </ul>
+                        </article>
                         <article className="st-card">
                             <h4>Catálogo de viajes</h4>
                             <ul className="st-list">
@@ -428,6 +440,13 @@ function SkyToursProposal() {
                             <dt>¿Cómo añado un viaje nuevo?</dt>
                             <dd>{v(DATOS.nuevoViaje, "DEFINIR: incluido en el mantenimiento / nos lo envían y lo publicamos en X días")}</dd>
                         </div>
+                        <div>
+                            <dt>¿Podemos reunirnos en persona?</dt>
+                            <dd>
+                                Sí. Nuestro equipo está en Los Ángeles: podemos visitarlos en su oficina, mostrarles la demo y
+                                responder todas sus preguntas. <a href={VISITA_WHATSAPP} target="_blank" rel="noopener noreferrer">Agenden una cita por WhatsApp</a>.
+                            </dd>
+                        </div>
                     </dl>
                 </div>
             </section>
@@ -447,6 +466,16 @@ function SkyToursProposal() {
                     <p className="st-cta-alt">
                         ¿Prefieren aceptar por correo? <a href={ACEPTAR_MAILTO}>Escríbanos aquí</a>.
                     </p>
+                    <div className="st-visit">
+                        <h3 className="st-visit-title">¿Prefieren conversarlo en persona?</h3>
+                        <p className="st-visit-text">
+                            Estamos en Los Ángeles. Podemos visitarlos en su oficina, mostrarles la demo en vivo y
+                            responder todas sus preguntas antes de decidir.
+                        </p>
+                        <a href={VISITA_WHATSAPP} target="_blank" rel="noopener noreferrer" className="st-btn st-btn--whatsapp">
+                            Agendar una visita →
+                        </a>
+                    </div>
                     <p className="st-signoff">
                         {DATOS.preparadoPor} ·{" "}
                         <a href={`mailto:${DATOS.correo}`}>{DATOS.correo}</a> ·{" "}
