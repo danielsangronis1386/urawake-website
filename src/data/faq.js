@@ -7,6 +7,10 @@ const FAQ = [
         a: "Less than you'd think upfront. You pay a small one-time setup, then a monthly plan that keeps the site running. A page for a single tour is $350 setup and $49 a month, a full tour site $650 and $99 a month, and a site with online booking and payments $950 and $149 a month. Booking CRMs and custom systems start at $1,500 and $199 a month. The estimator below gives you a ballpark in five questions. The final quote comes after a quick call.",
     },
     {
+        q: "Why not just use FareHarbor, Bokun or Peek?",
+        a: "Those platforms work, and if you already use one we can build your site around it. The difference is who owns the sale. Booking platforms usually take a fee on every booking, from you or from your traveller, and the checkout looks like theirs, not yours. With a booking system we build, payments go straight to your own Stripe account with no per-booking cut from us (only Stripe's standard card fee), the customer list stays yours, and the dashboard and CRM work the way your operation does. At a few hundred bookings a year, those per-booking fees can add up to more than the build itself.",
+    },
+    {
         q: "How long does it take?",
         a: "A tour page or a small tour site can be done within a month, so plan it before your busy season. Bigger builds take longer: the Eliot's Adventures website and CRM took four months, and the ToursToDo website took about three.",
     },

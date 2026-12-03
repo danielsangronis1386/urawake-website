@@ -17,6 +17,9 @@ Tour and activity operators, destination and travel-guide sites, and the hospita
 ## Where does URAWAKE Stackhouse operate?
 We serve clients across the United States and internationally, in English and Spanish. Our shipped projects are in Puerto Rico and Peru.
 
+## Why build a booking system instead of using FareHarbor, Bokun or Peek?
+Those platforms work, and if a client already uses one we build the site around it. The difference is who owns the sale. Booking platforms usually take a fee on every booking, from the operator or the traveller, and the checkout carries their branding. With a booking system URAWAKE builds, payments go straight to the operator's own Stripe account with no per-booking cut from us (only Stripe's standard card fee), the customer list stays with the operator, and the dashboard and CRM fit how the operation runs. At a few hundred bookings a year, per-booking fees can add up to more than the build.
+
 ## What does a typical project involve?
 Every project starts with brand and product strategy, then moves into design and development. We build everything to production. No handoffs, no half-finished work.
 
