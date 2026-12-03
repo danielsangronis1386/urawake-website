@@ -14,7 +14,7 @@ const CASE_STUDIES = [
         title: "Cajamarca",
         titleLabelWords: 0,
         metaTitle: "Cajamarca.com: The Work | Travel Guide, CMS & Tour Booking | URAWAKE",
-        metaDescription: "How URAWAKE built Cajamarca.com: a bilingual travel guide to Cajamarca, Peru, a CMS the client edits, and tour booking with card payments.",
+        metaDescription: "How URAWAKE built Cajamarca.com: a brand identity from scratch, a bilingual travel guide to Cajamarca, Peru, a CMS the client edits, and tour booking with card payments.",
         subtitle: "A bilingual travel guide to Cajamarca, Peru, the CMS the client runs it with, and a tour booking system with card payments.",
         industry: "Destination Tourism",
         location: "Cajamarca, Peru",
@@ -30,15 +30,19 @@ The client had three needs: a guide that could stand next to the other city and 
             },
             {
                 heading: "What we delivered",
-                body: `Design and development of a bilingual travel guide, a CMS so the client edits it without a developer, and a tour booking system with operator confirmation and card payments.`,
+                body: `A brand identity designed from scratch, plus design and development of a bilingual travel guide, a CMS so the client edits it without a developer, and a tour booking system with operator confirmation and card payments.`,
             },
             {
                 heading: "The site",
                 body: `19 landmark guides, plus pages for things to do, food, history, lodging, getting there, and a travel blog, in English and Spanish.
 
-71 pages are prerendered to static HTML, so every route loads fast and search engines read the full content.
+71 pages are prerendered to static HTML, so every route loads fast and search engines read the full content.`,
+            },
+            {
+                heading: "The brand",
+                body: `Cajamarca.com started without a visual identity, so we designed one from scratch.
 
-The brand system is built on six Nazca-derived icons (the volute, the water flow, the crested hound, the coil figure, the condor and the sun disc), with a banner pair and an email template drawn from the same set.`,
+The brand system is built on six Nazca-derived icons (the volute, the water flow, the crested hound, the coil figure, the condor and the sun disc), with a banner pair and an email template drawn from the same set. The site, the booking pages and the emails all speak in that one visual language.`,
             },
             {
                 heading: "The CMS",
@@ -78,7 +82,7 @@ More than 680 commits since February 2026 across the site and the booking platfo
         title: "Eliot's Adventures",
         titleLabelWords: 0,
         metaTitle: "Eliot's Adventures: The Work | Full-Stack Tour Booking System | URAWAKE",
-        metaDescription: "How URAWAKE built a complete tour booking website and CRM for a Puerto Rico tour operator. 100+ bookings, ~20 hours/month automated, from zero online presence.",
+        metaDescription: "How URAWAKE built the brand identity, tour booking website and CRM for a Puerto Rico tour operator. 100+ bookings, ~20 hours/month automated, from zero online presence.",
         subtitle: "From zero online presence to a fully operational tour booking system in 4 months.",
         industry: "Tourism & Hospitality",
         location: "Puerto Rico",
@@ -108,8 +112,12 @@ There was no customer history, no analytics, no way to know which tours were dri
 The business was working. The system holding it together was not.`,
             },
             {
+                heading: "The brand",
+                body: `Before any code, the business needed a face. We designed the Eliot's Adventures brand identity from scratch, starting with the logo, and carried it through the website, the CRM, the waivers and the PDF quotes, so every touchpoint a customer sees looks like the same company.`,
+            },
+            {
                 heading: "What we built",
-                body: `We built two connected systems: a public-facing website and an internal CRM, both designed from scratch.
+                body: `On top of the new brand we built two connected systems: a public-facing website and an internal CRM, both designed from scratch.
 
 The public website launched with 9 fully detailed tour pages, each with pricing, itineraries, photos, and reviews. Customers can book and pay directly through Stripe. Airport, cruise port, and ferry transfers are bookable the same way. Digital waivers are sent via QR code and completed online before the tour date. An SEO-optimized blog drives organic traffic. The site is prerendered for performance and includes full structured data.
 
@@ -123,7 +131,7 @@ Staff accounts with JWT authentication let multiple team members access the syst
 
 The manual time savings are real. With dozens of bookings per month at an estimated 15 minutes of manual intake, follow-up, and entry each, the automation accounts for roughly 20 hours per month returned to the owners. Airbnb and Viator email parsing and automatic waiver collection add further savings that are harder to quantify but immediately visible in their day-to-day.
 
-The business went from zero online presence to a fully operational booking system in 4 months.`,
+The business went from no logo and zero online presence to a recognizable brand and a fully operational booking system in 4 months.`,
             },
             {
                 heading: "Key integrations",
@@ -194,7 +202,7 @@ The CRM launched alongside the public website and handled over 100 bookings and 
         title: "Tours ToDo PR",
         titleLabelWords: 0,
         metaTitle: "ToursToDo PR: The Work | Tour Operator Website | URAWAKE",
-        metaDescription: "How URAWAKE rebuilt the ToursToDo Puerto Rico website: a React tour catalog with filters, island guide content, and a Stripe booking flow, replacing a WordPress site.",
+        metaDescription: "How URAWAKE refreshed the ToursToDo Puerto Rico brand and rebuilt its website: a React tour catalog with filters, island guide content, and a Stripe booking flow, replacing a WordPress site.",
         subtitle: "Replacing a WordPress site with a React storefront built around how travellers actually pick a tour",
         industry: "Adventure Tourism",
         location: "Puerto Rico",
@@ -211,6 +219,10 @@ The same engagement produced their internal CRM. This is the half a traveller se
             {
                 heading: "The problem",
                 body: `A tour operator's website has one job: get a visitor from "I have three days in Puerto Rico" to a booked seat. The WordPress site made that path longer than it needed to be, and every change to it meant working around the theme rather than with it.`,
+            },
+            {
+                heading: "The brand",
+                body: `ToursToDo PR already had a logo, but no system around it. We retouched the logo and built a brand structure on top of it, so the new site, the CRM emails and the rest of their materials follow the same rules instead of each piece being styled on its own.`,
             },
             {
                 heading: "What we built",

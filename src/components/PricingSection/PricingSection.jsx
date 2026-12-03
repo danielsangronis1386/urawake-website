@@ -48,6 +48,7 @@ const PLANS = [
         pitch: "Bookings from your site and every travel partner you sell through, plus your customers and waivers, in one system.",
         includes: [
             "Everything in Booking Website",
+            "Brand identity: a new logo from scratch, or a refresh of yours with brand guidelines",
             "Bookings from Viator, Airbnb and other partners pulled in automatically",
             "Digital waivers",
             "Customer history and automatic follow-ups",
@@ -96,7 +97,8 @@ function PricingSection() {
             <p className="pricing-note pricing-footnote">
                 Prices are a one-time setup. Optional Website Care (hosting, backups, updates
                 and small edits) from $49 a month. Need something fully custom? We quote it
-                after a call. Third-party fees are separate.
+                after a call. Brand identity (a new logo, or a refresh of the one you have) can be
+                added to any plan. Third-party fees are separate.
             </p>
         </section>
     );
