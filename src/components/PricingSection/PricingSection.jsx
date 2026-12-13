@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import "./PricingSection.css";
 
 // Each plan adds one thing to the one before it, so a visitor can see where
@@ -60,6 +61,31 @@ const PLANS = [
 ];
 
 function PricingSection() {
+    // On phones the grid becomes a horizontal swipe row (see the CSS);
+    // the dots under it track and jump to the card in view.
+    const gridRef = useRef(null);
+    const [active, setActive] = useState(0);
+
+    function cardStep(grid) {
+        const card = grid.firstElementChild;
+        if (!card) return 1;
+        const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+        return card.getBoundingClientRect().width + gap;
+    }
+
+    function handleScroll() {
+        const grid = gridRef.current;
+        if (!grid) return;
+        const index = Math.round(grid.scrollLeft / cardStep(grid));
+        setActive(Math.min(Math.max(index, 0), PLANS.length - 1));
+    }
+
+    function goTo(index) {
+        const grid = gridRef.current;
+        if (!grid) return;
+        grid.scrollTo({ left: index * cardStep(grid), behavior: "smooth" });
+    }
+
     return (
         <section className="pricing-section" id="pricing" aria-labelledby="pricing-heading">
             <p className="pricing-eyebrow mono">Plans</p>
@@ -70,7 +96,7 @@ function PricingSection() {
                 week actually runs.
             </p>
 
-            <div className="pricing-grid">
+            <div className="pricing-grid" ref={gridRef} onScroll={handleScroll}>
                 {PLANS.map((plan) => (
                     <article
                         key={plan.name}
@@ -93,6 +119,19 @@ function PricingSection() {
                             Get started <span aria-hidden="true">→</span>
                         </a>
                     </article>
+                ))}
+            </div>
+
+            <div className="pricing-dots" aria-label="Choose a plan">
+                {PLANS.map((plan, i) => (
+                    <button
+                        key={plan.name}
+                        type="button"
+                        className={`pricing-dot${i === active ? " is-active" : ""}`}
+                        aria-label={`Show ${plan.name}`}
+                        aria-current={i === active ? "true" : undefined}
+                        onClick={() => goTo(i)}
+                    />
                 ))}
             </div>
 

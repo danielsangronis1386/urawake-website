@@ -210,13 +210,63 @@
     }
 }
 
+/* Dots only exist for the mobile swipe row. */
+.pricing-dots {
+    display: none;
+}
+
+/* Phones: one swipeable row instead of a tall stack, so a visitor can
+   compare tiers with a thumb flick instead of scrolling down and back up.
+   The row bleeds to the screen edges and the next card peeks in to show
+   there is more. */
 @media (max-width: 900px) {
     .pricing-grid {
-        grid-template-columns: 1fr;
+        --pricing-inset: clamp(1.2rem, 5vw, 6rem);
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        background: none;
+        border: 0;
+        margin-inline: calc(var(--pricing-inset) * -1);
+        padding-inline: var(--pricing-inset);
+        scroll-padding-inline: var(--pricing-inset);
+    }
+
+    .pricing-grid::-webkit-scrollbar {
+        display: none;
     }
 
     .pricing-card {
+        flex: 0 0 min(85%, 26rem);
+        scroll-snap-align: start;
+        border: 3px solid var(--ink);
         padding-top: clamp(1.5rem, 2.5vw, 2.5rem);
+    }
+
+    .pricing-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.6rem;
+        margin-top: 1.25rem;
+    }
+
+    .pricing-dot {
+        width: 0.8rem;
+        height: 0.8rem;
+        padding: 0;
+        border: 2px solid var(--ink);
+        background: transparent;
+        cursor: var(--cursor-pointer, pointer);
+        transition: background-color 0.15s ease, width 0.15s ease;
+    }
+
+    .pricing-dot.is-active {
+        width: 2rem;
+        background: var(--ink);
     }
 
     /* Cards stack here, so price alignment no longer matters and the badge
