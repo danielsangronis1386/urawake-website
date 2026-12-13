@@ -94,7 +94,7 @@ function LeadEstimator() {
         ``,
         ...summary.map((r) => `${r.question}\n${r.answer}`),
         ``,
-        `Website Care is optional. It covers hosting, security, backups, updates and small content changes.`,
+        `Website Care is free for the first 30 days after launch, then an optional monthly subscription. It covers hosting, security, backups, updates and small content changes.`,
         estimate.scoped
             ? `Custom booking and CRM work is a second phase. It's scoped after a starter site or a workflow audit, so this is a starting point, not a quote.`
             : `This is a ballpark. Final quote after a quick call.`,
@@ -160,8 +160,9 @@ function LeadEstimator() {
                     ) : (
                         <p className="est-disclaimer">
                             The setup is what you pay once to get the site built. Website Care
-                            is a separate, optional monthly plan for hosting, security, backups,
-                            updates and small content changes. This is a ballpark based on your
+                            is free for the first 30 days after launch, then an optional monthly
+                            subscription for hosting, security, backups, updates and small
+                            content changes. This is a ballpark based on your
                             answers. Final quote after a quick call.
                         </p>
                     )}

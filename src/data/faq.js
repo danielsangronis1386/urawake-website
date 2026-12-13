@@ -16,7 +16,7 @@ const FAQ = [
     },
     {
         q: "Do you keep working on it after launch?",
-        a: "Yes, if you want me to. Website Care is an optional monthly plan that covers hosting, backups, security, updates, small fixes, up to an hour of content changes and a monthly report. I still maintain the booking systems I built for past clients.",
+        a: "Yes, if you want me to. The first 30 days after launch are free. After that, Website Care is an optional monthly subscription that covers hosting, backups, security, updates, small fixes, up to an hour of content changes and a monthly report. I still maintain the booking systems I built for past clients.",
     },
     {
         q: "Can it connect to the tools I already use?",
