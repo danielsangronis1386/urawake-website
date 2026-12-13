@@ -35,7 +35,7 @@ Main lane:
 - Inbox cleanup: a workflow audit of how bookings and messages arrive, then fixes so fewer get lost; a custom booking system or CRM can follow as a second phase
 Supporting:
 - Brand to web: a brand identity designed by Daniel (as on Cajamarca.com), or with brand designer Janyerlyn Morales on some projects, carried into the site
-- Website care: monthly hosting, backups, security, updates, minor fixes, content changes (new tours, seasonal prices) and a health report; every build includes a 30-day post-launch warranty
+- Website care: monthly hosting, backups, security, updates, minor fixes, content changes (new tours, seasonal prices) and a health report; free for the first 30 days after launch, then a monthly subscription from $49 a month
 
 ## Pricing
 One-time setup, then an optional monthly Website Care plan.

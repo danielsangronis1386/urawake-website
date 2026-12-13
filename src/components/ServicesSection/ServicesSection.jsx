@@ -33,8 +33,8 @@ const SERVICES = [
     },
     {
         name: "WEBSITE CARE",
-        description: "I stay on after launch. Hosting, backups, security, updates, small fixes and up to an hour of content changes a month, like new tours, seasonal prices or holiday hours, plus a short report on how the site is doing. Every build includes a 30-day warranty.",
-        techs: ["ALWAYS ONLINE /", "MONTHLY REPORT /", "SEASONAL UPDATES /", "30-DAY WARRANTY /"],
+        description: "I stay on after launch. Hosting, backups, security, updates, small fixes and up to an hour of content changes a month, like new tours, seasonal prices or holiday hours, plus a short report on how the site is doing. The first 30 days after launch are on me, free. After that, Website Care is a monthly subscription, from $49 a month.",
+        techs: ["ALWAYS ONLINE /", "MONTHLY REPORT /", "SEASONAL UPDATES /", "FIRST 30 DAYS FREE /"],
     },
 ];
 

@@ -97,8 +97,9 @@ function PricingSection() {
             </div>
 
             <p className="pricing-note pricing-footnote">
-                Prices are a one-time setup. Optional Website Care (hosting, backups, updates
-                and small edits) from $49 a month. Custom booking and CRM work is quoted after
+                Prices are a one-time setup. Website Care (hosting, backups, updates and small
+                edits) is free for the first 30 days after launch, then an optional subscription
+                from $49 a month. Custom booking and CRM work is quoted after
                 a workflow audit, never as a flat package. Need a brand first? I can design a new
                 logo or refresh yours, on any plan. Third-party
                 fees are separate.
