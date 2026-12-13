@@ -14,7 +14,7 @@
 .navbar-logo {
   pointer-events: all;
   display: block;
-  width: clamp(120px, 15vw, 200px);
+  width: clamp(170px, 19vw, 260px);
   opacity: 0;
   transform: translateY(-6px);
   transition: opacity 0.4s ease, transform 0.4s ease;
@@ -50,7 +50,7 @@
 .navbar-logo {
   background: #000;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 0.3rem 0.55rem;
+  padding: 0.35rem 0.5rem;
 }
 
 .hamburger {
@@ -241,7 +241,7 @@
   }
 
   .navbar-logo {
-    width: clamp(90px, 25vw, 140px);
+    width: clamp(130px, 38vw, 180px);
   }
 
   body.viewer-open .navbar {
