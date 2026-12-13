@@ -14,7 +14,7 @@ const CASE_STUDIES = [
         title: "Cajamarca",
         titleLabelWords: 0,
         metaTitle: "Cajamarca.com: The Work | Travel Guide, CMS & Tour Booking | URAWAKE",
-        metaDescription: "How URAWAKE built Cajamarca.com: a brand identity from scratch, a bilingual travel guide to Cajamarca, Peru, a CMS the client edits, and tour booking with card payments.",
+        metaDescription: "How Daniel Sangronis of URAWAKE built Cajamarca.com: a brand identity designed from scratch, a bilingual travel guide to Cajamarca, Peru, a CMS the client edits, and tour booking with card payments.",
         subtitle: "A bilingual travel guide to Cajamarca, Peru, the CMS the client runs it with, and a tour booking system with card payments.",
         industry: "Destination Tourism",
         location: "Cajamarca, Peru",
@@ -29,8 +29,8 @@ const CASE_STUDIES = [
 The client had three needs: a guide that could stand next to the other city and destination .com sites, a way to keep it up to date without a developer, and a way to sell local tours online without taking money for trips an operator could not run.`,
             },
             {
-                heading: "What we delivered",
-                body: `A brand identity designed from scratch, plus design and development of a bilingual travel guide, a CMS so the client edits it without a developer, and a tour booking system with operator confirmation and card payments.`,
+                heading: "What I delivered",
+                body: `A brand identity I designed from scratch, plus design and development of a bilingual travel guide, a CMS so the client edits it without a developer, and a tour booking system with operator confirmation and card payments.`,
             },
             {
                 heading: "The site",
@@ -40,7 +40,7 @@ The client had three needs: a guide that could stand next to the other city and 
             },
             {
                 heading: "The brand",
-                body: `Cajamarca.com started without a visual identity, so we designed one from scratch.
+                body: `Cajamarca.com started without a visual identity, so the first job was designing one. I designed it myself, from scratch: concepts, logo and the full icon system.
 
 The brand system is built on six Nazca-derived icons (the volute, the water flow, the crested hound, the coil figure, the condor and the sun disc), with a banner pair and an email template drawn from the same set. The site, the booking pages and the emails all speak in that one visual language.`,
             },
@@ -113,11 +113,11 @@ The business was working. The system holding it together was not.`,
             },
             {
                 heading: "The brand",
-                body: `Before any code, the business needed a face. We designed the Eliot's Adventures brand identity from scratch, starting with the logo, and carried it through the website, the CRM, the waivers and the PDF quotes, so every touchpoint a customer sees looks like the same company.`,
+                body: `Before any code, the business needed a face. I brought in brand designer Janyerlyn Morales, and together we created the Eliot's Adventures brand identity from scratch, starting with the logo, and carried it through the website, the CRM, the waivers and the PDF quotes, so every touchpoint a customer sees looks like the same company.`,
             },
             {
-                heading: "What we built",
-                body: `On top of the new brand we built two connected systems: a public-facing website and an internal CRM, both designed from scratch.
+                heading: "What I built",
+                body: `On top of the new brand I built two connected systems: a public-facing website and an internal CRM, both designed from scratch.
 
 The public website launched with 9 fully detailed tour pages, each with pricing, itineraries, photos, and reviews. Customers can book and pay directly through Stripe. Airport, cruise port, and ferry transfers are bookable the same way. Digital waivers are sent via QR code and completed online before the tour date. An SEO-optimized blog drives organic traffic. The site is prerendered for performance and includes full structured data.
 
@@ -170,8 +170,8 @@ Every confirmation email from Airbnb and Viator had to be read manually, copied 
 Multiply that by dozens of bookings a month across multiple platforms and the math breaks down. The business was handling volume that the system was not built for.`,
             },
             {
-                heading: "What we built",
-                body: `We built a full internal operations platform alongside the public booking site.
+                heading: "What I built",
+                body: `I built a full internal operations platform alongside the public booking site.
 
 The booking calendar shows every reservation in real time with its full lifecycle state: confirmed, cancelled, rescheduled, no-show, paid. Staff can create, edit, and manage bookings directly. Customer profiles track history, notes, and all past interactions across every tour and transfer.
 
@@ -199,7 +199,7 @@ The CRM launched alongside the public website and handled over 100 bookings and 
         dateStarted: "2026-05-01",
         datePublished: "2026-08-09",
         dateModified: "2026-10-06",
-        title: "Tours ToDo PR",
+        title: "ToursToDo PR",
         titleLabelWords: 0,
         metaTitle: "ToursToDo PR: The Work | Tour Operator Website | URAWAKE",
         metaDescription: "How URAWAKE refreshed the ToursToDo Puerto Rico brand and rebuilt its website: a React tour catalog with filters, island guide content, and a Stripe booking flow, replacing a WordPress site.",
@@ -222,10 +222,10 @@ The same engagement produced their internal CRM. This is the half a traveller se
             },
             {
                 heading: "The brand",
-                body: `ToursToDo PR already had a logo, but no system around it. We retouched the logo and built a brand structure on top of it, so the new site, the CRM emails and the rest of their materials follow the same rules instead of each piece being styled on its own.`,
+                body: `ToursToDo PR already had a logo, but no system around it. Working with brand designer Janyerlyn Morales, I retouched the logo and built a brand structure on top of it, so the new site, the CRM emails and the rest of their materials follow the same rules instead of each piece being styled on its own.`,
             },
             {
-                heading: "What we built",
+                heading: "What I built",
                 body: `A React storefront built around the catalog: tours filterable by the things travellers actually decide on, island guide content that answers the questions asked before booking, an FAQ section, and a Stripe-powered booking flow.
 
 Routing runs on React Router v7, styles are scoped per component, and the whole thing deploys to Vercel.`,
@@ -238,7 +238,7 @@ Routing runs on React Router v7, styles are scoped per component, and the whole 
         dateStarted: "2025-12-10",
         datePublished: "2026-06-22",
         dateModified: "2026-10-06",
-        title: "Tours ToDo PR CRM",
+        title: "ToursToDo PR CRM",
         titleLabelWords: 3,
         metaTitle: "ToursToDo PR CRM: The Work | Custom Operations Platform & Email Automation | URAWAKE",
         metaDescription: "How URAWAKE built a custom CRM from scratch for a Puerto Rico adventure tour operator. Automated bookings, drip sequences, affiliate portal, and 8 integrations in one system.",
@@ -262,8 +262,8 @@ The business was growing. The tooling underneath it was nonexistent, fragmented,
 The team spent a large part of every day doing by hand what the software should have been doing for them.`,
             },
             {
-                heading: "What we built",
-                body: `We built a full CRM from scratch, designed around how ToursToDo PR actually operates.
+                heading: "What I built",
+                body: `I built a full CRM from scratch, designed around how ToursToDo PR actually operates.
 
 The system separates contacts into three independent cohorts: leads, customers, and subscribers, each with their own segmentation logic. A campaign engine lets the team build and send emails to any dynamic audience segment, with open and click tracking via pixel. A Flow Engine handles drip automation with configurable triggers: days before a tour, days after a tour, days after enrollment. Every pre and post-tour communication now runs without human intervention.
 

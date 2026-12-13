@@ -97,7 +97,7 @@ function InvoicePage() {
                         </a>
                     )}
                     <p className="invoice-payment-text">
-                        Questions? Contact us at{" "}
+                        Questions? Contact me at{" "}
                         <a href={`mailto:${inv.from.email}?subject=Invoice ${inv.invoiceNumber}`} className="invoice-email-link">
                             {inv.from.email}
                         </a>

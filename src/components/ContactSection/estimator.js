@@ -5,6 +5,10 @@
 //   price   = one-time setup
 //   monthly = added to the monthly plan (things we host and keep running)
 // The projectType numbers must match PricingSection/PricingSection.jsx.
+//
+// Options marked `scoped` are custom work (booking systems, CRMs, apps). They
+// are a follow-up phase after a starter site or workflow audit, so the result
+// shows a "Starting at" floor instead of a fixed range.
 
 // After projectType is selected, this determines the question sequence
 export const PATHS = {
@@ -26,8 +30,8 @@ export const STEPS = {
             { value: "landing",   label: "Tour Page",                       price: 350,  monthly: 49  },
             { value: "business",  label: "Tour Website",                    price: 650,  monthly: 99  },
             { value: "ecommerce", label: "Booking Website",                 price: 950,  monthly: 149 },
-            { value: "crm",       label: "Booking + CRM",                   price: 1500, monthly: 199 },
-            { value: "custom",    label: "Custom booking platform",         price: 2000, monthly: 249 },
+            { value: "crm",       label: "Booking + CRM (scoped after audit)",           price: 1500, monthly: 199, scoped: true },
+            { value: "custom",    label: "Custom booking platform (scoped after audit)", price: 2000, monthly: 249, scoped: true },
             { value: "other",     label: "Other",                           price: 500,  monthly: 99  },
         ],
     },
@@ -244,11 +248,16 @@ export function calculateEstimate(answers, path) {
     const timelineOpt = STEPS.timeline.options.find((o) => o.value === answers.timeline);
     const total = setup * (timelineOpt?.multiplier ?? 1);
 
+    // Custom work is a floor, not a quote: the real scope comes from the audit.
+    const typeOpt = STEPS.projectType.options.find((o) => o.value === answers.projectType);
+    const scoped = Boolean(typeOpt?.scoped);
+
     // The low end never drops under the plan's listed setup price.
     return {
         low:  round50(total),
         high: round50(total * 1.2),
         monthly,
+        scoped,
     };
 }
 

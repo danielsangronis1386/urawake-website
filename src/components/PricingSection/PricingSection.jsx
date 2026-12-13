@@ -3,6 +3,8 @@ import "./PricingSection.css";
 // Each plan adds one thing to the one before it, so a visitor can see where
 // they fit and where they can grow. Setup prices must match the projectType
 // options in ContactSection/estimator.js.
+// The last plan is custom work: a follow-up phase, scoped after a starter
+// site or workflow audit, so it is labelled as a floor rather than a package.
 const PLANS = [
     {
         name: "Tour Page",
@@ -44,15 +46,14 @@ const PLANS = [
     {
         name: "Booking + CRM",
         setup: "$1,500",
-        forWho: "For operators on several channels or with a team",
-        pitch: "Bookings from your site and every travel partner you sell through, plus your customers and waivers, in one system.",
+        unit: "starting at",
+        forWho: "Phase two · scoped after audit",
+        pitch: "When bookings and messages come in from several channels, I map how they move today, then build one system around it. Scope and price come from that audit.",
         includes: [
-            "Everything in Booking Website",
-            "Brand identity: a new logo from scratch, or a refresh of yours with brand guidelines",
-            "Bookings from Viator, Airbnb and other partners pulled in automatically",
+            "Starts with a workflow audit of your bookings and inbox",
+            "Bookings from Viator, Airbnb and other partners in one place",
             "Digital waivers",
             "Customer history and automatic follow-ups",
-            "Email campaigns and sales reports",
             "Logins for your team",
         ],
     },
@@ -64,8 +65,9 @@ function PricingSection() {
             <p className="pricing-eyebrow mono">Plans</p>
             <h2 id="pricing-heading" className="pricing-title">PRICING</h2>
             <p className="pricing-lede">
-                Pick the plan that matches how you sell. Each one adds one thing to the
-                last, and you pay once to build it.
+                Most projects start with a site that brings in inquiries and bookings.
+                Custom booking systems and CRMs come after, once I've seen how your
+                week actually runs.
             </p>
 
             <div className="pricing-grid">
@@ -78,7 +80,7 @@ function PricingSection() {
                         <h3 className="pricing-name">{plan.name}</h3>
                         <p className="pricing-for mono">{plan.forWho}</p>
                         <p className="pricing-price">
-                            <span className="pricing-unit mono">from</span>
+                            <span className="pricing-unit mono">{plan.unit ?? "from"}</span>
                             <span className="pricing-amount">{plan.setup}</span>
                         </p>
                         <p className="pricing-pitch">{plan.pitch}</p>
@@ -96,9 +98,10 @@ function PricingSection() {
 
             <p className="pricing-note pricing-footnote">
                 Prices are a one-time setup. Optional Website Care (hosting, backups, updates
-                and small edits) from $49 a month. Need something fully custom? We quote it
-                after a call. Brand identity (a new logo, or a refresh of the one you have) can be
-                added to any plan. Third-party fees are separate.
+                and small edits) from $49 a month. Custom booking and CRM work is quoted after
+                a workflow audit, never as a flat package. Need a brand first? I can design a new
+                logo or refresh yours, on any plan. Third-party
+                fees are separate.
             </p>
         </section>
     );
