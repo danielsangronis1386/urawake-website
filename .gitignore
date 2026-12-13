@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 scripts/.video-tmp/
+
+# graphify knowledge graph (local tooling output)
+graphify-out/
