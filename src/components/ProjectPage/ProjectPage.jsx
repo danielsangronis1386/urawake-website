@@ -71,43 +71,47 @@ function ProjectPage() {
 
                 {/* RIGHT: project info */}
                 <div className="viewer-right">
-                    <div className="viewer-label mono">PROJECT</div>
-                    <h1 className="viewer-title">{title}</h1>
-                    <p className="viewer-subtitle">{subtitle}</p>
+                    <div className="viewer-info-main">
+                        <div className="viewer-label mono">PROJECT</div>
+                        <h1 className="viewer-title">{title}</h1>
+                        <p className="viewer-subtitle">{subtitle}</p>
 
-                    <div className="viewer-divider" />
+                        <div className="viewer-divider" />
 
-                    <p className="viewer-description">{description}</p>
-
-                    <div className="viewer-stack">
-                        {stack.map((tag) => (
-                            <span key={tag} className="viewer-tag mono">{tag}</span>
-                        ))}
+                        <p className="viewer-description">{description}</p>
                     </div>
 
-                    {liveUrl && (
-                        <a
-                            href={liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="viewer-live-link mono"
-                        >
-                            View live site →
-                        </a>
-                    )}
+                    <div className="viewer-info-side">
+                        <div className="viewer-stack">
+                            {stack.map((tag) => (
+                                <span key={tag} className="viewer-tag mono">{tag}</span>
+                            ))}
+                        </div>
 
-                    {caseStudySlug && (
-                        <Link to={`/case-studies/${caseStudySlug}`} className="viewer-live-link mono" style={{ display: "block", marginTop: "0.5rem" }}>
-                            Read the case study →
-                        </Link>
-                    )}
+                        {liveUrl && (
+                            <a
+                                href={liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="viewer-live-link mono"
+                            >
+                                View live site →
+                            </a>
+                        )}
 
-                    <div className="viewer-nav">
-                        <button className="viewer-nav-btn" onClick={goPrev} aria-label="Previous project">←</button>
-                        <span className="viewer-nav-count mono">
-                            {String(projectIdx + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
-                        </span>
-                        <button className="viewer-nav-btn" onClick={goNext} aria-label="Next project">→</button>
+                        {caseStudySlug && (
+                            <Link to={`/case-studies/${caseStudySlug}`} className="viewer-live-link mono" style={{ display: "block", marginTop: "0.5rem" }}>
+                                Read the case study →
+                            </Link>
+                        )}
+
+                        <div className="viewer-nav">
+                            <button className="viewer-nav-btn" onClick={goPrev} aria-label="Previous project">←</button>
+                            <span className="viewer-nav-count mono">
+                                {String(projectIdx + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
+                            </span>
+                            <button className="viewer-nav-btn" onClick={goNext} aria-label="Next project">→</button>
+                        </div>
                     </div>
                 </div>
             </div>

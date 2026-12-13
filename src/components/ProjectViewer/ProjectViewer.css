@@ -22,7 +22,8 @@
   position: absolute;
   top: 1.2rem;
   right: 1.2rem;
-  background: transparent;
+  /* Sits over the screenshot now, so it needs its own backdrop */
+  background: var(--black);
   border: 1px solid var(--border);
   color: var(--white);
   font-size: 1rem;
@@ -43,54 +44,36 @@
   border-color: var(--white);
 }
 
-/* INNER LAYOUT */
+/* INNER LAYOUT
+   Image on top at full width, info below. The slider takes the shape of
+   the screenshot itself, so the whole image shows on any screen with no
+   cropping and no letterboxing. */
 .viewer-inner {
   display: grid;
-  grid-template-columns: 1fr 380px;
-  min-height: 520px;
+  grid-template-columns: 1fr;
 }
 
-/* LEFT: SLIDER */
+/* TOP: SLIDER */
 .viewer-left {
-  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
 }
 
 .viewer-slider {
   position: relative;
-  flex: 1;
   overflow: hidden;
   background: #000;
 }
 
-/* Show the whole screenshot whatever the slider's shape. Cropping with
-   cover cut up to half of a wide screenshot on laptop-size screens. */
 .viewer-img {
-  position: relative;
-  z-index: 1;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
   display: block;
   animation: viewerImgIn 0.35s ease;
 }
 
-/* Blurred, dimmed copy of the current screenshot behind it, filling the
-   space the contained image leaves above/below or at the sides. */
-.viewer-img-backdrop {
-  position: absolute;
-  inset: -40px;
-  background-size: cover;
-  background-position: center;
-  filter: blur(28px) brightness(0.45) saturate(1.2);
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Show the whole recorded page instead of cropping its sides */
 .viewer-video {
-  object-fit: contain;
   background: #000;
 }
 
@@ -131,6 +114,7 @@
 .viewer-thumbs {
   display: flex;
   gap: 0;
+  background: var(--dark-surface);
   border-top: 1px solid var(--border);
   overflow-x: auto;
 }
@@ -182,11 +166,25 @@
 }
 
 /* RIGHT: INFO */
+/* BOTTOM: INFO in two columns — what it is on the left, stack, links
+   and project navigation on the right. */
 .viewer-right {
-  padding: 2.5rem 2rem 2rem;
+  padding: 2.5rem 2.5rem 2.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  background: var(--black);
+}
+
+.viewer-info-main,
+.viewer-info-side {
   display: flex;
   flex-direction: column;
-  background: var(--black);
+  min-width: 0;
+}
+
+.viewer-info-side .viewer-nav {
+  margin-top: auto;
 }
 
 .viewer-label {
@@ -296,17 +294,7 @@
     z-index: 200;
   }
 
-  .viewer-inner {
-    grid-template-columns: 1fr;
-  }
-
-  .viewer-left {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-
   .viewer-slider {
-    min-height: 220px;
     width: 100%;
     max-width: 100vw;
   }
@@ -319,6 +307,8 @@
 
   .viewer-right {
     padding: 1.5rem 1.2rem 4rem;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 
   .viewer-arrow {
@@ -337,8 +327,8 @@
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
-  .viewer-inner {
-    grid-template-columns: 1fr 300px;
+  .viewer-right {
+    gap: 2rem;
   }
 }
 

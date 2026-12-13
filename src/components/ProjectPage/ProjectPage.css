@@ -29,9 +29,13 @@
     color: var(--lime);
 }
 
-.project-page .viewer-inner {
-    flex: 1;
-    min-height: calc(100vh - 57px);
+/* Image-on-top layout: cap the width on big monitors so the full-width
+   screenshot doesn't grow taller than the screen. */
+.project-page .viewer-inner,
+.project-page .brand-collage {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
 }
 
 /* Override: viewer was absolute-positioned inside a stage; here it's a full page */

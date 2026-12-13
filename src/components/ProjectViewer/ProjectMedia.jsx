@@ -17,23 +17,14 @@ export function Slide({ slide, title, index }) {
             />
         );
     }
-    // The screenshot is shown whole (contain) at any slider shape; a blurred
-    // copy of it fills the leftover space so there are no bare black bars.
+    // Shown at its natural shape: the slider takes the screenshot's height.
     return (
-        <>
-            <div
-                key={`bg-${index}`}
-                className="viewer-img-backdrop"
-                style={{ backgroundImage: `url("${slide.src}")` }}
-                aria-hidden="true"
-            />
-            <img
-                key={index}
-                src={slide.src}
-                alt={`${title} screenshot ${index + 1}`}
-                className="viewer-img"
-            />
-        </>
+        <img
+            key={index}
+            src={slide.src}
+            alt={`${title} screenshot ${index + 1}`}
+            className="viewer-img"
+        />
     );
 }
 
