@@ -9,7 +9,7 @@
 .terminal-line {
   font-size: clamp(1rem, 2vw, 1.5rem);
   line-height: 1.6;
-  color: var(--lime);
+  color: var(--ink);
   letter-spacing: 0;
   margin-bottom: 2rem;
 
@@ -26,7 +26,7 @@
 }
 
 .terminal-prompt {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(36, 36, 36, 0.62);
   white-space: nowrap;
 }
 
@@ -52,7 +52,7 @@
   display: inline-block;
   width: 0.6em;
   height: 1.05em;
-  background: var(--lime);
+  background: var(--ink);
   vertical-align: -0.15em;
 }
 
@@ -94,3 +94,8 @@
     width: var(--typed-width, auto);
   }
 }
+
+/* On a dark section (Why Us) the original terminal colours read fine */
+.whyus-cta .terminal-line   { color: var(--lime); }
+.whyus-cta .terminal-prompt { color: rgba(255, 255, 255, 0.35); }
+.whyus-cta .terminal-caret  { background: var(--lime); }
