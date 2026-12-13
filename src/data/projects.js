@@ -30,7 +30,7 @@ const PROJECTS = [
         title: "Cajamarca",
         subtitle: "Brand Identity + Bilingual Travel Guide + CMS + Tour Booking",
         tagline: "Brand identity from scratch, a bilingual travel guide, a CMS the client edits, and tour booking with held card payments.",
-        description: "Brand identity designed from scratch by Daniel Sangronis, built on six Nazca-derived icons, and a destination website for Cajamarca, Peru, in English and Spanish: 19 landmark guides, things to do, food, history, lodging, getting there, and a travel blog, prerendered for speed and search. A custom CMS lets the client edit pages and schedule posts without a developer. A tour booking system holds card payments until the operator confirms, with an admin panel for suppliers, payouts in USD and PEN, and signed waivers.",
+        description: "Brand identity designed from scratch by Daniel Sangronis, built around a vicuña mark taken from pre-Columbian Cajamarca ceramics, and a destination website for Cajamarca, Peru, in English and Spanish: 19 landmark guides, things to do, food, history, lodging, getting there, and a travel blog, prerendered for speed and search. A custom CMS lets the client edit pages and schedule posts without a developer. A tour booking system holds card payments until the operator confirms, with an admin panel for suppliers, payouts in USD and PEN, and signed waivers.",
         liveUrl: "https://cajamarca.com/",
         caseStudySlug: "cajamarca",
         images: [cj1, cj2, cj3, cj4],

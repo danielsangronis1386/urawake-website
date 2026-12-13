@@ -42,7 +42,7 @@ The client had three needs: a guide that could stand next to the other city and 
                 heading: "The brand",
                 body: `Cajamarca.com started without a visual identity, so the first job was designing one. I designed it myself, from scratch: concepts, logo and the full icon system.
 
-The brand system is built on six Nazca-derived icons (the volute, the water flow, the crested hound, the coil figure, the condor and the sun disc), with a banner pair and an email template drawn from the same set. The site, the booking pages and the emails all speak in that one visual language.`,
+The mark is a pair of vicuñas drawn in a single continuous line, taken from the pre-Columbian ceramics of Cajamarca, set over a wordmark in SFC La Pura. Around it sit three graphic devices from the region's ceramics and petroglyphs (the volute, the water flow and the bubble mark), which also combine into a repeating pattern, plus a palette of ochre, clay red, turquoise, black and off-white. A banner pair and an email template are drawn from the same set. The site, the booking pages and the emails all speak in that one visual language.`,
             },
             {
                 heading: "The CMS",
