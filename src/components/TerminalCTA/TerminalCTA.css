@@ -9,7 +9,7 @@
 .terminal-line {
   font-size: clamp(1rem, 2vw, 1.5rem);
   line-height: 1.6;
-  color: var(--neon-green);
+  color: var(--lime);
   letter-spacing: 0;
   margin-bottom: 2rem;
 
@@ -52,7 +52,7 @@
   display: inline-block;
   width: 0.6em;
   height: 1.05em;
-  background: var(--neon-green);
+  background: var(--lime);
   vertical-align: -0.15em;
 }
 
@@ -71,7 +71,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #000;
-  background: var(--neon-green);
+  background: var(--lime);
   padding: 0.9rem 2rem;
   text-decoration: none;
   transition: opacity 0.2s;

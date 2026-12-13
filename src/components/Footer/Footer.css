@@ -65,7 +65,7 @@
     transition: color 0.2s;
 }
 
-.footer-nav a:hover { color: var(--neon-green); }
+.footer-nav a:hover { color: var(--lime); }
 
 .footer-bottom {
     display: flex;
@@ -100,7 +100,7 @@
     transition: color 0.2s;
 }
 
-.footer-email:hover { color: var(--neon-green); }
+.footer-email:hover { color: var(--lime); }
 
 @media (max-width: 768px) {
     .site-footer { padding: 2.5rem 1.2rem 1.5rem; }

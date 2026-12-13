@@ -15,14 +15,14 @@
 .about-section {
   width: 100%;
   min-height: 100vh;
-  background: #000;
-  color: #fff;
+  background: var(--paper);
+  color: var(--ink);
 
   display: grid;
   grid-template-columns: clamp(14rem, 22vw, 28rem) 1fr;
 
   padding: 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--rule-ink);
 }
 
 /* Two equal columns. With plain 1fr the long names (SANGRONIS, JANYERLYN)
@@ -46,7 +46,7 @@
   object-fit: cover;
   object-position: top center;
   display: block;
-  background: #000;
+  background: var(--paper);
   filter: none;
 }
 
@@ -54,7 +54,7 @@
 .portrait-placeholder {
   width: 100%;
   height: clamp(320px, 40vw, 560px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--rule-ink);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -62,8 +62,8 @@
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.3);
-  background: rgba(255,255,255,0.03);
+  color: rgba(36,36,36,0.5);
+  background: rgba(36,36,36,0.04);
   position: relative;
   overflow: hidden;
 }
@@ -75,7 +75,7 @@
   position: absolute;
   width: 20px;
   height: 20px;
-  border-color: #fff;
+  border-color: var(--ink);
   border-style: solid;
 }
 
@@ -94,7 +94,7 @@
 .portrait-contain {
   object-fit: contain;
   object-position: center;
-  background: #080808;
+  background: var(--ink);
 }
 
 .team-member-label {
@@ -102,7 +102,7 @@
   font-size: clamp(1rem, 2vw, 1.4rem);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--ink);
   margin-bottom: 0.8rem;
 }
 
@@ -120,8 +120,8 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.3rem 0.8rem;
-  border: 1px solid rgba(255,255,255,0.3);
-  color: #fff;
+  border: 1px solid rgba(36,36,36,0.5);
+  color: var(--ink);
 }
 
 /* RIGHT COLUMN */
@@ -131,7 +131,7 @@
   font-size: clamp(2.5rem, 14cqi, 7rem);
   font-weight: 400;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--ink);
   margin-bottom: 2rem;
   line-height: 1;
 }
@@ -141,14 +141,14 @@
 .about-bio-group {
   max-width: 520px;
   margin-bottom: 3rem;
-  border-left: 2px solid var(--neon-green);
+  border-left: 5px solid var(--lime);
   padding-left: 1.2rem;
 }
 
 .about-bio {
   font-size: 1.15rem;
   line-height: 1.8;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(36,36,36,0.8);
   margin-bottom: 1.4rem;
 }
 
@@ -167,7 +167,7 @@
 .about-link {
   font-size: 0.82rem;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--ink);
   text-decoration: none;
   letter-spacing: 0.1em;
   opacity: 0.7;
@@ -184,7 +184,7 @@
   font-size: 0.82rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--ink);
   margin-bottom: 1rem;
 }
 
@@ -196,21 +196,21 @@
 }
 
 .skill-item {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(36,36,36,0.3);
   padding: 0.55rem 0.9rem;
   font-family: "Inter", sans-serif;
   font-size: 0.88rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(36,36,36,0.65);
   background: transparent;
   transition: border-color 0.2s, color 0.2s;
   cursor: default;
 }
 
 .skill-item:hover {
-  border-color: #fff;
-  color: #fff;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 /* VERTICAL SECTION LABEL: BRUTALIST */
@@ -222,12 +222,12 @@
   font-size: clamp(14rem, 22vw, 28rem);
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--ink);
   align-self: stretch;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  border-right: 3px solid #fff;
+  border-right: 3px solid var(--ink);
   user-select: none;
   line-height: 0.85;
   overflow: hidden;
@@ -245,7 +245,7 @@
     writing-mode: horizontal-tb;
     transform: none;
     border-right: none;
-    border-bottom: 3px solid #fff;
+    border-bottom: 3px solid var(--ink);
     justify-content: flex-start;
     align-items: flex-end;
     font-size: clamp(4rem, 22vw, 7rem);
@@ -268,7 +268,7 @@
 
   .portrait-img {
     height: 340px;
-    background: #000;
+    background: var(--ink);
   }
 
   .portrait-placeholder {
@@ -322,7 +322,7 @@
   z-index: 0;
 }
 .collage-bg--cyan  { background: #00FFFF; }
-.collage-bg--green { background: var(--neon-green); }
+.collage-bg--green { background: var(--lime); }
 
 /* AWAKE word: behind photo */
 .collage-word {
@@ -333,7 +333,7 @@
   text-transform: uppercase;
   letter-spacing: -0.03em;
   line-height: 1;
-  color: #fff;
+  color: var(--ink);
   white-space: nowrap;
   user-select: none;
 }
@@ -360,7 +360,7 @@
   transform: translateY(-50%);
   z-index: 2;
   overflow: hidden;
-  box-shadow: 8px 8px 0 #000;
+  box-shadow: 8px 8px 0 var(--paper);
 }
 
 .collage-photo-wrap--offset {
@@ -372,7 +372,7 @@
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  background: #000;
+  background: var(--ink);
   filter: none;
 }
 

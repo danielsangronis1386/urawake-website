@@ -80,7 +80,7 @@
 
 .hamburger span:last-child {
   width: 16px;
-  background: #39FF14;
+  background: var(--lime);
 }
 
 .hamburger.open span:nth-child(1) {
@@ -139,7 +139,7 @@
 }
 
 .nav-link:hover {
-  color: #39FF14;
+  color: var(--lime);
   padding-left: 1.6rem;
 }
 
@@ -216,7 +216,7 @@
 
 .nav-bar-link:hover,
 .nav-bar-link[aria-current="page"] {
-  color: var(--neon-green);
+  color: var(--lime);
 }
 
 /* The hamburger and its dropdown are the small-screen menu only. Scoped under

@@ -1,6 +1,9 @@
 .notfound-page {
     min-height: 100vh;
-    background: #000;
+    background: var(--ink);
+    /* Charcoal bled to both edges: the box is capped at 1100px. */
+    box-shadow: 0 0 0 100vmax var(--ink);
+    clip-path: inset(0 -100vmax);
     color: #fff;
     font-family: "Inter", sans-serif;
     display: flex;
@@ -12,7 +15,7 @@
 }
 
 .notfound-code {
-    color: var(--neon-green);
+    color: var(--lime);
     font-size: 0.85rem;
     letter-spacing: 0.12em;
     margin: 0 0 1.5rem;
@@ -51,8 +54,8 @@
 }
 
 .notfound-links a:hover {
-    color: var(--neon-green);
-    border-bottom-color: var(--neon-green);
+    color: var(--lime);
+    border-bottom-color: var(--lime);
 }
 
 @media (max-width: 600px) {

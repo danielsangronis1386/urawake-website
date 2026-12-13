@@ -1,7 +1,7 @@
 /* ===== PROPOSAL PAGE ===== */
 .proposal-page {
     min-height: 100vh;
-    background: #0a0a0a;
+    background: var(--ink);
     color: #fff;
     font-family: "Inter", sans-serif;
 }
@@ -19,7 +19,7 @@
 .proposal-header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     padding: 7.5rem 0 3rem;
-    background: #000;
+    background: var(--ink);
 }
 
 .proposal-header-inner {
@@ -51,7 +51,7 @@
     font-size: 0.88rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #39FF14;
+    color: var(--lime);
 }
 
 /* CONTAINER */
@@ -124,7 +124,7 @@
     font-size: 0.82rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #39FF14;
+    color: var(--lime);
 }
 
 /* CONCEPT BODY */
@@ -205,7 +205,7 @@
 /* FOOTER CTA */
 .proposal-footer-cta {
     padding: 6rem 0 7rem;
-    background: #000;
+    background: var(--ink);
 }
 
 .proposal-cta-title {
@@ -233,7 +233,7 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: #000;
-    background: #39FF14;
+    background: var(--lime);
     padding: 1rem 2rem;
     text-decoration: none;
     transition: opacity 0.2s;
@@ -294,7 +294,7 @@
     font-size: 0.95rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #39FF14;
+    color: var(--lime);
     margin-bottom: 0.8rem;
 }
 
@@ -305,7 +305,7 @@
 }
 
 .proposal-ref-synthesis {
-    border-left: 2px solid #39FF14;
+    border-left: 2px solid var(--lime);
     padding-left: 1.5rem;
 }
 
@@ -389,7 +389,7 @@
 /* DOWNLOAD BUTTON */
 .proposal-download {
     padding: 2rem 0;
-    background: #000;
+    background: var(--ink);
 }
 
 .proposal-download-btn {
@@ -423,7 +423,7 @@
     }
 
     .proposal-page {
-        background: #0a0a0a !important;
+        background: var(--ink) !important;
         color: #fff !important;
     }
 
