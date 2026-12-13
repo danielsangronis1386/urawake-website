@@ -287,3 +287,19 @@
     margin-inline: 1.2rem;
   }
 }
+
+/* ===== MOBILE TAGS: closer to the desktop scale =====
+   On a phone the column is ~260px wide, so 7.5cqi left the tags near 20px,
+   small next to the description. 10cqi keeps them big and lets a long tag
+   wrap onto a second line (the longest single word, e.g. COMMISSION, still
+   fits). The wider gap keeps a wrapped tag reading as one item. */
+@media (max-width: 768px) {
+  .service-tech .wipe-base,
+  .service-tech .wipe-fill {
+    font-size: clamp(1.4rem, 10cqi, 3rem);
+  }
+
+  .service-techs {
+    gap: 0.6rem;
+  }
+}
