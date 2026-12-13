@@ -16,7 +16,7 @@
 
 .est-progress-bar {
   height: 100%;
-  background: #000;
+  background: var(--ink);
   transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -57,7 +57,7 @@
   line-height: 1;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: #000;
+  color: var(--ink);
 }
 
 .est-hint {
@@ -94,7 +94,7 @@
   padding: 1rem 1.1rem;
   background: transparent;
   border: 1px solid rgba(0, 0, 0, 0.35);
-  color: #000;
+  color: var(--ink);
   font-family: "Inter", sans-serif;
   font-size: 1rem;
   text-align: left;
@@ -110,16 +110,16 @@
 }
 
 .est-option:hover {
-  background: #000;
-  color: #39FF14;
-  border-color: #000;
+  background: var(--ink);
+  color: var(--lime);
+  border-color: var(--ink);
   transform: translate3d(4px, 0, 0);
 }
 
 .est-option[data-selected="true"] {
-  background: #000;
-  color: #39FF14;
-  border-color: #000;
+  background: var(--ink);
+  color: var(--lime);
+  border-color: var(--ink);
 }
 
 /* Square marker, fills in when the option is selected */
@@ -158,7 +158,7 @@
   transition: color 0.2s ease;
 }
 
-.est-back:hover:not(:disabled) { color: #000; }
+.est-back:hover:not(:disabled) { color: var(--ink); }
 
 .est-back:disabled {
   opacity: 0.25;
@@ -168,8 +168,8 @@
 .est-submit {
   padding: 0.95rem 1.8rem;
   background: transparent;
-  border: 1px solid #000;
-  color: #000;
+  border: 1px solid var(--ink);
+  color: var(--ink);
   font-family: "Archivo Black", sans-serif;
   font-size: 0.95rem;
   letter-spacing: 0.15em;
@@ -179,8 +179,8 @@
 }
 
 .est-submit:hover:not(:disabled) {
-  background: #000;
-  color: #39FF14;
+  background: var(--ink);
+  color: var(--lime);
 }
 
 .est-submit:disabled {
@@ -212,7 +212,7 @@
   font-size: 0.78rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #000;
+  color: var(--ink);
 }
 
 .est-optional {
@@ -224,7 +224,7 @@
   background: transparent;
   border: none;
   border-bottom: 1px solid rgba(0, 0, 0, 0.4);
-  color: #000;
+  color: var(--ink);
   font-family: "Inter", sans-serif;
   font-size: 1rem;
   padding: 0.6rem 0;
@@ -233,7 +233,7 @@
   transition: border-color 0.2s ease;
 }
 
-.est-input:focus { border-bottom-color: #000; }
+.est-input:focus { border-bottom-color: var(--ink); }
 
 .est-input:disabled {
   opacity: 0.4;
@@ -252,7 +252,7 @@
   font-size: clamp(2.4rem, 5.5vw, 4.5rem);
   line-height: 0.95;
   letter-spacing: -0.02em;
-  color: #000;
+  color: var(--ink);
 }
 
 .est-price-sep {
@@ -315,7 +315,7 @@
   font-family: "Inter", sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #000;
+  color: var(--ink);
   text-align: right;
 }
 
@@ -324,7 +324,7 @@
   font-size: 0.9rem;
   line-height: 1.65;
   color: rgba(0, 0, 0, 0.7);
-  border-left: 2px solid #000;
+  border-left: 2px solid var(--ink);
   padding-left: 1.2rem;
 }
 
@@ -358,8 +358,8 @@
 
 .est-submit--outline {
   background: transparent;
-  border: 2px solid #000;
-  color: #000;
+  border: 2px solid var(--ink);
+  color: var(--ink);
 }
 
 .est-submit--outline:hover {
@@ -371,7 +371,7 @@
   background: none;
   border: none;
   padding: 0;
-  color: #000;
+  color: var(--ink);
   font-size: 0.85rem;
   letter-spacing: 0.12em;
   cursor: var(--cursor-pointer);
@@ -385,7 +385,7 @@
 .est-sent {
   margin-top: 0.5rem;
   padding-top: 1.75rem;
-  border-top: 2px solid #000;
+  border-top: 2px solid var(--ink);
 }
 
 /* The form spaces its children with a flex gap, so pull the hint up under

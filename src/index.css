@@ -45,6 +45,14 @@ html {
   --purple: #8A2BE2;
   --dark-surface: #0a0a0a;
   --border: rgba(255, 255, 255, 0.15);
+
+  /* Light editorial palette. The dark tokens above stay for the hero,
+     the pitch band and the footer; these carry the lighter sections. */
+  --paper: #E8E8E5;
+  --stone: #B9B9B5;
+  --ink: #242424;
+  --lime: #D7FF35;
+  --rule-ink: rgba(36, 36, 36, 0.18);
 }
 
 * {

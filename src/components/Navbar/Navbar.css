@@ -45,6 +45,14 @@
   filter: invert(1);
 }
 
+/* The white logo would vanish over the off-white sections: give it the same
+   black chip the nav links sit in. */
+.navbar-logo {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.3rem 0.55rem;
+}
+
 .hamburger {
   pointer-events: all;
   margin-left: auto;
@@ -55,6 +63,11 @@
   flex-direction: column;
   gap: 6px;
   cursor: var(--cursor-pointer);
+  /* Same black chip as the nav bar, so the lines stay visible when the page
+     behind is one of the light sections. */
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 11px 9px;
 }
 
 .hamburger span {

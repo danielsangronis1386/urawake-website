@@ -1,16 +1,16 @@
 /* ===== FAQ =====
-   Same ledger as the case study index: thick white rules, big uppercase
-   questions, and a hard neon invert when a row is open or hovered. */
+   Same ledger as the case study index, on charcoal: thick light rules, big
+   uppercase questions, and a hard lime invert when a row is open or hovered. */
 .faq-section {
-    background: var(--black);
+    background: var(--ink);
     color: var(--white);
     padding-block: clamp(4rem, 8vw, 7rem);
     padding-inline: clamp(1.2rem, 5vw, 6rem);
-    border-top: 3px solid var(--white);
+    border-top: 3px solid var(--ink);
 }
 
 .faq-eyebrow {
-    color: var(--neon-green);
+    color: var(--lime);
     font-size: clamp(0.95rem, 1.2vw, 1.15rem);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -26,11 +26,11 @@
 }
 
 .faq-list {
-    border-top: 3px solid var(--white);
+    border-top: 3px solid var(--paper);
 }
 
 .faq-item {
-    border-bottom: 3px solid var(--white);
+    border-bottom: 3px solid var(--paper);
 }
 
 .faq-q {
@@ -60,8 +60,8 @@
 
 .faq-q:hover,
 .faq-item[open] .faq-q {
-    background: var(--neon-green);
-    color: var(--black);
+    background: var(--lime);
+    color: var(--ink);
 }
 
 .faq-icon {
@@ -79,7 +79,7 @@
     margin: 0;
     padding: 1.5rem 1rem 2rem;
     max-width: 60rem;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(232, 232, 229, 0.82);
     font-size: clamp(1rem, 1.3vw, 1.2rem);
     line-height: 1.6;
 }
