@@ -102,7 +102,7 @@ function ProjectSection() {
 
             <p className="project-swipe-hint mono" aria-hidden="true">Swipe to see more →</p>
 
-            <div className="project-stage">
+            <div className={`project-stage${showViewer && viewerProject ? " stage-viewing" : ""}`}>
                 <div className={`project-grid${isScattered ? " grid-scattered" : ""}`}>
                     {PROJECTS.map((project, idx) => {
                         const scatterStyle = closing

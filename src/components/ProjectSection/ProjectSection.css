@@ -51,6 +51,24 @@
   position: relative;
 }
 
+/* Desktop: while a project is open the viewer sizes the stage, not the card
+   grid. The grid (cards already slid away) is taken out of the flow, so a
+   tall two-column grid no longer leaves an empty block under the viewer.
+   Phones keep their full-screen fixed viewer. */
+@media (min-width: 769px) {
+  .project-stage.stage-viewing > .project-viewer {
+    position: relative;
+  }
+
+  .project-stage.stage-viewing > .project-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    visibility: hidden;
+  }
+}
+
 /* ===== GRID ===== */
 .project-grid {
   display: grid;
