@@ -1,37 +1,39 @@
 import { useEffect, useRef } from "react";
 import "./ServicesSection.css";
 
-const TAGLINE = "Websites that turn travellers into bookings, and keep doing it after launch.";
+const TAGLINE = "Websites that bring in bookings, and an inbox you can actually keep up with. For tour operators and local service businesses.";
 
+// The first four are the main lane: a site that sells, and bookings and
+// messages that stop slipping through. Brand and care support that work.
 const SERVICES = [
     {
         name: "LAUNCH PAGE",
-        description: "One page for a tour, an experience or a new season. It shows travellers what they'll do, why they should go with you, and how to lock in a date, all in the first few seconds on a phone.",
+        description: "One page for a tour, a service or a new season. It shows people what they get, why they should pick you, and how to book or ask, all in the first few seconds on a phone.",
         techs: ["MORE BOOKINGS /", "CLEAR OFFER /", "FOUND ON GOOGLE /", "BUILT FOR PHONES /"],
     },
     {
         name: "TOUR SITE",
-        description: "A full site for operators with more than one trip. Every tour gets its own page that can rank on Google, with photos, what's included, meeting point and a way to book.",
+        description: "A full site for businesses with more than one tour or service. Each one gets its own page that can rank on Google, with photos, what's included, where to meet and a way to book. Fast on mobile, and easy for you to update.",
         techs: ["A PAGE PER TOUR /", "SEARCH READY /", "ENGLISH + SPANISH /", "BOOK FROM ANY PAGE /"],
     },
     {
         name: "BOOK DIRECT",
-        description: "Travellers pick a date, pay and get their confirmation on their own, even at 11pm from another time zone. Every direct booking is one you don't pay an OTA commission on. A Puerto Rico tour company we built for went from no website to 100+ bookings in four months.",
+        description: "Customers pick a date, pay and get their confirmation on their own, even at 11pm from another time zone. Every direct booking is one you don't pay an OTA commission on. A Puerto Rico tour company I built for went from no website to 100+ bookings in four months.",
         techs: ["ONLINE PAYMENTS /", "SELF-SERVE BOOKING /", "NO OTA COMMISSION /", "100+ BOOKINGS /"],
     },
     {
-        name: "BOOKING CRM",
-        description: "Bookings from your site and every travel partner, like Viator and Airbnb, in one place instead of a pile of inboxes and a spreadsheet. Confirmation emails turn into bookings on their own, waivers get signed online, and follow-ups go out without you. For one tour operator it took about 20 hours a month of manual work off the schedule.",
-        techs: ["ALL BOOKINGS IN ONE PLACE /", "DIGITAL WAIVERS /", "~20 HRS A MONTH SAVED /", "AUTO FOLLOW-UPS /"],
+        name: "INBOX CLEANUP",
+        description: "Bookings and questions spread across email, WhatsApp, partner sites and a spreadsheet? I start with a short workflow audit, map where things get lost, and fix the worst gaps first. A custom booking system or CRM can come later as a second phase, scoped from what the audit shows. For one tour operator that work took about 20 hours a month of manual entry off the schedule.",
+        techs: ["WORKFLOW AUDIT /", "ONE PLACE FOR BOOKINGS /", "FEWER MISSED MESSAGES /", "CRM AS PHASE TWO /"],
     },
     {
         name: "BRAND TO WEB",
-        description: "A site that feels like the trip and earns a traveller's trust at first glance. Bring your own identity, or build one with Janyerlyn first.",
+        description: "Need a look before you need a site? Bring your own identity, or I design one first, like the Cajamarca.com brand. On some projects I team up with brand designer Janyerlyn Morales.",
         techs: ["FIRST IMPRESSION /", "TRUST /", "ONE LOOK EVERYWHERE /", "EASY TO BOOK /"],
     },
     {
         name: "WEBSITE CARE",
-        description: "We stay on after launch. Hosting, backups, security, updates, small fixes and up to an hour of content changes a month, like new tours, seasonal prices or holiday hours, plus a short report on how the site is doing. Every build includes a 30-day warranty.",
+        description: "I stay on after launch. Hosting, backups, security, updates, small fixes and up to an hour of content changes a month, like new tours, seasonal prices or holiday hours, plus a short report on how the site is doing. Every build includes a 30-day warranty.",
         techs: ["ALWAYS ONLINE /", "MONTHLY REPORT /", "SEASONAL UPDATES /", "30-DAY WARRANTY /"],
     },
 ];
@@ -104,7 +106,7 @@ function ServicesSection() {
         <section className="services-section" id="services" ref={sectionRef}>
             <div className="section-label-vertical">SERVICES</div>
             <div className="services-body">
-                <p className="services-eyebrow mono">What we do for you</p>
+                <p className="services-eyebrow mono">What I do for you</p>
 
                 {/* Moved out of the hero: this is where a visitor is actually
                     asking what the studio does. Wipes in like the rest. */}

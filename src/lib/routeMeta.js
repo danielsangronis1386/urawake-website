@@ -25,9 +25,9 @@ export function routeMeta(pathname) {
 
     if (path === "/why-us") {
         return {
-            title: "Why Work With Us | URAWAKE Stackhouse — Custom Web Development, Los Angeles",
+            title: "Why URAWAKE Stackhouse | Websites & Booking Cleanup for Tour Operators, Los Angeles",
             description:
-                "Custom-coded websites, booking systems and CRMs for tour operators and travel businesses. Brand and development from one team in Los Angeles, and we stay on after launch.",
+                "Websites and booking/inbox cleanup for tour operators and local service businesses. One founder in Los Angeles who designs brands as well as sites, and stays on after launch.",
             path: "/why-us",
             jsonLd: breadcrumbSchema([
                 { name: "Home", path: "/" },
@@ -38,9 +38,9 @@ export function routeMeta(pathname) {
 
     if (path === "/team") {
         return {
-            title: "Meet the Team | URAWAKE Stackhouse — Daniel Sangronis & Janyerlyn Morales",
+            title: "About | URAWAKE Stackhouse — Daniel Sangronis & Janyerlyn Morales",
             description:
-                "The two people behind URAWAKE Stackhouse: Daniel Sangronis on development and Janyerlyn Morales on brand and design. Based in Los Angeles, California.",
+                "URAWAKE Stackhouse is run by Daniel Sangronis, a web developer in Los Angeles, California. Daniel also designs brand identities, and collaborates with designer Janyerlyn Morales on some projects.",
             path: "/team",
             jsonLd: {
                 "@context": "https://schema.org",
@@ -53,7 +53,7 @@ export function routeMeta(pathname) {
                         "@type": "AboutPage",
                         "@id": `${SITE_URL}/team#webpage`,
                         url: `${SITE_URL}/team`,
-                        name: "Meet the Team | URAWAKE Stackhouse",
+                        name: "About | URAWAKE Stackhouse",
                         about: { "@id": `${SITE_URL}/#urawake-stackhouse` },
                     },
                 ],

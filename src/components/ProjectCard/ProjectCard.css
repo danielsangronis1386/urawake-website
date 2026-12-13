@@ -1,6 +1,7 @@
 /* ===== PROJECT CARD (grid thumbnail) ===== */
 .project-card {
-  background: var(--black);
+  background: var(--paper);
+  counter-increment: card;
   cursor: var(--cursor-pointer);
   position: relative;
   will-change: transform, opacity;
@@ -14,7 +15,7 @@
 }
 
 .project-card:hover .card-thumb-img {
-  filter: grayscale(0%) brightness(0.7);
+  filter: brightness(0.75);
 }
 
 /* THUMBNAIL */
@@ -30,7 +31,7 @@
   object-fit: cover;
   object-position: top;
   display: block;
-  filter: grayscale(20%);
+  filter: none;
   transition: filter 0.4s ease, transform 0.4s ease;
 }
 
@@ -41,7 +42,7 @@
 .card-thumb-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(36, 36, 36, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -54,19 +55,34 @@
   font-size: 0.85rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--neon-green);
-  border: 1px solid var(--neon-green);
-  padding: 0.5rem 1.2rem;
+  color: var(--ink);
+  background: var(--lime);
+  border: 2px solid var(--ink);
+  padding: 0.55rem 1.2rem;
 }
 
 /* INFO BAR */
 .card-info {
-  padding: 1.2rem 1.4rem 1.6rem;
-  border-top: 1px solid var(--border);
-  background: var(--black);
+  position: relative;
+  padding: 1.6rem 1.8rem 2rem;
+  border-top: 2px solid var(--ink);
+  background: var(--paper);
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+/* Ledger number, top-right of every card: the grid reads as an index. */
+.card-info::after {
+  content: counter(card, decimal-leading-zero);
+  position: absolute;
+  top: 1.6rem;
+  right: 1.8rem;
+  font-family: "MonoBlaze", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: rgba(36, 36, 36, 0.5);
 }
 
 .card-title {
@@ -74,25 +90,32 @@
   font-size: clamp(1.3rem, 2vw, 1.7rem);
   font-weight: 400;
   text-transform: uppercase;
-  color: var(--white);
+  color: var(--ink);
   line-height: 1;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  padding-right: 2.5rem;
 }
 
+/* The subtitle doubles as the project's category: a tag, not a caption. */
 .card-subtitle {
   font-family: "Inter", sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--neon-green);
+  color: var(--ink);
+  background: var(--lime);
+  padding: 0.3rem 0.55rem;
+  line-height: 1.35;
 }
 
 .card-description {
   font-family: "Inter", sans-serif;
   font-size: 1.05rem;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.6);
-  margin-top: 0.3rem;
+  color: rgba(36, 36, 36, 0.75);
+  margin-top: 0.2rem;
+  max-width: 42ch;
 }
 
 /* STATE: selected card stays in place but dims slightly */
@@ -104,4 +127,15 @@
 /* STATE: other cards when viewer is open */
 .card-hidden {
   pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .card-info {
+    padding: 1.2rem 1.2rem 1.4rem;
+  }
+
+  .card-info::after {
+    top: 1.2rem;
+    right: 1.2rem;
+  }
 }

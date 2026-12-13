@@ -1,7 +1,7 @@
 /* ===== PROJECT SECTION ===== */
 .project-section {
-  background: #000;
-  color: var(--white);
+  background: var(--paper);
+  color: var(--ink);
   padding: 0;
   width: 100%;
   border-top: 1px solid var(--border);
@@ -19,12 +19,12 @@
   font-size: clamp(14rem, 22vw, 28rem);
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
   align-self: stretch;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  border-right: 3px solid rgba(255, 255, 255, 0.15);
+  border-right: 3px solid var(--ink);
   user-select: none;
   line-height: 0.85;
   overflow: hidden;
@@ -32,7 +32,7 @@
 }
 
 .project-body {
-  padding: 6rem 4rem;
+  padding: 7rem 4.5rem 8rem;
 }
 
 .project-section-subtitle {
@@ -40,9 +40,9 @@
   font-size: 0.88rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--neon-green);
-  margin-bottom: 4rem;
-  border-left: 2px solid var(--neon-green);
+  color: var(--ink);
+  margin-bottom: 4.5rem;
+  border-left: 6px solid var(--lime);
   padding-left: 1rem;
 }
 
@@ -55,9 +55,10 @@
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
+  gap: 2px;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  counter-reset: card;
 }
 
 /* With an odd number of projects the 2-column grid leaves a hole, so the
@@ -72,9 +73,9 @@
 
   .project-grid > .project-card:first-child:nth-last-child(odd) .card-info {
     border-top: none;
-    border-left: 1px solid var(--border);
+    border-left: 2px solid var(--ink);
     justify-content: center;
-    padding: 2rem 2.4rem;
+    padding: 2.5rem 3rem;
   }
 }
 
@@ -138,7 +139,7 @@
   .project-grid > .project-card {
     flex: 0 0 85%;
     scroll-snap-align: start;
-    border: 1px solid var(--border);
+    border: 2px solid var(--ink);
   }
 
   .project-section .project-swipe-hint {
@@ -147,7 +148,7 @@
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(36, 36, 36, 0.6);
   }
 }
 
@@ -165,9 +166,9 @@
   }
 }
 
-@media (max-width: 1440px) {
+@media (min-width: 1025px) and (max-width: 1440px) {
   .project-body {
-    padding: 4rem 2.5rem;
+    padding: 5rem 3rem 6rem;
   }
 }
 
@@ -182,12 +183,12 @@
     max-width: 1100px;
     margin: 6rem auto 0;
     padding: 3rem 0 0;
-    border-top: 3px solid #fff;
+    border-top: 3px solid var(--ink);
     counter-reset: cs;
 }
 
 .cs-index-label {
-    color: var(--neon-green);
+    color: var(--ink);
     font-size: clamp(0.95rem, 1.2vw, 1.15rem);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -198,7 +199,7 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 3px solid #fff;
+    border-top: 3px solid var(--ink);
 }
 
 .cs-index-list li {
@@ -211,8 +212,8 @@
     gap: 2rem;
     align-items: start;
     padding: 2.2rem 1rem;
-    border-bottom: 3px solid #fff;
-    color: #fff;
+    border-bottom: 3px solid var(--ink);
+    color: var(--ink);
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -222,19 +223,19 @@
     content: counter(cs, decimal-leading-zero);
     font-family: "MonoBlaze", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: clamp(1rem, 1.4vw, 1.3rem);
-    color: var(--neon-green);
+    color: rgba(36, 36, 36, 0.55);
     padding-top: 0.35em;
 }
 
-/* Hard invert on hover: the whole row becomes a neon block. */
+/* Hard invert on hover: the whole row becomes a lime block. */
 .cs-index-link:hover {
-    background: var(--neon-green);
-    color: #000;
+    background: var(--lime);
+    color: var(--ink);
 }
 
 .cs-index-link:hover::before,
 .cs-index-link:hover .cs-index-sub {
-    color: #000;
+    color: var(--ink);
 }
 
 .cs-index-title {
@@ -246,7 +247,7 @@
 }
 
 .cs-index-sub {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(36, 36, 36, 0.72);
     font-size: clamp(1rem, 1.25vw, 1.2rem);
     line-height: 1.5;
 }
@@ -255,8 +256,8 @@
     display: inline-block;
     margin-top: 2rem;
     padding: 0.9rem 1.4rem;
-    border: 3px solid var(--neon-green);
-    color: var(--neon-green);
+    border: 3px solid var(--ink);
+    color: var(--ink);
     font-size: clamp(0.95rem, 1.2vw, 1.1rem);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -265,8 +266,8 @@
 }
 
 .cs-index-why:hover {
-    background: var(--neon-green);
-    color: #000;
+    background: var(--ink);
+    color: var(--lime);
 }
 
 @media (max-width: 768px) {

@@ -1,6 +1,6 @@
 .whyus-page {
     min-height: 100vh;
-    background: #000;
+    background: var(--ink);
     color: #fff;
     font-family: "Inter", sans-serif;
 }
@@ -30,7 +30,7 @@
    again below the rule. */
 .whyus-header {
     position: relative;
-    background: var(--black);
+    background: var(--ink);
     border-bottom: 1px solid rgba(255,255,255,0.1);
     padding: 7rem 0 4rem;
 }
@@ -63,7 +63,7 @@
 .whyus-sub {
     font-size: 0.88rem;
     letter-spacing: 0.15em;
-    color: #39FF14;
+    color: var(--lime);
     text-transform: uppercase;
 }
 
@@ -113,16 +113,16 @@
 
 /* CTA */
 /* Opaque, so it covers the page's texture layer. The container is capped at
-   1100px, so the black is bled out to both edges: a plain background would
-   read as a black patch sitting on the grain. */
+   1100px, so the charcoal is bled out to both edges: a plain background would
+   read as a dark patch sitting on the grain. */
 .whyus-cta {
     position: relative;
     max-width: 1100px;
     margin: 0 auto;
     padding: 5rem 4rem 7rem;
 
-    background: var(--black);
-    box-shadow: 0 0 0 100vmax var(--black);
+    background: var(--ink);
+    box-shadow: 0 0 0 100vmax var(--ink);
     clip-path: inset(0 -100vmax);   /* keeps the bleed horizontal only */
 }
 

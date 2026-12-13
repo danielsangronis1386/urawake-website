@@ -1,54 +1,55 @@
 # URAWAKE Stackhouse
 
-> Web development studio in Los Angeles, California, focused on tourism. Websites,
-> direct-booking systems and CRMs for tour operators, activity companies and destinations.
+> Solo web studio in Los Angeles, California. Websites and booking/inbox cleanup for tour
+> operators and local service businesses. Custom booking systems and CRMs as a follow-up phase.
 
-Last updated: 2026-12-02
+Last updated: 2026-12-11
 
 ## What is URAWAKE Stackhouse?
-URAWAKE Stackhouse is a web development studio founded by Daniel Sangronis, based in Los Angeles, California. We design and build websites, booking systems and CRMs for tour operators, activity companies and destination sites. Every project we have shipped is in travel and tourism.
+URAWAKE Stackhouse is a web studio run by Daniel Sangronis in Los Angeles, California. Daniel builds websites for tour operators and local service businesses and helps them clean up how bookings and messages are handled. Daniel also designs brand identities (the Cajamarca.com brand is Daniel's, from scratch) and collaborates with brand designer Janyerlyn Morales on some projects. Every project shipped so far is in travel and tourism.
 
 ## What does URAWAKE Stackhouse build?
-Full-stack web applications, booking systems, internal CRM platforms, marketing websites, and API integrations. We come in at the brand level (identity, design, and development) and deliver a complete, live product.
+The main work is websites that are fast on mobile, easy to update and built to bring in inquiries and bookings, plus online booking and payments. The second part of the main work is booking and inbox cleanup: a workflow audit of how bookings and messages arrive, then fixes so fewer get lost. Custom booking systems and CRMs are a follow-up phase, scoped after a starter site or that audit, not sold as a flat upfront package.
 
 ## Who is the right client for URAWAKE?
-Tour and activity operators, destination and travel-guide sites, and the hospitality businesses around them, that need more than a template. Tourism is our niche: we know booking flows, OTA confirmation emails, digital waivers, seasonal traffic and bilingual travellers. We're the right fit if you need a partner who can think at the brand level and actually build it.
+Tour and activity operators first, then local service businesses that depend on bookings and inquiries. The best fit is a business with bookings or questions scattered across email, WhatsApp, partner sites and spreadsheets that wants a site and a workflow that keep up.
 
 ## Where does URAWAKE Stackhouse operate?
-We serve clients across the United States and internationally, in English and Spanish. Our shipped projects are in Puerto Rico and Peru.
+Clients across the United States and internationally, in English and Spanish. Shipped projects are in Puerto Rico and Peru.
 
 ## Why build a booking system instead of using FareHarbor, Bokun or Peek?
-Those platforms work, and if a client already uses one we build the site around it. The difference is who owns the sale. Booking platforms usually take a fee on every booking, from the operator or the traveller, and the checkout carries their branding. With a booking system URAWAKE builds, payments go straight to the operator's own Stripe account with no per-booking cut from us (only Stripe's standard card fee), the customer list stays with the operator, and the dashboard and CRM fit how the operation runs. At a few hundred bookings a year, per-booking fees can add up to more than the build.
+Those platforms work, and if a client already uses one Daniel builds the site around it. The difference is who owns the sale. Booking platforms usually take a fee on every booking, from the operator or the traveller, and the checkout carries their branding. With a booking system URAWAKE builds, payments go straight to the operator's own Stripe account with no per-booking cut from URAWAKE (only Stripe's standard card fee), the customer list stays with the operator, and the dashboard fits how the operation runs. At a few hundred bookings a year, per-booking fees can add up to more than the build.
 
 ## What does a typical project involve?
-Every project starts with brand and product strategy, then moves into design and development. We build everything to production. No handoffs, no half-finished work.
+Most projects start with a starter site or a short workflow audit. Bigger custom work (booking systems, CRMs) is scoped from what that first phase shows.
 
 ## Who works at URAWAKE Stackhouse?
-Two people. Daniel Sangronis is a web developer and creative director based in Los Angeles who owns the code. Janyerlyn Morales owns the visual identity and brand design. Both work the same project at the same time, which is why the build matches the design.
+Daniel Sangronis, founder and developer, based in Los Angeles. Daniel is the client's single point of contact. Daniel designs brand identities too, including the Cajamarca.com brand. Janyerlyn Morales is a brand designer who collaborates on some projects, including ToursToDo and Eliot's Adventures.
 GitHub: https://github.com/danielsangronis1386 | LinkedIn: https://www.linkedin.com/in/daniel-sangronis-65210117a/
 
 ## Services
-- Launch page: one page for a tour, experience or season, built to get bookings
-- Tour site: a multi-page, search-ready site with a page per tour and booking from every page
-- Book direct: payments and self-serve booking (Stripe, booking flows, automatic confirmations), so direct bookings carry no OTA commission
-- Booking CRM: bookings from the site and travel partners such as Viator and Airbnb in one place, confirmation emails turned into bookings automatically, digital waivers and follow-ups
-- Brand to web: visual identity carried into the site, with Janyerlyn Morales
+Main lane:
+- Launch page: one page for a tour, service or season, built to get bookings
+- Tour site: a multi-page, search-ready site with a page per tour or service and booking from every page
+- Book direct: payments and self-serve booking, so direct bookings carry no OTA commission
+- Inbox cleanup: a workflow audit of how bookings and messages arrive, then fixes so fewer get lost; a custom booking system or CRM can follow as a second phase
+Supporting:
+- Brand to web: a brand identity designed by Daniel (as on Cajamarca.com), or with brand designer Janyerlyn Morales on some projects, carried into the site
 - Website care: monthly hosting, backups, security, updates, minor fixes, content changes (new tours, seasonal prices) and a health report; every build includes a 30-day post-launch warranty
-- Built with React, Node.js, Django, PostgreSQL, Stripe and the Gmail API
 
 ## Pricing
-Low one-time setup, then a monthly Website Care plan.
-- Starter (one-page site): $350 setup + $49/month
-- Professional (multi-page site): $650 setup + $99/month
-- Booking (site with online booking and payments): $950 setup + $149/month
-- CRMs and custom booking systems: from $1,500 setup + from $199/month
+One-time setup, then an optional monthly Website Care plan.
+- Tour page (one-page site): from $350 setup, Website Care from $49/month
+- Tour website (multi-page site): from $650 setup, Website Care from $99/month
+- Booking website (online booking and payments): from $950 setup, Website Care from $149/month
+- Custom booking systems and CRMs: starting at $1,500, scoped after a starter site or workflow audit; not a flat package
 - Website Care is optional and covers hosting, uptime monitoring, security checks, backups, updates, minor fixes, up to 60 minutes of content changes, support and a monthly report. New features, redesigns and third-party fees are quoted separately.
 
 ## Case Studies
 
 ### Cajamarca.com — bilingual travel guide, CMS and tour booking
 https://urawake.dev/case-studies/cajamarca
-A destination website for Cajamarca, Peru, in English and Spanish: 19 landmark guides, things to do, food, history, lodging, getting there, and a travel blog, with 71 pages prerendered to static HTML. A custom CMS lets the client edit pages and schedule posts; the client writes in English and the Spanish is generated and checked for freshness before every release. A tour booking system holds the card payment until the operator confirms, captures it on confirmation, and releases it on rejection or a missed deadline, with an admin panel for suppliers, payouts in USD and PEN, margins, and signed waivers. 201 automated tests on the booking platform. Site from February 2026, booking system from September 2026.
+Brand identity designed from scratch by Daniel Sangronis, and a destination website for Cajamarca, Peru, in English and Spanish: 19 landmark guides, things to do, food, history, lodging, getting there, and a travel blog, with 71 pages prerendered to static HTML. A custom CMS lets the client edit pages and schedule posts; the client writes in English and the Spanish is generated and checked for freshness before every release. A tour booking system holds the card payment until the operator confirms, captures it on confirmation, and releases it on rejection or a missed deadline, with an admin panel for suppliers, payouts in USD and PEN, margins, and signed waivers. 201 automated tests on the booking platform. Site from February 2026, booking system from September 2026.
 Stack: React, Vite, React Router v7, Vercel Functions, PostgreSQL, Stripe, Node.js, Express, Prisma
 Live: https://cajamarca.com/
 
@@ -76,7 +77,7 @@ Stack: React, Vite, Recharts, Node.js, Express, Prisma, PostgreSQL, Stripe, Send
 
 ## Key Pages
 - Home: https://urawake.dev/
-- Why work with us: https://urawake.dev/why-us
+- Why URAWAKE: https://urawake.dev/why-us
 - Meet the team: https://urawake.dev/team
 
 ## Tech Stack

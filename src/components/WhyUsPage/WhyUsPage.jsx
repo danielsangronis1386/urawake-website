@@ -7,23 +7,23 @@ import "./WhyUsPage.css";
 const REASONS = [
     {
         number: "01",
-        title: "NO TEMPLATES. NO PAGE BUILDERS.",
-        body: "Every site is written in code around how the business actually runs. Eliot's Adventures books tours, airport transfers, and waivers through one system because that is what their week looks like. We don't drag and drop and call it a website.",
+        title: "BUILT TO FIT THE JOB.",
+        body: "Your site should load fast on a phone, be easy for you to update, and match how your business actually takes bookings. Eliot's Adventures books tours, airport transfers and waivers in one place because that is what their week looks like. I start from how you work, not from a tool.",
     },
     {
         number: "02",
-        title: "WE DON'T END WHEN THE PROJECT DOES.",
-        body: "ToursToDo runs on a Django backend we still maintain. Eliot's Adventures has a CRM we keep updated. We stay in it with you after launch because a website that nobody touches eventually breaks, and we'd rather not let that happen to something we built.",
+        title: "I DON'T DISAPPEAR AFTER LAUNCH.",
+        body: "I still maintain the systems I built for ToursToDo and Eliot's Adventures. A website nobody looks after eventually breaks, and I'd rather not let that happen to something I built. If you want me on it after launch, I stay.",
     },
     {
         number: "03",
-        title: "BRAND AND DEV. SAME TEAM. SAME GOAL.",
-        body: "Janyerlyn owns the visual identity. Daniel owns the code. Both working on the same project at the same time. What we ship looks intentional because the person who designed it and the person who built it were in the same room.",
+        title: "ONE PERSON ACCOUNTABLE.",
+        body: "You work with me, Daniel, from the first call to launch and after. I design brand identities too (Cajamarca.com is mine, from scratch), and on some projects I team up with designer Janyerlyn Morales, as on ToursToDo and Eliot's Adventures. Either way, it stays one conversation for you. No account managers, no hand-offs.",
     },
     {
         number: "04",
-        title: "TOURISM IS ALL WE DO.",
-        body: "Every project we've shipped is in travel, from Puerto Rico to Peru. We know booking flows, OTA confirmation emails, digital waivers, seasonal traffic, and what it takes to turn someone planning a trip into a paid booking. You don't pay for us to learn your industry.",
+        title: "TOUR OPERATORS FIRST.",
+        body: "Every project I've shipped so far is in travel, from Puerto Rico to Peru. I know booking flows, OTA confirmation emails, digital waivers and seasonal rushes. The same problems show up in local service businesses that run on bookings and inquiries, and that's the other work I take on.",
     },
 ];
 
@@ -45,7 +45,7 @@ function WhyUsPage() {
                     <div className="whyus-header-inner">
                         <p className="whyus-from mono">URAWAKE Stackhouse</p>
                         <h1 className="whyus-title">WHY<br />US?</h1>
-                        <p className="whyus-sub mono">Two of us. You talk to the people doing the work.</p>
+                        <p className="whyus-sub mono">One builder. You talk to the person doing the work.</p>
                     </div>
                 </header>
 
@@ -62,7 +62,7 @@ function WhyUsPage() {
                 </div>
 
                 <div className="whyus-cta whyus-reveal">
-                    <TerminalCTA line="Tell us your pain points. We got you." />
+                    <TerminalCTA line="Tell me what's slowing you down." />
                 </div>
             </div>
             <Footer />

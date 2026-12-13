@@ -2,17 +2,33 @@
 
 ## Concepto visual
 
-Estética **brutalist-glitch**: tipografía masiva en negro absoluto, acentos neón, efectos de glitch animado y bordes minimalistas. Sin gradientes, sin sombras suaves — todo crudo y de alto contraste.
+**Light Brutalist Editorial.** La base sigue siendo brutalist-glitch (tipografía masiva, reglas gruesas, glitch en el hero, nada de gradientes ni sombras suaves), pero el sitio ya no es todo negro: alterna superficies claras de papel con bloques oscuros de carbón, con más aire y un solo acento lima.
+
+El hero, la banda del pitch y el footer se quedan en negro con su glitch neón: son el ADN de la marca. Las secciones que se leen (proyectos, precios, case studies, equipo) van en papel claro; las que dan ritmo (servicios, FAQ, Why Us) van en carbón.
 
 ---
 
 ## Paleta de colores
 
+### Paleta editorial (principal)
+
+| Token CSS     | Valor       | Uso                                                        |
+|---------------|-------------|------------------------------------------------------------|
+| `--paper`     | `#E8E8E5`   | Fondo de secciones claras: proyectos, precios, case studies, equipo, hoja de factura, panel del estimador |
+| `--stone`     | `#B9B9B5`   | Gris claro de apoyo (reglas suaves, superficies secundarias) |
+| `--ink`       | `#242424`   | Texto sobre papel y fondo carbón: servicios, FAQ, Why Us, 404, testimonial, project pages, propuesta Cajamarca |
+| `--lime`      | `#D7FF35`   | Único acento: tarjeta destacada, contacto, hovers, chips, subrayados |
+| `--rule-ink`  | `rgba(36,36,36,0.18)` | Separadores finos sobre papel                 |
+
+**Lima sobre papel nunca va como color de texto** (no se lee). Sobre papel, el lima es una marca: fondo de chip (`.pricing-eyebrow`, `.cs-eyebrow`, `.card-subtitle`), subrayado grueso o línea de acento. Sobre carbón o negro sí puede ser texto.
+
+### Paleta oscura (hero, pitch, footer)
+
 | Token CSS         | Valor       | Uso                                      |
 |-------------------|-------------|------------------------------------------|
-| `--black`         | `#000000`   | Fondo global, superficies de cards       |
-| `--white`         | `#ffffff`   | Texto principal, bordes activos          |
-| `--neon-green`    | `#39FF14`   | Acento principal, labels, hovers, dots   |
+| `--black`         | `#000000`   | Hero, banda del pitch, footer, chips del navbar |
+| `--white`         | `#ffffff`   | Texto sobre negro                        |
+| `--neon-green`    | `#39FF14`   | Solo en las capas de glitch del hero      |
 | `--cyan`          | `#00FFFF`   | Capas de glitch (capa anterior)          |
 | `--purple`        | `#8A2BE2`   | Capas de glitch alternadas               |
 | `--dark-surface`  | `#0a0a0a`   | Superficies ligeramente elevadas         |
@@ -75,33 +91,35 @@ SVG inline con `feTurbulence` (fractalNoise, `baseFrequency: 0.9`, 4 octavas), `
 ## Layouts
 
 ### Secciones principales
-- Fondo: `var(--black)`, ancho: `100%`, separador: `border-top: 1px solid var(--border)`
+- Ritmo del home: hero negro → proyectos papel → pitch negro → servicios carbón → precios papel → FAQ carbón → contacto lima + papel → footer negro
+- Páginas: case studies y equipo en papel; Why Us, project pages, 404 y testimonial en carbón; factura como hoja de papel sobre grunge carbón
+- La propuesta de Sky Tours usa la marca del cliente (azul/naranja), no la de URAWAKE: no se toca con esta paleta
 - Hero: `100vh`, contenido alineado `flex-start` (izquierda)
 - About / Contact: `grid-template-columns: 1fr 1fr`, `gap: 5rem`, `padding: 6rem 4rem`
 - Services: lista vertical de bloques, padding horizontal `4rem`
 - Projects: stack de `.project-card` con `border-top: 1px solid var(--border)`, `padding: 4rem 4rem 5rem`
 
 ### Asymetría brutalist
-El subtítulo del hero tiene `padding-left: 3rem` para crear desalineación deliberada. El tagline usa `border-left: 2px solid var(--neon-green)` como ancla visual.
+El subtítulo del hero tiene `padding-left: 3rem` para crear desalineación deliberada. El subtítulo de proyectos usa `border-left: 6px solid var(--lime)` como ancla visual.
 
 ---
 
 ## Componentes reutilizables
 
 ### Accent line
-`border-left: 2px solid var(--neon-green)` + `padding-left: 1.2rem`. Una sola línea por bloque de contenido (p. ej. `.about-bio-group` envuelve todos los párrafos de una bio), nunca una por párrafo: repetida en cada bloque se lee como una fila de alertas.
+`border-left: 5px solid var(--lime)` + `padding-left: 1.2rem` (sobre papel; 2px sobre oscuro). Una sola línea por bloque de contenido (p. ej. `.about-bio-group` envuelve todos los párrafos de una bio), nunca una por párrafo: repetida en cada bloque se lee como una fila de alertas.
 
 ### Prefijo `//`
 Es la voz de "comentario de código" de la marca y solo funciona si es escasa. Se usa en tres sitios: el slogan del hero (`// BUILD CONSCIOUS. CODE AWAKE.`), la acción del `TerminalCTA` (`// Let's talk`) y el código del 404. Labels, eyebrows, enlaces y documentos de cliente (facturas, propuestas) van sin `//`.
 
 ### Colores de glitch
-Cyan, magenta y púrpura existen solo dentro de efectos glitch (capas RGB del hero, `.glitch-text`) y en el fondo del collage de retratos del equipo. Cualquier otro acento (hovers, labels, links) es `--neon-green`.
+Cyan, magenta, púrpura y el verde neón existen solo dentro de efectos glitch (capas RGB del hero, `.glitch-text`); el cyan también en el fondo del collage de retratos del equipo. Cualquier otro acento (hovers, labels, links, botones) es `--lime`.
 
 ### Copy
 Voz directa y concreta: nombrar clientes, herramientas y resultados reales (Stripe, Gmail, Airbnb/Viator, FareHarbor) en vez de frases genéricas ("built to scale", "without friction", "at full force"). Sin em dashes en el copy; usar dos puntos, comas o una frase nueva.
 
 ### Corner accents (portrait placeholder)
-`::before` / `::after` con `border-width` parcial para esquinas en neon-green (top-left y bottom-right).
+`::before` / `::after` con `border-width` parcial para esquinas (top-left y bottom-right).
 
 ### Stack tags
 ```css
@@ -110,22 +128,30 @@ text-transform: uppercase; padding: 0.3rem 0.7rem;
 border: 1px solid rgba(255,255,255,0.2);
 ```
 
-### Botón principal (contact-submit)
-Borde blanco, fondo transparente. Hover: invertido (fondo blanco, texto negro). Sin border-radius.
+### Botón principal
+Borde de 3px en `currentColor`, fondo transparente, sin border-radius. Hover sobre papel: fondo carbón, texto lima. Botones de pago/envío: fondo lima, texto y borde carbón.
+
+### Titulares en outline
+Sobre papel, el segundo de cada par de titulares gigantes va en outline (`color: transparent; -webkit-text-stroke: 3px var(--ink)`, 1.5px en mobile), igual que el "HOW MUCH?" del contacto. Mantiene el ritmo alterno sin usar lima como texto.
+
+### Chips del navbar
+El logo y el hamburger blancos van dentro de una caja negra (`background: #000`, borde `rgba(255,255,255,0.15)`), igual que la barra de links, para que se vean al pasar sobre secciones claras.
 
 ### Slider arrows
-Borde neon-green, visibles solo en hover del wrapper (`opacity: 0 → 1`). Hover del arrow: fondo neon-green, texto negro.
+Borde lima, visibles solo en hover del wrapper (`opacity: 0 → 1`). Hover del arrow: fondo lima, texto negro.
 
 ### Nav dropdown
-Fondo `#000`, `border: 1px solid var(--border)`, links en MonoBlaze uppercase. Hover: color neon-green + `padding-left` aumentado (shift derecha de 1.2 → 1.6rem).
+Fondo `#000`, `border: 1px solid var(--border)`, links en MonoBlaze uppercase. Hover: color lima + `padding-left` aumentado (shift derecha de 1.2 → 1.6rem).
 
 ---
 
 ## Cards de proyectos — temas
 
+Las cards del home van en papel (`--paper`) con reglas de 2px en carbón, imagen a todo color, número de registro (01–05) arriba a la derecha y el subtítulo como chip de categoría en lima.
+
 | Clase         | Fondo     | Texto | Acento           |
 |---------------|-----------|-------|------------------|
-| `.card-dark`  | `#000`    | `#fff`| neon-green       |
+| `.card-dark`  | `#000`    | `#fff`| lima             |
 | `.card-light` | `#fff`    | `#000`| negro invertido  |
 
 ---

@@ -3,7 +3,7 @@
    black ground, thick white rules, Archivo Black, neon for the one action. */
 .tm-page {
     min-height: 100vh;
-    background: var(--black);
+    background: var(--ink);
     color: var(--white);
 }
 
@@ -15,7 +15,7 @@
 }
 
 .tm-eyebrow {
-    color: var(--neon-green);
+    color: var(--lime);
     font-size: clamp(0.95rem, 1.2vw, 1.1rem);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -40,7 +40,7 @@
 }
 
 .tm-link {
-    color: var(--neon-green);
+    color: var(--lime);
 }
 
 .tm-form {
@@ -63,7 +63,7 @@
     font-size: 0.9rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--neon-green);
+    color: var(--lime);
     padding: 0;
 }
 
@@ -85,7 +85,7 @@
 
 .tm-input:focus {
     outline: none;
-    border-color: var(--neon-green);
+    border-color: var(--lime);
 }
 
 .tm-textarea {
@@ -114,7 +114,7 @@
 .tm-radio input {
     width: 1.2rem;
     height: 1.2rem;
-    accent-color: var(--neon-green);
+    accent-color: var(--lime);
     margin: 0;
 }
 
@@ -137,8 +137,8 @@
 .tm-submit {
     justify-self: start;
     padding: 1.1rem 1.8rem;
-    background: var(--neon-green);
-    border: 3px solid var(--neon-green);
+    background: var(--lime);
+    border: 3px solid var(--lime);
     color: var(--black);
     font-family: "Archivo Black", sans-serif;
     font-size: clamp(1rem, 1.3vw, 1.15rem);

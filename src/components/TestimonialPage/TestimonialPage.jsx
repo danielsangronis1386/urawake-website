@@ -56,7 +56,7 @@ function TestimonialPage() {
                     <p className="tm-eyebrow mono">Received</p>
                     <h1 className="tm-title">Thank you.</h1>
                     <p className="tm-lede">
-                        We got it. We'll show you how it looks before it goes live on urawake.dev.
+                        Got it. I'll show you how it looks before it goes live on urawake.dev.
                     </p>
                 </main>
             </div>
@@ -68,11 +68,11 @@ function TestimonialPage() {
             <Navbar logoOnly />
             <main className="tm-container">
                 <p className="tm-eyebrow mono">{invite.client}</p>
-                <h1 className="tm-title">How was it working with us?</h1>
+                <h1 className="tm-title">How was it working with me?</h1>
                 <p className="tm-lede">
                     A few honest sentences about {invite.project} help other business owners
-                    decide whether to work with us. What changed for you? What would you tell
-                    someone thinking about hiring us?
+                    decide whether to work with me. What changed for you? What would you tell
+                    someone thinking about hiring me?
                 </p>
 
                 <form className="tm-form" onSubmit={handleSubmit}>

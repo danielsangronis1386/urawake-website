@@ -6,7 +6,7 @@ import imgCajamarca from "../../assets/cajamarca/cajamarca 1.jpg";
 // Textos basados en las descripciones de src/data/casestudies.js.
 const PORTAFOLIO = [
     {
-        nombre: "Tours ToDo PR",
+        nombre: "ToursToDo PR",
         lugar: "Puerto Rico",
         img: imgTourstodo,
         texto: "Reemplazamos su sitio de WordPress por un catálogo de tours con filtros, guías de la isla y reservas con pago en línea. El caso más parecido al de Sky Tours.",

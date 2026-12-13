@@ -1,16 +1,19 @@
 /* ===== PRICING =====
-   Same ledger language as the FAQ: thick white rules, Archivo Black
-   headings, neon green as the one accent. */
+   Light editorial ledger: off-white paper, thick charcoal rules, Archivo
+   Black headings, lime as the one accent. */
 .pricing-section {
-    background: var(--black);
-    color: var(--white);
-    padding-block: clamp(4rem, 8vw, 7rem);
+    background: var(--paper);
+    color: var(--ink);
+    padding-block: clamp(5rem, 9vw, 8rem);
     padding-inline: clamp(1.2rem, 5vw, 6rem);
-    border-top: 3px solid var(--white);
+    border-top: 3px solid var(--ink);
 }
 
 .pricing-eyebrow {
-    color: var(--neon-green);
+    color: var(--ink);
+    display: inline-block;
+    background: var(--lime);
+    padding: 0.2rem 0.5rem;
     font-size: clamp(0.95rem, 1.2vw, 1.15rem);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -28,7 +31,7 @@
 .pricing-lede {
     max-width: 40rem;
     margin: 0 0 3rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(36, 36, 36, 0.78);
     font-size: clamp(1rem, 1.3vw, 1.2rem);
     line-height: 1.6;
 }
@@ -39,8 +42,8 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 3px;
-    background: var(--white);
-    border: 3px solid var(--white);
+    background: var(--ink);
+    border: 3px solid var(--ink);
 }
 
 .pricing-card {
@@ -52,12 +55,12 @@
        name without pushing that card's price below the others. */
     padding-top: calc(clamp(1.5rem, 2.5vw, 2.5rem) + 1.75rem);
     min-width: 0;
-    background: var(--black);
+    background: var(--paper);
 }
 
 .pricing-card.is-featured {
-    background: var(--neon-green);
-    color: var(--black);
+    background: var(--lime);
+    color: var(--ink);
 }
 
 /* Pinned to the corner so it doesn't push this card's price below the
@@ -136,13 +139,13 @@
 
 .pricing-list li {
     padding: 0.7rem 0 0.7rem 1.6rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid var(--rule-ink);
     position: relative;
     line-height: 1.4;
 }
 
 .pricing-card.is-featured .pricing-list li {
-    border-bottom-color: rgba(0, 0, 0, 0.2);
+    border-bottom-color: rgba(36, 36, 36, 0.25);
 }
 
 .pricing-list li::before {
@@ -150,11 +153,7 @@
     position: absolute;
     left: 0;
     font-family: "Archivo Black", sans-serif;
-    color: var(--neon-green);
-}
-
-.pricing-card.is-featured .pricing-list li::before {
-    color: var(--black);
+    color: var(--ink);
 }
 
 .pricing-note {
@@ -182,16 +181,9 @@
 
 .pricing-cta:hover,
 .pricing-cta:focus-visible {
-    background: var(--neon-green);
-    color: var(--black);
-    border-color: var(--neon-green);
-}
-
-.pricing-card.is-featured .pricing-cta:hover,
-.pricing-card.is-featured .pricing-cta:focus-visible {
-    background: var(--black);
-    color: var(--neon-green);
-    border-color: var(--black);
+    background: var(--ink);
+    color: var(--lime);
+    border-color: var(--ink);
 }
 
 /* Four across, the names and "for" lines wrap to different heights; reserve

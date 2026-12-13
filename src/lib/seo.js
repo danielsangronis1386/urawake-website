@@ -5,7 +5,7 @@ export const DEFAULT_IMAGE = `${SITE_URL}/og-image-v2.png`;
 
 export const DEFAULT_TITLE = "URAWAKE Stackhouse | Websites & Booking Systems for Tour Operators";
 export const DEFAULT_DESCRIPTION =
-    "Websites, direct-booking systems and CRMs for tour operators, activity companies and destinations. Brand and code from one studio in Los Angeles, CA.";
+    "Websites and booking/inbox cleanup for tour operators and local service businesses. Fast on mobile, easy to update. Built by one founder in Los Angeles, CA.";
 
 function upsertMeta(attr, key, value) {
     const selector = `meta[${attr}="${key}"]`;

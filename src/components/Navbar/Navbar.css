@@ -14,7 +14,7 @@
 .navbar-logo {
   pointer-events: all;
   display: block;
-  width: clamp(120px, 15vw, 200px);
+  width: clamp(170px, 19vw, 260px);
   opacity: 0;
   transform: translateY(-6px);
   transition: opacity 0.4s ease, transform 0.4s ease;
@@ -45,6 +45,14 @@
   filter: invert(1);
 }
 
+/* The white logo would vanish over the off-white sections: give it the same
+   black chip the nav links sit in. */
+.navbar-logo {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.35rem 0.5rem;
+}
+
 .hamburger {
   pointer-events: all;
   margin-left: auto;
@@ -55,6 +63,11 @@
   flex-direction: column;
   gap: 6px;
   cursor: var(--cursor-pointer);
+  /* Same black chip as the nav bar, so the lines stay visible when the page
+     behind is one of the light sections. */
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 11px 9px;
 }
 
 .hamburger span {
@@ -67,7 +80,7 @@
 
 .hamburger span:last-child {
   width: 16px;
-  background: #39FF14;
+  background: var(--lime);
 }
 
 .hamburger.open span:nth-child(1) {
@@ -126,7 +139,7 @@
 }
 
 .nav-link:hover {
-  color: #39FF14;
+  color: var(--lime);
   padding-left: 1.6rem;
 }
 
@@ -203,7 +216,7 @@
 
 .nav-bar-link:hover,
 .nav-bar-link[aria-current="page"] {
-  color: var(--neon-green);
+  color: var(--lime);
 }
 
 /* The hamburger and its dropdown are the small-screen menu only. Scoped under
@@ -228,7 +241,7 @@
   }
 
   .navbar-logo {
-    width: clamp(90px, 25vw, 140px);
+    width: clamp(130px, 38vw, 180px);
   }
 
   body.viewer-open .navbar {

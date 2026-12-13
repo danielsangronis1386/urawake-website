@@ -5,7 +5,7 @@
 .project-page {
     padding-top: 6rem;
     min-height: 100vh;
-    background: var(--dark-surface);
+    background: var(--ink);
     display: flex;
     flex-direction: column;
 }
@@ -26,7 +26,7 @@
 }
 
 .project-page-back:hover {
-    color: var(--neon-green);
+    color: var(--lime);
 }
 
 .project-page .viewer-inner {
@@ -52,6 +52,6 @@
 }
 
 .project-page-not-found a {
-    color: var(--neon-green);
+    color: var(--lime);
     text-decoration: none;
 }

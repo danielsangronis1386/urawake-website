@@ -87,13 +87,17 @@ function LeadEstimator() {
     const buildText = (estimate, summary) => [
         `URAWAKE Stackhouse: project estimate`,
         ``,
-        `Setup (one-time): ${formatPrice(estimate.low)} to ${formatPrice(estimate.high)}`,
-        `Website Care (optional): ${formatPrice(estimate.monthly)}/month`,
+        estimate.scoped
+            ? `Setup (one-time): starting at ${formatPrice(estimate.low)}, scoped after audit`
+            : `Setup (one-time): ${formatPrice(estimate.low)} to ${formatPrice(estimate.high)}`,
+        `Website Care (optional): ${estimate.scoped ? "from " : ""}${formatPrice(estimate.monthly)}/month`,
         ``,
         ...summary.map((r) => `${r.question}\n${r.answer}`),
         ``,
         `Website Care is optional. It covers hosting, security, backups, updates and small content changes.`,
-        `This is a ballpark. Final quote after a quick call.`,
+        estimate.scoped
+            ? `Custom booking and CRM work is a second phase. It's scoped after a starter site or a workflow audit, so this is a starting point, not a quote.`
+            : `This is a ballpark. Final quote after a quick call.`,
         `info@urawake.dev`,
     ].join("\n");
 
@@ -118,15 +122,23 @@ function LeadEstimator() {
         return (
             <div className="est" data-state="result">
                 <div className="est-result est-anim-forward">
-                    <p className="est-eyebrow mono">One-time setup</p>
-
-                    <p className="est-price">
-                        {formatPrice(estimate.low)} <span className="est-price-sep">to</span> {formatPrice(estimate.high)}
+                    <p className="est-eyebrow mono">
+                        {estimate.scoped ? "One-time setup · scoped after audit" : "One-time setup"}
                     </p>
+
+                    {estimate.scoped ? (
+                        <p className="est-price">
+                            <span className="est-price-sep">Starting at</span> {formatPrice(estimate.low)}
+                        </p>
+                    ) : (
+                        <p className="est-price">
+                            {formatPrice(estimate.low)} <span className="est-price-sep">to</span> {formatPrice(estimate.high)}
+                        </p>
+                    )}
 
                     <p className="est-setup">
                         <span className="mono">Optional: Website Care</span>
-                        <strong>{formatPrice(estimate.monthly)}/month</strong>
+                        <strong>{estimate.scoped ? "from " : ""}{formatPrice(estimate.monthly)}/month</strong>
                     </p>
 
                     <ul className="est-summary">
@@ -138,12 +150,21 @@ function LeadEstimator() {
                         ))}
                     </ul>
 
-                    <p className="est-disclaimer">
-                        The setup is what you pay once to get the site built. Website Care
-                        is a separate, optional monthly plan for hosting, security, backups,
-                        updates and small content changes. This is a ballpark based on your
-                        answers. Final quote after a quick call.
-                    </p>
+                    {estimate.scoped ? (
+                        <p className="est-disclaimer">
+                            Custom booking systems and CRMs are a second phase, not a package.
+                            Most start with a starter site or a short workflow audit, where I map
+                            how bookings and messages move today. The real scope and price come
+                            out of that, so treat this number as a floor, not a quote.
+                        </p>
+                    ) : (
+                        <p className="est-disclaimer">
+                            The setup is what you pay once to get the site built. Website Care
+                            is a separate, optional monthly plan for hosting, security, backups,
+                            updates and small content changes. This is a ballpark based on your
+                            answers. Final quote after a quick call.
+                        </p>
+                    )}
 
                     {status === "sent" ? (
                         <div className="est-sent" role="status">

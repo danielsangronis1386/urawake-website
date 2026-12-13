@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-const logo = "/logo.png"
+const logo = "/logo-trim.png"
 import "./Navbar.css"
 
 const SCROLL_LINKS = [

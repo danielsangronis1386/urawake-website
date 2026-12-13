@@ -56,14 +56,18 @@ export default async function handler(req, res) {
     let html;
 
     if (isEstimate) {
-        const range = `${formatMoney(estimate.low)} to ${formatMoney(estimate.high)}`;
+        const range = estimate.scoped === true
+            ? `starting at ${formatMoney(estimate.low)}, scoped after audit`
+            : `${formatMoney(estimate.low)} to ${formatMoney(estimate.high)}`;
         const monthly = typeof estimate.monthly === "number" ? `${formatMoney(estimate.monthly)}/month` : "Not calculated";
         const rows = (Array.isArray(summary) ? summary : []).map((r) => ({
             question: String(r?.question ?? "").slice(0, 200),
             answer: String(r?.answer ?? "").slice(0, 500),
         }));
 
-        subject = `New lead: ${name} (${range} setup) | URAWAKE Estimator`;
+        subject = estimate.scoped === true
+            ? `New lead: ${name} (custom, from ${formatMoney(estimate.low)}, needs audit) | URAWAKE Estimator`
+            : `New lead: ${name} (${range} setup) | URAWAKE Estimator`;
 
         text = [
             `One-time setup: ${range}`,

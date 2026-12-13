@@ -40,7 +40,7 @@
   right: 3rem;
   font-size: 0.82rem;
   letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.4);
+  color: rgba(36,36,36,0.6);
   text-decoration: none;
   background: none;
   border: none;
@@ -48,7 +48,7 @@
   transition: color 0.2s;
   text-transform: uppercase;
 }
-.cs-back:hover { color: var(--neon-green); }
+.cs-back:hover { color: var(--lime); }
 
 .cs-title {
   display: flex;
@@ -71,7 +71,7 @@
 .cs-title-word--label {
   font-size: clamp(2rem, 5vw, 6rem);
   letter-spacing: 0.02em;
-  color: rgba(255,255,255,0.5);
+  color: rgba(36,36,36,0.65);
 }
 
 /* RIGHT: info */
@@ -88,14 +88,14 @@
   font-size: 0.78rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--neon-green);
+  color: var(--lime);
 }
 
 .cs-industry {
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
+  color: rgba(36,36,36,0.55);
   margin: 0;
 }
 
@@ -110,7 +110,7 @@
 
 .cs-meta {
   font-size: 0.8rem;
-  color: rgba(255,255,255,0.3);
+  color: rgba(36,36,36,0.55);
   letter-spacing: 0.08em;
   line-height: 1.8;
   text-transform: uppercase;
@@ -120,7 +120,7 @@
   font-size: 0.82rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--neon-green);
+  color: var(--lime);
   text-decoration: none;
   transition: opacity 0.2s;
 }
@@ -202,7 +202,7 @@
   color: var(--white);
 }
 .cs-section:nth-child(even) .cs-section-heading {
-  color: var(--neon-green);
+  color: var(--lime);
   padding-left: 8vw;
 }
 
@@ -215,7 +215,7 @@
 .cs-stack-label {
   font-size: 0.85rem;
   letter-spacing: 0.15em;
-  color: rgba(255,255,255,0.4);
+  color: rgba(36,36,36,0.6);
   margin-bottom: 1.5rem;
   text-transform: uppercase;
 }
@@ -244,11 +244,11 @@
   font-size: 0.82rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
+  color: rgba(36,36,36,0.6);
   text-decoration: none;
   transition: color 0.2s;
 }
-.cs-back-projects:hover { color: var(--neon-green); }
+.cs-back-projects:hover { color: var(--lime); }
 
 .cs-not-found {
   display: flex;
@@ -257,7 +257,7 @@
   justify-content: center;
   min-height: 60vh;
   gap: 1rem;
-  color: rgba(255,255,255,0.4);
+  color: rgba(36,36,36,0.6);
   font-family: "Inter", sans-serif;
 }
 
@@ -311,4 +311,59 @@
   .cs-body { gap: 0; }
   .cs-stack-full { padding: 3rem 1.2rem 0; }
   .cs-footer { padding: 3rem 1.2rem 0; }
+}
+
+/* ===== LIGHT EDITORIAL =====
+   Case studies read on off-white paper. The tokens are re-pointed inside the
+   page so every rule above that says "white" now draws in charcoal ink. */
+.cs-page {
+  --white: var(--ink);
+  --border: var(--rule-ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Lime can't carry text on paper: it becomes a highlight instead. */
+.cs-eyebrow {
+  display: inline-block;
+  align-self: flex-start;
+  color: var(--ink);
+  background: var(--lime);
+  padding: 0.2rem 0.5rem;
+}
+
+.cs-live-link {
+  color: var(--ink);
+  border-bottom: 3px solid var(--lime);
+  padding-bottom: 0.15rem;
+  align-self: flex-start;
+}
+
+.cs-back:hover,
+.cs-back-projects:hover {
+  color: var(--ink);
+  background: var(--lime);
+}
+
+/* Every second giant heading goes to outline, same treatment as the
+   "HOW MUCH?" headline in Contact: the rhythm stays, the ink stays legible. */
+.cs-section:nth-child(even) .cs-section-heading {
+  color: transparent;
+  -webkit-text-stroke: 3px var(--ink);
+}
+
+/* The grain was a screen blend for black; on paper it multiplies instead. */
+.cs-body::after {
+  mix-blend-mode: multiply;
+  opacity: 0.06;
+}
+
+@media (max-width: 768px) {
+  .cs-section:nth-child(even) .cs-section-heading {
+    -webkit-text-stroke-width: 1.5px;
+  }
+
+  .cs-body::after {
+    opacity: 0.035;
+  }
 }

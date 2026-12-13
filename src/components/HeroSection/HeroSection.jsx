@@ -11,13 +11,13 @@ import useParallax from "../../lib/useParallax"
 
 const logo = "/logo.png"
 
-/* What the studio delivers: moving a business off paper onto one automated
-   system (CRM, clients, suppliers). Two short lines so each fits a phone
+/* What the studio delivers: a business off scattered inboxes and paper,
+   onto a site and one system that keep up. Short lines so each fits a phone
    on one row (the type-out cannot wrap). Delays/durations are in ms. */
 const INTRO_LINES = [
     { text: "// No more paper trail.", delay: 0, duration: 1100 },
     { text: "// One system.", delay: 1400, duration: 650 },
-    { text: "// No templates. No page builders.", delay: 2400, duration: 1550 },
+    { text: "// Fast on mobile. Easy to update.", delay: 2400, duration: 1550 },
 ]
 const TYPING_DONE = 4050
 

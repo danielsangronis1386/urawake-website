@@ -23,7 +23,7 @@ function AboutSection({ asPage = false }) {
 
             {asPage && (
                 <h1 className="sr-only">
-                    Meet the team behind URAWAKE Stackhouse: Daniel Sangronis and Janyerlyn Morales
+                    URAWAKE Stackhouse: founder Daniel Sangronis and brand collaborator Janyerlyn Morales
                 </h1>
             )}
 
@@ -43,7 +43,7 @@ function AboutSection({ asPage = false }) {
             </div>
 
             <div className="about-right team-reveal" style={{ "--delay": "0.1s" }}>
-                <div className="team-member-label">Developer</div>
+                <div className="team-member-label">Founder &amp; developer</div>
                 <h2 className="about-title">DANIEL<br />SANGRONIS</h2>
 
                 <div className="about-bio-group">
@@ -53,11 +53,13 @@ function AboutSection({ asPage = false }) {
                     designing and developing full digital presences for businesses that had none.
                 </p>
                 <p className="about-bio">
-                    My focus is tourism: tour operators, activity companies and destinations that need
-                    more than just a website. I build the UI/UX from structure and interaction through
-                    to a live, fast, working product that takes bookings.
-                    When a project needs brand direction, I work with my graphic design collaborators
-                    and guide the visual direction as creative director.
+                    My main focus is tour operators and activity companies, plus local service
+                    businesses that live on bookings and inquiries. I build the site from structure
+                    and interaction through to a live, fast product that takes bookings, and I help
+                    clean up how those bookings and messages get handled behind it.
+                    I also design brand identities: the Cajamarca.com brand is mine, from scratch.
+                    On some projects I team up with Janyerlyn and lead the visual direction as
+                    creative director.
                     Every project I've shipped is in travel, from Puerto Rico to Peru, and that's the
                     work I've chosen to go deep on.
                 </p>

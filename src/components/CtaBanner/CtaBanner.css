@@ -22,7 +22,7 @@
 
 .cta-banner-link:hover .cta-banner-text,
 .cta-banner-link:hover .cta-banner-arrow {
-  color: #39FF14;
+  color: var(--lime);
 }
 
 .cta-banner-text {
