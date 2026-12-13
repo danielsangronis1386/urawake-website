@@ -1,0 +1,161 @@
+/* ===== BRAND COLLAGE =====
+   Sits under the viewer's slider + info grid, full width. Tiles meet on
+   2px seams, the same hairline grid the project cards use. */
+.brand-collage {
+  border-top: 1px solid var(--border);
+  background: var(--black);
+}
+
+.brand-collage-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1.4rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-collage-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.brand-collage-note {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: clamp(130px, 11vw, 200px);
+  grid-template-areas:
+    "hero hero wide wide wide tall"
+    "hero hero s1   s2   s3   tall"
+    "s4   s5   band band pal  pal";
+  gap: 2px;
+  background: #000;
+}
+
+.brand-slot-hero { grid-area: hero; }
+.brand-slot-wide { grid-area: wide; }
+.brand-slot-tall { grid-area: tall; }
+.brand-slot-s1   { grid-area: s1; }
+.brand-slot-s2   { grid-area: s2; }
+.brand-slot-s3   { grid-area: s3; }
+.brand-slot-s4   { grid-area: s4; }
+.brand-slot-s5   { grid-area: s5; }
+.brand-slot-band { grid-area: band; }
+.brand-slot-pal  { grid-area: pal; }
+
+.brand-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Fixed padding: percentages resolve against width, which squeezes
+     wide tiles vertically and full-width tiles on phones. */
+  padding: clamp(1rem, 2vw, 1.8rem);
+}
+
+.brand-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-tile:hover img {
+  transform: scale(1.06);
+}
+
+.brand-slot-hero { padding: clamp(2rem, 5vw, 4.5rem); }
+.brand-slot-wide,
+.brand-slot-band { padding: clamp(1rem, 1.8vw, 1.6rem) 2rem; }
+.brand-slot-tall { padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.8rem); }
+
+.brand-tile.brand-tile-pattern {
+  padding: 0;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+}
+
+/* PALETTE: five vertical swatches */
+.brand-tile.brand-palette {
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: stretch;
+}
+
+.brand-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  padding: 0.7rem 0.6rem;
+  color: rgba(255, 255, 255, 0.9);
+  min-width: 0;
+}
+
+.brand-swatch:last-child {
+  color: #111;
+}
+
+.brand-swatch-hex {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.brand-swatch-name {
+  font-size: 0.72rem;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-tile img { transition: none; }
+  .brand-tile:hover img { transform: none; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .brand-swatch-name { display: none; }
+}
+
+@media (max-width: 768px) {
+  .brand-collage-head {
+    padding: 1.2rem;
+    gap: 0.5rem;
+  }
+
+  .brand-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 140px;
+    grid-template-areas:
+      "hero hero"
+      "hero hero"
+      "wide wide"
+      "s1   tall"
+      "s3   tall"
+      "s2   s2"
+      "s4   s5"
+      "band band"
+      "pal  pal";
+  }
+
+  .brand-tile { padding: 1.4rem; }
+  .brand-slot-hero { padding: 2.5rem; }
+  .brand-slot-wide,
+  .brand-slot-band { padding: 1.4rem 1.6rem; }
+
+  .brand-swatch-name { display: none; }
+}

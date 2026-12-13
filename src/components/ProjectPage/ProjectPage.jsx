@@ -4,6 +4,7 @@ import Navbar from "../Navbar/Navbar";
 import PROJECTS from "../../data/projects";
 import { Slide, Thumb } from "../ProjectViewer/ProjectMedia";
 import { buildSlides } from "../ProjectViewer/slides";
+import BrandCollage from "../BrandCollage/BrandCollage";
 import "./ProjectPage.css";
 
 function ProjectPage() {
@@ -110,6 +111,8 @@ function ProjectPage() {
                     </div>
                 </div>
             </div>
+
+            <BrandCollage slug={slug} title={title} />
         </div>
     );
 }
