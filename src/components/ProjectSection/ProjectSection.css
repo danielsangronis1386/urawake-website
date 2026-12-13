@@ -79,21 +79,39 @@
   counter-reset: card;
 }
 
-/* With an odd number of projects the 2-column grid leaves a hole, so the
-   first (newest) card takes the whole row, image beside text so the row
-   stays the height of the others. */
+/* Desktop: one project per row, image beside text. The rows alternate
+   sides (image left, then image right) so the list reads as a zig-zag. */
 @media (min-width: 769px) {
-  .project-grid > .project-card:first-child:nth-last-child(odd) {
-    grid-column: 1 / -1;
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid > .project-card {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
 
-  .project-grid > .project-card:first-child:nth-last-child(odd) .card-info {
+  .project-grid > .project-card .card-info {
     border-top: none;
     border-left: 2px solid var(--ink);
     justify-content: center;
     padding: 2.5rem 3rem;
+  }
+
+  .project-grid > .project-card:nth-child(even) .card-thumb {
+    order: 2;
+  }
+
+  .project-grid > .project-card:nth-child(even) .card-info {
+    order: 1;
+    border-left: none;
+    border-right: 2px solid var(--ink);
+  }
+
+  /* Mirror the ledger number too: it sits on the outer edge, left here. */
+  .project-grid > .project-card:nth-child(even) .card-info::after {
+    right: auto;
+    left: 1.8rem;
   }
 }
 
@@ -177,10 +195,6 @@
 @media (min-width: 769px) and (max-width: 1024px) {
   .project-body {
     padding: 5rem 2.5rem;
-  }
-
-  .project-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
