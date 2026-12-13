@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Slide, Thumb } from "./ProjectMedia";
 import { buildSlides } from "./slides";
+import BrandCollage from "../BrandCollage/BrandCollage";
 import "./ProjectViewer.css";
 
 function ProjectViewer({ project, current, total, onClose, onPrev, onNext }) {
@@ -93,6 +94,8 @@ function ProjectViewer({ project, current, total, onClose, onPrev, onNext }) {
                 </div>
 
             </div>
+
+            <BrandCollage slug={project.slug} title={title} />
         </div>
     );
 }
