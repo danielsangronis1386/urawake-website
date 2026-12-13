@@ -36,8 +36,8 @@
     line-height: 1.6;
 }
 
-/* The 3px gap shows the grid's white through as the rules between cards,
-   so the lines stay right at 4, 2 or 1 columns. */
+/* The 3px gap shows the grid's ink through as the rules between cards,
+   so the lines stay right at 4 or 2 columns. */
 .pricing-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -46,10 +46,15 @@
     border: 3px solid var(--ink);
 }
 
+/* Each card is a subgrid over six shared rows (name, for-line, price,
+   pitch, list, button), so every price, pitch and list starts at the same
+   height in every card, however long the text in its neighbours runs. */
 .pricing-card {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
     padding: clamp(1.5rem, 2.5vw, 2.5rem);
     /* Extra room on every card so the featured badge sits above the plan
        name without pushing that card's price below the others. */
@@ -63,8 +68,8 @@
     color: var(--ink);
 }
 
-/* Pinned to the corner so it doesn't push this card's price below the
-   other two. */
+/* Pinned into the space every card reserves at its top, so it never
+   pushes the featured card's rows below the others. */
 .pricing-badge {
     position: absolute;
     top: 1rem;
@@ -77,6 +82,7 @@
 }
 
 .pricing-name {
+    line-height: 1;
     font-family: "Archivo Black", sans-serif;
     font-size: clamp(1.4rem, 2.2vw, 2rem);
     text-transform: uppercase;
@@ -85,6 +91,7 @@
 }
 
 .pricing-for {
+    line-height: 1.35;
     margin: 0 0 1.25rem;
     font-size: 0.78rem;
     letter-spacing: 0.1em;
@@ -92,12 +99,14 @@
     opacity: 0.7;
 }
 
+/* Label always sits on its own line above the amount, so "from" and
+   "starting at" never shift one amount lower than the rest. */
 .pricing-price {
-    margin: 0 0 1rem;
+    margin: 0 0 1.25rem;
     display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
 }
 
 .pricing-amount {
@@ -112,10 +121,6 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     opacity: 0.75;
-}
-
-.pricing-price {
-    margin-bottom: 1.25rem;
 }
 
 .pricing-note.pricing-footnote {
@@ -134,7 +139,6 @@
     margin: 0 0 1.5rem;
     padding: 0;
     border-top: 1px solid currentColor;
-    flex: 1;
 }
 
 .pricing-list li {
@@ -164,6 +168,7 @@
 }
 
 .pricing-cta {
+    align-self: end;
     display: inline-flex;
     justify-content: space-between;
     align-items: center;
@@ -186,20 +191,6 @@
     border-color: var(--ink);
 }
 
-/* Four across, the names and "for" lines wrap to different heights; reserve
-   two lines of each so every price sits on the same row. */
-@media (min-width: 1281px) {
-    .pricing-name {
-        line-height: 1;
-        min-height: 2em;
-    }
-
-    .pricing-for {
-        line-height: 1.35;
-        min-height: 2.7em;
-    }
-}
-
 @media (max-width: 1280px) {
     .pricing-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -220,10 +211,16 @@
    The row bleeds to the screen edges and the next card peeks in to show
    there is more. */
 @media (max-width: 900px) {
+    /* Still a grid, laid out in columns, so the cards keep their shared
+       rows while they swipe. */
     .pricing-grid {
         --pricing-inset: clamp(1.2rem, 5vw, 6rem);
-        display: flex;
-        gap: 0.75rem;
+        grid-template-columns: none;
+        grid-template-rows: repeat(6, auto);
+        grid-auto-flow: column;
+        grid-auto-columns: min(85%, 26rem);
+        column-gap: 0.75rem;
+        row-gap: 0;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;
@@ -241,10 +238,8 @@
     }
 
     .pricing-card {
-        flex: 0 0 min(85%, 26rem);
         scroll-snap-align: start;
         border: 3px solid var(--ink);
-        padding-top: clamp(1.5rem, 2.5vw, 2.5rem);
     }
 
     .pricing-dots {
@@ -268,12 +263,5 @@
         width: 2rem;
         background: var(--ink);
     }
-
-    /* Cards stack here, so price alignment no longer matters and the badge
-       goes back in the flow instead of crowding the plan name. */
-    .pricing-badge {
-        position: static;
-        align-self: flex-start;
-        margin-bottom: 1rem;
-    }
 }
+
